@@ -1,0 +1,79 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using SistemaControlIngresos.Data;
+using SistemaControlIngresos.Models;
+
+namespace SistemaControlIngresos.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class OfferController : ControllerBase
+    {
+        private readonly OfferDbContext _context;
+
+        public OfferController(OfferDbContext context)
+        {
+            _context = context;
+        }
+
+        [HttpGet("GetAllOffers")]
+        public async Task<IActionResult> GetAllOffers()
+        {
+            var list = await _context.GetAllOffersAsync();
+            return Ok(list);
+        }
+
+        [HttpGet("GetOfferById")]
+        public async Task<IActionResult> GetOfferById(int id)
+        {
+            var list = await _context.GetOfferByIdAsync(id);
+            if (list == null || list.Count == 0) return Ok("Oferta no encontrada");
+            return Ok(list[0]);
+        }
+
+        [HttpPost("InsertOffer")]
+        public async Task<IActionResult> InsertOffer(Offer offer)
+        {
+            var result = await _context.InsertOfferAsync(
+                offer.id_client,
+                offer.id_offer_type,
+                offer.id_offer_state,
+                offer.contact_name,
+                offer.contact_phone,
+                offer.contact_email,
+                offer.honorarios,
+                offer.period,
+                offer.observations,
+                offer.date_entry
+            );
+
+            return Ok(new { result = result });
+        }
+
+        [HttpPut("UpdateOffer")]
+        public async Task<IActionResult> UpdateOffer(Offer offer)
+        {
+            var result = await _context.UpdateOfferAsync(
+                offer.id_offer,
+                offer.id_client,
+                offer.id_offer_type,
+                offer.id_offer_state,
+                offer.contact_name,
+                offer.contact_phone,
+                offer.contact_email,
+                offer.honorarios,
+                offer.period,
+                offer.observations,
+                offer.date_entry
+            );
+
+            return Ok(new { result = result });
+        }
+
+        [HttpDelete("DeleteOffer")]
+        public async Task<IActionResult> DeleteOffer(int id)
+        {
+            var result = await _context.DeleteOfferAsync(id);
+            return Ok(new { result = result });
+        }
+    }
+}

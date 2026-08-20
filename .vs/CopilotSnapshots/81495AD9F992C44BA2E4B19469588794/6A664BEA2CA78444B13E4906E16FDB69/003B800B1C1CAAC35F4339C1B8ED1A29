@@ -1,0 +1,75 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using SistemaControlIngresos.Data;
+using SistemaControlIngresos.Models;
+
+namespace SistemaControlIngresos.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class ContestController : ControllerBase
+    {
+        private readonly ContestDbContext _context;
+
+        public ContestController(ContestDbContext context)
+        {
+            _context = context;
+        }
+
+        [HttpGet("GetAllContests")]
+        public async Task<IActionResult> GetAllContests()
+        {
+            var list = await _context.GetAllContestsAsync();
+            return Ok(list);
+        }
+
+        [HttpGet("GetContestById")]
+        public async Task<IActionResult> GetContestById(int id)
+        {
+            var list = await _context.GetContestByIdAsync(id);
+            if (list == null || list.Count == 0) return Ok("Concurso no encontrado");
+            return Ok(list[0]);
+        }
+
+        [HttpPost("InsertContest")]
+        public async Task<IActionResult> InsertContest(Contest contest)
+        {
+            var result = await _context.InsertContestAsync(
+                contest.id_institution ?? 0,
+                contest.contest_year,
+                contest.procedure_number,
+                contest.contest_type,
+                contest.publication,
+                contest.budget,
+                contest.id_winner,
+                contest.award_date
+            );
+
+            return Ok(new { result = result });
+        }
+
+        [HttpPut("UpdateContest")]
+        public async Task<IActionResult> UpdateContest(Contest contest)
+        {
+            var result = await _context.UpdateContestAsync(
+                contest.id_contest,
+                contest.id_institution ?? 0,
+                contest.contest_year,
+                contest.procedure_number,
+                contest.contest_type,
+                contest.publication,
+                contest.budget,
+                contest.id_winner,
+                contest.award_date
+            );
+
+            return Ok(new { result = result });
+        }
+
+        [HttpDelete("DeleteContest")]
+        public async Task<IActionResult> DeleteContest(int id)
+        {
+            var result = await _context.DeleteContestAsync(id);
+            return Ok(new { result = result });
+        }
+    }
+}

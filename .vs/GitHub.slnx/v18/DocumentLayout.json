@@ -1,0 +1,353 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Models\\Offer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Models\\Offer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Models\\Service.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Models\\Service.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Models\\Bidder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Models\\Bidder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Models\\OfferType.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Models\\OfferType.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Models\\OfferState.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Models\\OfferState.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\ServiceDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Data\\ServiceDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\BidderDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Data\\BidderDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferTypeDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferTypeDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferStateDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferStateDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferServiceDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferServiceDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\ContestServiceDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Data\\ContestServiceDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\ServiceController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\ServiceController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\BidderController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\BidderController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferTypeController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferTypeController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferStateController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferStateController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferServiceController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferServiceController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\ContestServiceController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\ContestServiceController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferDbContext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 246,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "OfferController.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferController.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferController.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferController.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAE8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:30:58.074Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "OfferDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferDbContext.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferDbContext.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferDbContext.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:30:47.975Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Offer.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Models\\Offer.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Models\\Offer.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Models\\Offer.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Models\\Offer.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:30:36.243Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ServiceDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\ServiceDbContext.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Data\\ServiceDbContext.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\ServiceDbContext.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Data\\ServiceDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:12:10.383Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "OfferState.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Models\\OfferState.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Models\\OfferState.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Models\\OfferState.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Models\\OfferState.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:11:57.323Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "OfferType.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Models\\OfferType.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Models\\OfferType.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Models\\OfferType.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Models\\OfferType.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:11:53.1Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Bidder.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Models\\Bidder.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Models\\Bidder.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Models\\Bidder.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Models\\Bidder.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:11:46.704Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Service.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Models\\Service.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Models\\Service.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Models\\Service.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Models\\Service.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:11:39.026Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "BidderDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\BidderDbContext.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Data\\BidderDbContext.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\BidderDbContext.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Data\\BidderDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:12:19.918Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Program.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Program.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Program.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Program.cs",
+              "ViewState": "AgIAAD0AAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:14:06.13Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ContestServiceController.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\ContestServiceController.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\ContestServiceController.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\ContestServiceController.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\ContestServiceController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:13:57.425Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "OfferServiceController.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferServiceController.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferServiceController.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferServiceController.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferServiceController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:13:49.224Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "OfferStateController.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferStateController.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferStateController.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferStateController.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferStateController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:13:35.637Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "OfferTypeController.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferTypeController.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferTypeController.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferTypeController.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\OfferTypeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:13:25.648Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "BidderController.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\BidderController.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\BidderController.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\BidderController.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\BidderController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:13:17.936Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ServiceController.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\ServiceController.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\ServiceController.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\ServiceController.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Controllers\\ServiceController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:13:08.167Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ContestServiceDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\ContestServiceDbContext.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Data\\ContestServiceDbContext.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\ContestServiceDbContext.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Data\\ContestServiceDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:12:56.091Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "OfferServiceDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferServiceDbContext.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferServiceDbContext.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferServiceDbContext.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferServiceDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:12:48.261Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "OfferStateDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferStateDbContext.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferStateDbContext.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferStateDbContext.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferStateDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:12:39.816Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "OfferTypeDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferTypeDbContext.cs",
+              "RelativeDocumentMoniker": "SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferTypeDbContext.cs",
+              "ToolTip": "C:\\Users\\FernandoGonz\u00E1lezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferTypeDbContext.cs",
+              "RelativeToolTip": "SistemaControlIngresos\\SistemaControlIngresos\\Data\\OfferTypeDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-08-10T20:12:31.449Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

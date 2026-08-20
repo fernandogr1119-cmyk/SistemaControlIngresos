@@ -1,0 +1,250 @@
+.ant-table-filter-dropdown {
+  padding: 0.5rem;
+  min-width: 160px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.filter-check-item {
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+}
+
+.filter-check-item:hover {
+  background: #f0f5ff;
+}
+
+.filter-actions {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 0.4rem;
+  margin-top: 0.3rem;
+  text-align: right;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.ms-2 {
+  margin-left: 0.5rem;
+}
+
+.offer-modal {
+  font-size: 14px !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 30px rgba(19, 33, 68, 0.18) !important;
+}
+
+.offer-modal .swal2-title,
+.offer-modal .swal2-html-container,
+.offer-modal .swal2-input,
+.offer-modal .swal2-textarea,
+.offer-modal .swal2-confirm,
+.offer-modal .swal2-cancel {
+  font-size: 14px !important;
+}
+
+.offer-modal .swal2-title {
+  font-size: 17px !important;
+  font-weight: 700;
+  margin: 0.5rem 0 1rem;
+}
+
+.offer-modal .swal2-html-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-align: left;
+  padding: 0 0.5rem;
+  margin: 0;
+}
+
+.offer-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.offer-field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #495057;
+  letter-spacing: 0.02em;
+}
+
+.offer-modal .swal2-input,
+.offer-modal .swal2-textarea {
+  width: 100% !important;
+  margin: 0 !important;
+  min-height: 2.2rem !important;
+  height: auto !important;
+  padding: 0.45rem 0.75rem !important;
+  font-size: 13px !important;
+  border-radius: 8px !important;
+  box-sizing: border-box;
+}
+
+.offer-modal .swal2-textarea {
+  min-height: 5.5rem !important;
+}
+
+.offer-modal .swal2-actions {
+  margin: 1rem auto 0;
+  gap: 0.6rem;
+}
+
+.offer-modal .swal2-confirm,
+.offer-modal .swal2-cancel {
+  min-width: 7.5rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.offer-modal .swal2-confirm {
+  background-color: #2f54eb !important;
+}
+
+.offer-modal .swal2-cancel {
+  background-color: #f0f2f5 !important;
+  color: #1f1f1f !important;
+}
+
+.offer-modal--form {
+  width: min(90vw, 52rem);
+}
+
+.offer-modal--form .swal2-html-container {
+  padding: 0.3rem 0.3rem 0;
+}
+
+.offer-edit-layout {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.offer-edit-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.offer-service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  max-height: 200px;
+  overflow-y: auto;
+  background: #fff;
+}
+
+.offer-service-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+  padding: 0.2rem 0;
+}
+
+.offer-service-check {
+  width: 15px;
+  height: 15px;
+  accent-color: #2f54eb;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .offer-edit-layout {
+    flex-direction: column;
+  }
+}
+
+.offer-detail-section {
+  margin-bottom: 1rem;
+}
+
+.offer-detail-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #2f54eb;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid #e8ecf4;
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.75rem;
+}
+
+.offer-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1.5rem;
+}
+
+.offer-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.offer-detail-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #8c8c8c;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.offer-detail-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1f1f1f;
+  background: #f7f8fa;
+  border-radius: 6px;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid #ebedf0;
+  word-break: break-word;
+}
+
+.offer-detail-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.offer-detail-services li {
+  background: #eef1ff;
+  color: #2f54eb;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 20px;
+  border: 1px solid #c7d2fe;
+}
+
+.offer-detail-empty {
+  color: #bfbfbf;
+  font-style: italic;
+  font-size: 13px;
+  padding: 0.4rem 0.65rem;
+}
+
+@media (max-width: 600px) {
+  .offer-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .offer-modal {
+    width: min(92vw, 30rem) !important;
+  }
+}

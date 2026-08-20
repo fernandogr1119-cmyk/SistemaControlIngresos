@@ -1,0 +1,271 @@
+<div class="row">
+  <div class="col-sm-12" *ngIf="rol !== 'Consultor'">
+    <app-card cardTitle="Registrar Oferta" blockClass="pc-component">
+      <blockquote class="blockquote text-left">
+        <p class="mb-0">Complete el formulario para registrar una nueva oferta del sector público o privada.</p>
+      </blockquote>
+
+      <form [formGroup]="offerForm" nz-form>
+        <div class="row">
+          <div class="col-md-6">
+            <nz-form-item>
+              <nz-form-label>Cliente</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="id_client" nzPlaceHolder="Seleccione cliente">
+                  <nz-option *ngFor="let c of clientList" [nzValue]="c.id_client" [nzLabel]="c.name"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div class="col-md-6">
+            <nz-form-item>
+              <nz-form-label>Tipo de oferta</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="id_offer_type" nzPlaceHolder="Seleccione tipo">
+                  <nz-option *ngFor="let t of offerTypeList" [nzValue]="t.id_offer_type" [nzLabel]="t.name"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div class="col-md-6">
+            <nz-form-item>
+              <nz-form-label>Estado</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="id_offer_state" nzPlaceHolder="Seleccione estado">
+                  <nz-option *ngFor="let s of offerStateList" [nzValue]="s.id_offer_state" [nzLabel]="s.name"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div class="col-md-6">
+            <nz-form-item>
+              <nz-form-label>Nombre del contacto</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="contact_name" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div class="col-md-6">
+            <nz-form-item>
+              <nz-form-label>Teléfono</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="contact_phone" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div class="col-md-6">
+            <nz-form-item>
+              <nz-form-label>Correo</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="contact_email" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div class="col-md-4">
+            <nz-form-item>
+              <nz-form-label>Honorarios</nz-form-label>
+              <nz-form-control>
+                <nz-input-number formControlName="honorarios" [nzMin]="0" [nzStep]="1" class="w-100"></nz-input-number>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div class="col-md-4">
+            <nz-form-item>
+              <nz-form-label>Periodo</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="period" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div class="col-md-4">
+            <nz-form-item>
+              <nz-form-label>Fecha ingreso</nz-form-label>
+              <nz-form-control>
+                <input nz-input type="date" formControlName="date_entry" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div class="col-md-12">
+            <nz-form-item>
+              <nz-form-label>Servicios</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="services" [nzMode]="'multiple'" nzPlaceHolder="Seleccione servicios">
+                  <nz-option *ngFor="let service of serviceList" [nzValue]="service.id_service" [nzLabel]="service.name"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div class="col-md-12">
+            <nz-form-item>
+              <nz-form-label>Observaciones</nz-form-label>
+              <nz-form-control>
+                <textarea nz-input formControlName="observations" rows="3"></textarea>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+
+        <nz-form-item>
+          <nz-form-control>
+            <button type="button" class="btn btn-primary" (click)="onSubmit()">
+              <span nz-icon nzType="form"></span>
+              REGISTRAR
+            </button>
+            <button type="button" class="btn btn-danger ms-2" (click)="onClear()">
+              <span nz-icon nzType="delete"></span>
+              BORRAR
+            </button>
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+    </app-card>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-sm-12">
+    <app-card cardTitle="Buscador de Ofertas" blockClass="pc-component">
+      <ng-template #headerOptionsTemplate>
+        <button nz-button nzType="default" nzSize="small" (click)="resetFilters()" [disabled]="!filterCliente.length && !filterTipo.length && !filterEstado.length && !filterContacto.length && !filterPeriodo.length">
+          <span nz-icon nzType="clear"></span> Limpiar filtros
+        </button>
+      </ng-template>
+      <nz-table #nzTable [nzData]="listOfDisplayData" nzTableLayout="fixed" nzNoResult="Sin resultados">
+        <thead>
+          <tr>
+            <th>
+              Cliente
+              <nz-filter-trigger [(nzVisible)]="visibleCliente" [nzActive]="filterCliente.length > 0" [nzDropdownMenu]="menuCliente">
+                <span nz-icon nzType="search"></span>
+              </nz-filter-trigger>
+            </th>
+            <th>
+              Tipo
+              <nz-filter-trigger [(nzVisible)]="visibleTipo" [nzActive]="filterTipo.length > 0" [nzDropdownMenu]="menuTipo">
+                <span nz-icon nzType="search"></span>
+              </nz-filter-trigger>
+            </th>
+            <th>
+              Estado
+              <nz-filter-trigger [(nzVisible)]="visibleEstado" [nzActive]="filterEstado.length > 0" [nzDropdownMenu]="menuEstado">
+                <span nz-icon nzType="search"></span>
+              </nz-filter-trigger>
+            </th>
+            <th>
+              Contacto
+              <nz-filter-trigger [(nzVisible)]="visibleContacto" [nzActive]="filterContacto.length > 0" [nzDropdownMenu]="menuContacto">
+                <span nz-icon nzType="search"></span>
+              </nz-filter-trigger>
+            </th>
+            <th>Honorarios</th>
+            <th>
+              Periodo
+              <nz-filter-trigger [(nzVisible)]="visiblePeriodo" [nzActive]="filterPeriodo.length > 0" [nzDropdownMenu]="menuPeriodo">
+                <span nz-icon nzType="search"></span>
+              </nz-filter-trigger>
+            </th>
+            <th>Fecha</th>
+            <th *ngIf="rol !== 'Consultor'">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of nzTable.data">
+            <td>{{ data.client_name }}</td>
+            <td>{{ data.offer_type_name }}</td>
+            <td>{{ data.offer_state_name }}</td>
+            <td>{{ data.contact_name }}</td>
+            <td>{{ data.honorarios | currency:'CRC':'symbol-narrow':'1.0-2' }}</td>
+            <td>{{ data.period }}</td>
+            <td>{{ data.date_entry | date:'dd/MM/yyyy' }}</td>
+            <td *ngIf="rol !== 'Consultor'">
+              <button nz-button nzType="primary" (click)="viewDetails(data)">
+                <span nz-icon nzType="eye"></span>
+              </button>
+              <button nz-button nzType="primary" class="ms-2" (click)="editOffer(data)">
+                <span nz-icon nzType="edit"></span>
+              </button>
+              <button nz-button nzType="default" nzDanger class="ms-2" (click)="deleteOffer(data.id_offer)">
+                <span nz-icon nzType="delete"></span>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+
+      <nz-dropdown-menu #menuCliente="nzDropdownMenu">
+        <div class="ant-table-filter-dropdown">
+          <div *ngFor="let item of listOfFilterCliente" class="filter-check-item">
+            <label nz-checkbox [ngModel]="filterCliente.includes(item)" (ngModelChange)="toggleFilter(filterCliente, item)">
+              {{ item }}
+            </label>
+          </div>
+          <div class="filter-actions" *ngIf="filterCliente.length">
+            <button nz-button nzSize="small" nzType="link" (click)="filterCliente = []; applyFilters()">Limpiar</button>
+          </div>
+        </div>
+      </nz-dropdown-menu>
+
+      <nz-dropdown-menu #menuTipo="nzDropdownMenu">
+        <div class="ant-table-filter-dropdown">
+          <div *ngFor="let item of listOfFilterTipo" class="filter-check-item">
+            <label nz-checkbox [ngModel]="filterTipo.includes(item)" (ngModelChange)="toggleFilter(filterTipo, item)">
+              {{ item }}
+            </label>
+          </div>
+          <div class="filter-actions" *ngIf="filterTipo.length">
+            <button nz-button nzSize="small" nzType="link" (click)="filterTipo = []; applyFilters()">Limpiar</button>
+          </div>
+        </div>
+      </nz-dropdown-menu>
+
+      <nz-dropdown-menu #menuEstado="nzDropdownMenu">
+        <div class="ant-table-filter-dropdown">
+          <div *ngFor="let item of listOfFilterEstado" class="filter-check-item">
+            <label nz-checkbox [ngModel]="filterEstado.includes(item)" (ngModelChange)="toggleFilter(filterEstado, item)">
+              {{ item }}
+            </label>
+          </div>
+          <div class="filter-actions" *ngIf="filterEstado.length">
+            <button nz-button nzSize="small" nzType="link" (click)="filterEstado = []; applyFilters()">Limpiar</button>
+          </div>
+        </div>
+      </nz-dropdown-menu>
+
+      <nz-dropdown-menu #menuContacto="nzDropdownMenu">
+        <div class="ant-table-filter-dropdown">
+          <div *ngFor="let item of listOfFilterContacto" class="filter-check-item">
+            <label nz-checkbox [ngModel]="filterContacto.includes(item)" (ngModelChange)="toggleFilter(filterContacto, item)">
+              {{ item }}
+            </label>
+          </div>
+          <div class="filter-actions" *ngIf="filterContacto.length">
+            <button nz-button nzSize="small" nzType="link" (click)="filterContacto = []; applyFilters()">Limpiar</button>
+          </div>
+        </div>
+      </nz-dropdown-menu>
+
+      <nz-dropdown-menu #menuPeriodo="nzDropdownMenu">
+        <div class="ant-table-filter-dropdown">
+          <div *ngFor="let item of listOfFilterPeriodo" class="filter-check-item">
+            <label nz-checkbox [ngModel]="filterPeriodo.includes(item)" (ngModelChange)="toggleFilter(filterPeriodo, item)">
+              {{ item }}
+            </label>
+          </div>
+          <div class="filter-actions" *ngIf="filterPeriodo.length">
+            <button nz-button nzSize="small" nzType="link" (click)="filterPeriodo = []; applyFilters()">Limpiar</button>
+          </div>
+        </div>
+      </nz-dropdown-menu>
+    </app-card>
+  </div>
+</div>

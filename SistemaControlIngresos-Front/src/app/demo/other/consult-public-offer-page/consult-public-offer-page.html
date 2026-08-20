@@ -1,0 +1,251 @@
+<div class="row">
+  <div class="col-sm-12" *ngIf="rol !== 'Consultor'">
+    <app-card cardTitle="Registrar concurso / oferta pública" blockClass="pc-component">
+      <form [formGroup]="form" nz-form>
+        <div class="row">
+          <div class="col-md-6">
+            <nz-form-item>
+              <nz-form-label>Institución</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="id_institution" nzPlaceHolder="Seleccione institución">
+                  <nz-option *ngFor="let i of institutionList" [nzValue]="i.id_client" [nzLabel]="i.name"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div class="col-md-6">
+            <nz-form-item>
+              <nz-form-label>Año</nz-form-label>
+              <nz-form-control>
+                <nz-input-number formControlName="contest_year" [nzMin]="2000" class="w-100"></nz-input-number>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div class="col-md-6">
+            <nz-form-item>
+              <nz-form-label>Número de procedimiento</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="procedure_number" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div class="col-md-6">
+            <nz-form-item>
+              <nz-form-label>Tipo</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="contest_type" nzAllowClear nzPlaceHolder="Seleccione tipo">
+                  <nz-option nzValue="" nzLabel=""></nz-option>
+                  <nz-option nzValue="Renovación" nzLabel="Renovación"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div class="col-md-6">
+            <nz-form-item>
+              <nz-form-label>Publicación</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="publication" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div class="col-md-6">
+            <nz-form-item>
+              <nz-form-label>Presupuesto</nz-form-label>
+              <nz-form-control>
+                <nz-input-number formControlName="budget" [nzMin]="0" class="w-100"></nz-input-number>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div class="col-md-6">
+            <nz-form-item>
+              <nz-form-label>Ganador</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="id_winner" nzAllowClear nzPlaceHolder="Seleccione ganador">
+                  <nz-option *ngFor="let b of bidderList" [nzValue]="b.id_bidder" [nzLabel]="b.name"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+          <div class="col-md-6">
+            <nz-form-item>
+              <nz-form-label>Fecha adjudicación</nz-form-label>
+              <nz-form-control>
+                <input nz-input type="date" formControlName="award_date" />
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div class="col-md-12">
+            <nz-form-item>
+              <nz-form-label>Servicios</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="services" [nzMode]="'multiple'" nzPlaceHolder="Seleccione servicios">
+                  <nz-option *ngFor="let service of serviceList" [nzValue]="service.id_service" [nzLabel]="service.name"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+        </div>
+
+        <nz-form-item>
+          <nz-form-control>
+            <button type="button" class="btn btn-primary" (click)="onSubmit()">REGISTRAR</button>
+            <button type="button" class="btn btn-danger ms-2" (click)="form.reset()">BORRAR</button>
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+    </app-card>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-sm-12">
+    <app-card cardTitle="Buscador de Ofertas Públicas" blockClass="pc-component">
+      <ng-template #headerOptionsTemplate>
+        <button nz-button nzType="default" nzSize="small" (click)="resetFilters()" [disabled]="!filterInstitucion.length && !filterAnio.length && !filterProcedimiento.length && !filterTipo.length && !filterPublicacion.length && !filterGanador.length">
+          <span nz-icon nzType="clear"></span> Limpiar filtros
+        </button>
+      </ng-template>
+      <nz-table #nzTable [nzData]="listOfDisplayData" nzTableLayout="fixed" nzNoResult="Sin resultados">
+        <thead>
+          <tr>
+            <th>
+              Institución
+              <nz-filter-trigger [(nzVisible)]="visibleInstitucion" [nzActive]="filterInstitucion.length > 0" [nzDropdownMenu]="menuInstitucion">
+                <span nz-icon nzType="search"></span>
+              </nz-filter-trigger>
+            </th>
+            <th>
+              Año
+              <nz-filter-trigger [(nzVisible)]="visibleAnio" [nzActive]="filterAnio.length > 0" [nzDropdownMenu]="menuAnio">
+                <span nz-icon nzType="search"></span>
+              </nz-filter-trigger>
+            </th>
+            <th>
+              Procedimiento
+              <nz-filter-trigger [(nzVisible)]="visibleProcedimiento" [nzActive]="filterProcedimiento.length > 0" [nzDropdownMenu]="menuProcedimiento">
+                <span nz-icon nzType="search"></span>
+              </nz-filter-trigger>
+            </th>
+            <th>
+              Tipo
+              <nz-filter-trigger [(nzVisible)]="visibleTipo" [nzActive]="filterTipo.length > 0" [nzDropdownMenu]="menuTipo">
+                <span nz-icon nzType="search"></span>
+              </nz-filter-trigger>
+            </th>
+            <th>
+              Publicación
+              <nz-filter-trigger [(nzVisible)]="visiblePublicacion" [nzActive]="filterPublicacion.length > 0" [nzDropdownMenu]="menuPublicacion">
+                <span nz-icon nzType="search"></span>
+              </nz-filter-trigger>
+            </th>
+            <th>Presupuesto</th>
+            <th>
+              Ganador
+              <nz-filter-trigger [(nzVisible)]="visibleGanador" [nzActive]="filterGanador.length > 0" [nzDropdownMenu]="menuGanador">
+                <span nz-icon nzType="search"></span>
+              </nz-filter-trigger>
+            </th>
+            <th *ngIf="rol !== 'Consultor'">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of nzTable.data">
+            <td>{{ data.institution_name }}</td>
+            <td>{{ data.contest_year }}</td>
+            <td>{{ data.procedure_number }}</td>
+            <td>{{ data.contest_type }}</td>
+            <td>{{ data.publication }}</td>
+            <td>{{ data.budget | currency:'CRC':'symbol-narrow':'1.0-2' }}</td>
+            <td>{{ data.winner_name }}</td>
+            <td *ngIf="rol !== 'Consultor'">
+              <button nz-button nzType="primary" (click)="viewDetails(data)"><span nz-icon nzType="eye"></span></button>
+              <button nz-button nzType="primary" class="ms-2" (click)="edit(data)"><span nz-icon nzType="edit"></span></button>
+              <button nz-button nzType="default" nzDanger class="ms-2" (click)="deleteContest(data.id_contest)">
+                <span nz-icon nzType="delete"></span>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+
+      <nz-dropdown-menu #menuInstitucion="nzDropdownMenu">
+        <div class="ant-table-filter-dropdown">
+          <div *ngFor="let item of listOfFilterInstitucion" class="filter-check-item">
+            <label nz-checkbox [ngModel]="filterInstitucion.includes(item)" (ngModelChange)="toggleFilter(filterInstitucion, item)">
+              {{ item }}
+            </label>
+          </div>
+          <div class="filter-actions" *ngIf="filterInstitucion.length">
+            <button nz-button nzSize="small" nzType="link" (click)="filterInstitucion = []; applyFilters()">Limpiar</button>
+          </div>
+        </div>
+      </nz-dropdown-menu>
+
+      <nz-dropdown-menu #menuAnio="nzDropdownMenu">
+        <div class="ant-table-filter-dropdown">
+          <div *ngFor="let item of listOfFilterAnio" class="filter-check-item">
+            <label nz-checkbox [ngModel]="filterAnio.includes(item)" (ngModelChange)="toggleFilter(filterAnio, item)">
+              {{ item }}
+            </label>
+          </div>
+          <div class="filter-actions" *ngIf="filterAnio.length">
+            <button nz-button nzSize="small" nzType="link" (click)="filterAnio = []; applyFilters()">Limpiar</button>
+          </div>
+        </div>
+      </nz-dropdown-menu>
+
+      <nz-dropdown-menu #menuProcedimiento="nzDropdownMenu">
+        <div class="ant-table-filter-dropdown">
+          <div *ngFor="let item of listOfFilterProcedimiento" class="filter-check-item">
+            <label nz-checkbox [ngModel]="filterProcedimiento.includes(item)" (ngModelChange)="toggleFilter(filterProcedimiento, item)">
+              {{ item }}
+            </label>
+          </div>
+          <div class="filter-actions" *ngIf="filterProcedimiento.length">
+            <button nz-button nzSize="small" nzType="link" (click)="filterProcedimiento = []; applyFilters()">Limpiar</button>
+          </div>
+        </div>
+      </nz-dropdown-menu>
+
+      <nz-dropdown-menu #menuTipo="nzDropdownMenu">
+        <div class="ant-table-filter-dropdown">
+          <div *ngFor="let item of listOfFilterTipo" class="filter-check-item">
+            <label nz-checkbox [ngModel]="filterTipo.includes(item)" (ngModelChange)="toggleFilter(filterTipo, item)">
+              {{ item }}
+            </label>
+          </div>
+          <div class="filter-actions" *ngIf="filterTipo.length">
+            <button nz-button nzSize="small" nzType="link" (click)="filterTipo = []; applyFilters()">Limpiar</button>
+          </div>
+        </div>
+      </nz-dropdown-menu>
+
+      <nz-dropdown-menu #menuPublicacion="nzDropdownMenu">
+        <div class="ant-table-filter-dropdown">
+          <div *ngFor="let item of listOfFilterPublicacion" class="filter-check-item">
+            <label nz-checkbox [ngModel]="filterPublicacion.includes(item)" (ngModelChange)="toggleFilter(filterPublicacion, item)">
+              {{ item }}
+            </label>
+          </div>
+          <div class="filter-actions" *ngIf="filterPublicacion.length">
+            <button nz-button nzSize="small" nzType="link" (click)="filterPublicacion = []; applyFilters()">Limpiar</button>
+          </div>
+        </div>
+      </nz-dropdown-menu>
+
+      <nz-dropdown-menu #menuGanador="nzDropdownMenu">
+        <div class="ant-table-filter-dropdown">
+          <div *ngFor="let item of listOfFilterGanador" class="filter-check-item">
+            <label nz-checkbox [ngModel]="filterGanador.includes(item)" (ngModelChange)="toggleFilter(filterGanador, item)">
+              {{ item }}
+            </label>
+          </div>
+          <div class="filter-actions" *ngIf="filterGanador.length">
+            <button nz-button nzSize="small" nzType="link" (click)="filterGanador = []; applyFilters()">Limpiar</button>
+          </div>
+        </div>
+      </nz-dropdown-menu>
+    </app-card>
+  </div>
+</div>

@@ -1,0 +1,1676 @@
+[
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.AttendantController",
+    "Method": "GetAllAttendants",
+    "RelativePath": "api/Attendant/GetAllAttendants",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Attendant, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.AttendantController",
+    "Method": "GetByIdAttendantAsync",
+    "RelativePath": "api/Attendant/GetByIdAttendantAsync",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SistemaControlIngresos.Models.Attendant",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.AttendantController",
+    "Method": "InsertAttendantAsync",
+    "RelativePath": "api/Attendant/InsertAttendantAsync",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "attendant",
+        "Type": "SistemaControlIngresos.Models.Attendant",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.AttendantController",
+    "Method": "ToggleAttendantStatusAsync",
+    "RelativePath": "api/Attendant/ToggleAttendantStatusAsync",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "attendant",
+        "Type": "SistemaControlIngresos.Models.Attendant",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.AttendantController",
+    "Method": "UpdateAttendantAsync",
+    "RelativePath": "api/Attendant/UpdateAttendantAsync",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "attendant",
+        "Type": "SistemaControlIngresos.Models.Attendant",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.BidderController",
+    "Method": "GetAllBidders",
+    "RelativePath": "api/Bidder/GetAllBidders",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.BidderController",
+    "Method": "GetBidderById",
+    "RelativePath": "api/Bidder/GetBidderById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.BidderController",
+    "Method": "InsertBidder",
+    "RelativePath": "api/Bidder/InsertBidder",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "bidder",
+        "Type": "SistemaControlIngresos.Models.Bidder",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.BidderController",
+    "Method": "ToggleBidderStatus",
+    "RelativePath": "api/Bidder/ToggleBidderStatus",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.BidderController",
+    "Method": "UpdateBidder",
+    "RelativePath": "api/Bidder/UpdateBidder",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "bidder",
+        "Type": "SistemaControlIngresos.Models.Bidder",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ClientController",
+    "Method": "GetAllClientAsync",
+    "RelativePath": "api/Client/GetAllClientAsync",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.ClientType, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ClientController",
+    "Method": "GetByIdClientAsync",
+    "RelativePath": "api/Client/GetByIdClientAsync",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SistemaControlIngresos.Models.Client",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ClientController",
+    "Method": "InsertClientAsync",
+    "RelativePath": "api/Client/InsertClientAsync",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "client",
+        "Type": "SistemaControlIngresos.Models.Client",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ClientController",
+    "Method": "ToggleClientStatusAsync",
+    "RelativePath": "api/Client/ToggleClientStatusAsync",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "client",
+        "Type": "SistemaControlIngresos.Models.Client",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ClientController",
+    "Method": "UpdateClientAsync",
+    "RelativePath": "api/Client/UpdateClientAsync",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "client",
+        "Type": "SistemaControlIngresos.Models.Client",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ContestController",
+    "Method": "DeleteContest",
+    "RelativePath": "api/Contest/DeleteContest",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ContestController",
+    "Method": "GetAllContests",
+    "RelativePath": "api/Contest/GetAllContests",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ContestController",
+    "Method": "GetContestById",
+    "RelativePath": "api/Contest/GetContestById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ContestController",
+    "Method": "InsertContest",
+    "RelativePath": "api/Contest/InsertContest",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "SistemaControlIngresos.Models.ContestInsertDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ContestController",
+    "Method": "UpdateContest",
+    "RelativePath": "api/Contest/UpdateContest",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "SistemaControlIngresos.Models.ContestUpdateDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ContestServiceController",
+    "Method": "DeleteContestService",
+    "RelativePath": "api/ContestService/DeleteContestService",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idContest",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "idService",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ContestServiceController",
+    "Method": "GetContestServices",
+    "RelativePath": "api/ContestService/GetContestServices",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idContest",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ContestServiceController",
+    "Method": "GetServicesByContestId",
+    "RelativePath": "api/ContestService/GetServicesByContestId",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idContest",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ContestServiceController",
+    "Method": "InsertContestService",
+    "RelativePath": "api/ContestService/InsertContestService",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "payload",
+        "Type": "SistemaControlIngresos.Models.ContestServiceDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.EarningController",
+    "Method": "DeleteEarningAsync",
+    "RelativePath": "api/Earning/DeleteEarningAsync/{id_earning}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id_earning",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.EarningController",
+    "Method": "GetEarningById",
+    "RelativePath": "api/Earning/GetEarningById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SistemaControlIngresos.Models.Earnings",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.EarningController",
+    "Method": "GetEarnings",
+    "RelativePath": "api/Earning/GetEarnings",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Project, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.EarningController",
+    "Method": "InsertEarningAsync",
+    "RelativePath": "api/Earning/InsertEarningAsync",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "e",
+        "Type": "SistemaControlIngresos.Models.Earnings",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.EarningController",
+    "Method": "UpdateEarningAsync",
+    "RelativePath": "api/Earning/UpdateEarningAsync",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "e",
+        "Type": "SistemaControlIngresos.Models.Earnings",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.IncomeDistributionController",
+    "Method": "AddIncome",
+    "RelativePath": "api/IncomeDistribution/AddIncome",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "i",
+        "Type": "SistemaControlIngresos.Models.IncomeDistribution",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.IncomeDistributionController",
+    "Method": "DeleteIncome",
+    "RelativePath": "api/IncomeDistribution/DeleteIncome/{incomeID}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "incomeID",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.IncomeDistributionController",
+    "Method": "GetAllIncomes",
+    "RelativePath": "api/IncomeDistribution/GetAllIncomes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.IncomeDistribution, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.IncomeDistributionController",
+    "Method": "UpdateDateForUnpaidIncome",
+    "RelativePath": "api/IncomeDistribution/UpdateDateForUnpaidIncome",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "i",
+        "Type": "SistemaControlIngresos.Models.IncomeDistribution",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.IncomeDistributionController",
+    "Method": "UpdateIncome",
+    "RelativePath": "api/IncomeDistribution/UpdateIncome",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "i",
+        "Type": "SistemaControlIngresos.Models.IncomeDistribution",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.LogsController",
+    "Method": "GetAllLogs",
+    "RelativePath": "api/Logs/GetAllLogs",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Logs, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.LogsController",
+    "Method": "InsertLogAsync",
+    "RelativePath": "api/Logs/InsertLogAsync",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "log",
+        "Type": "SistemaControlIngresos.Models.Logs",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferController",
+    "Method": "DeleteOffer",
+    "RelativePath": "api/Offer/DeleteOffer",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferController",
+    "Method": "GetAllOffers",
+    "RelativePath": "api/Offer/GetAllOffers",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferController",
+    "Method": "GetOfferById",
+    "RelativePath": "api/Offer/GetOfferById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferController",
+    "Method": "InsertOffer",
+    "RelativePath": "api/Offer/InsertOffer",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "SistemaControlIngresos.Models.OfferInsertDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferController",
+    "Method": "UpdateOffer",
+    "RelativePath": "api/Offer/UpdateOffer",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "SistemaControlIngresos.Models.OfferUpdateDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferServiceController",
+    "Method": "DeleteOfferService",
+    "RelativePath": "api/OfferService/DeleteOfferService",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idOffer",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "idService",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferServiceController",
+    "Method": "GetOfferServices",
+    "RelativePath": "api/OfferService/GetOfferServices",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idOffer",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferServiceController",
+    "Method": "GetServicesByOfferId",
+    "RelativePath": "api/OfferService/GetServicesByOfferId",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idOffer",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferServiceController",
+    "Method": "InsertOfferService",
+    "RelativePath": "api/OfferService/InsertOfferService",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "payload",
+        "Type": "SistemaControlIngresos.Models.OfferServiceDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferStateController",
+    "Method": "GetAllOfferStates",
+    "RelativePath": "api/OfferState/GetAllOfferStates",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferStateController",
+    "Method": "GetOfferStateById",
+    "RelativePath": "api/OfferState/GetOfferStateById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferStateController",
+    "Method": "InsertOfferState",
+    "RelativePath": "api/OfferState/InsertOfferState",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "offerState",
+        "Type": "SistemaControlIngresos.Models.OfferState",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferStateController",
+    "Method": "ToggleOfferStateStatus",
+    "RelativePath": "api/OfferState/ToggleOfferStateStatus",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferStateController",
+    "Method": "UpdateOfferState",
+    "RelativePath": "api/OfferState/UpdateOfferState",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "offerState",
+        "Type": "SistemaControlIngresos.Models.OfferState",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferTypeController",
+    "Method": "GetAllOfferTypes",
+    "RelativePath": "api/OfferType/GetAllOfferTypes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferTypeController",
+    "Method": "GetOfferTypeById",
+    "RelativePath": "api/OfferType/GetOfferTypeById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferTypeController",
+    "Method": "InsertOfferType",
+    "RelativePath": "api/OfferType/InsertOfferType",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "offerType",
+        "Type": "SistemaControlIngresos.Models.OfferType",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferTypeController",
+    "Method": "ToggleOfferTypeStatus",
+    "RelativePath": "api/OfferType/ToggleOfferTypeStatus",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.OfferTypeController",
+    "Method": "UpdateOfferType",
+    "RelativePath": "api/OfferType/UpdateOfferType",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "offerType",
+        "Type": "SistemaControlIngresos.Models.OfferType",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ProjectController",
+    "Method": "GetAllProjectAsync",
+    "RelativePath": "api/Project/GetAllProjectAsync",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.ClientType, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ProjectController",
+    "Method": "GetByIdProjectAsync",
+    "RelativePath": "api/Project/GetByIdProjectAsync",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SistemaControlIngresos.Models.Project",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ProjectController",
+    "Method": "InsertProjectAsync",
+    "RelativePath": "api/Project/InsertProjectAsync",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "project",
+        "Type": "SistemaControlIngresos.Models.Project",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ProjectController",
+    "Method": "UpdateProjectAsync",
+    "RelativePath": "api/Project/UpdateProjectAsync",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "project",
+        "Type": "SistemaControlIngresos.Models.Project",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "GetAllIncomesReport",
+    "RelativePath": "api/Reports/GetAllIncomesReport",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.ReportIncomeDistribution, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportControlClients",
+    "RelativePath": "api/Reports/ReportControlClients",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_year",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SistemaControlIngresos.Models.Model_Reports.ReportControlClients",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportGetConsolidatedEarningsInColones",
+    "RelativePath": "api/Reports/ReportGetConsolidatedEarningsInColones",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SistemaControlIngresos.Models.Model_Reports.ConsolidatedEarningsInColones",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportGetEarningsInColones",
+    "RelativePath": "api/Reports/ReportGetEarningsInColones",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SistemaControlIngresos.Models.Model_Reports.EarningsInColones",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportGetEarningsInDollars",
+    "RelativePath": "api/Reports/ReportGetEarningsInDollars",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SistemaControlIngresos.Models.Model_Reports.EarningsInDollars",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportGetProjectReportByMonth",
+    "RelativePath": "api/Reports/ReportGetProjectReportByMonth",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SistemaControlIngresos.Models.ProjectReportByMonth",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportGetProjectReportByStatus",
+    "RelativePath": "api/Reports/ReportGetProjectReportByStatus",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_is_facturado",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_year",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SistemaControlIngresos.Models.ProjectReportByStatus",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportGetProjectReportByTypeSector",
+    "RelativePath": "api/Reports/ReportGetProjectReportByTypeSector",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_type_sector",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SistemaControlIngresos.Models.Model_Reports.ReportByTypeSector",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportGetProjectReportByTypeWorkAndClient",
+    "RelativePath": "api/Reports/ReportGetProjectReportByTypeWorkAndClient",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_type_work_id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_client_id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SistemaControlIngresos.Models.Model_Reports.ConsolidatedEarningsInColones",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportGetTotalEarningsMinusAmount",
+    "RelativePath": "api/Reports/ReportGetTotalEarningsMinusAmount",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_year",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_client_id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SistemaControlIngresos.Models.Model_Reports.TotalEarningsMinusAmount",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ServiceController",
+    "Method": "GetAllServices",
+    "RelativePath": "api/Service/GetAllServices",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ServiceController",
+    "Method": "GetServiceById",
+    "RelativePath": "api/Service/GetServiceById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ServiceController",
+    "Method": "InsertService",
+    "RelativePath": "api/Service/InsertService",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "service",
+        "Type": "SistemaControlIngresos.Models.Service",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ServiceController",
+    "Method": "ToggleServiceStatus",
+    "RelativePath": "api/Service/ToggleServiceStatus",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ServiceController",
+    "Method": "UpdateService",
+    "RelativePath": "api/Service/UpdateService",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "service",
+        "Type": "SistemaControlIngresos.Models.Service",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.TypeClientController",
+    "Method": "GetAllAttendants",
+    "RelativePath": "api/TypeClient/GetAllTypeClient",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.ClientType, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.TypeClientController",
+    "Method": "GetByIdTypeClientAsync",
+    "RelativePath": "api/TypeClient/GetByIdTypeClientAsync",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SistemaControlIngresos.Models.ClientType",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.TypeClientController",
+    "Method": "InsertTypeClientAsync",
+    "RelativePath": "api/TypeClient/InsertTypeClientAsync",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clientType",
+        "Type": "SistemaControlIngresos.Models.ClientType",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.TypeClientController",
+    "Method": "ToggleTypeClientStatusAsync",
+    "RelativePath": "api/TypeClient/ToggleTypeClientStatusAsync",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clientType",
+        "Type": "SistemaControlIngresos.Models.ClientType",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.TypeClientController",
+    "Method": "UpdateTypeClientAsync",
+    "RelativePath": "api/TypeClient/UpdateTypeClientAsync",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "clientType",
+        "Type": "SistemaControlIngresos.Models.ClientType",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.TypeWorkController",
+    "Method": "GetAllTypeWorkAsync",
+    "RelativePath": "api/TypeWork/GetAllTypeWorkAsync",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.TypeWork, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.TypeWorkController",
+    "Method": "GetByIdTypeWorkAsync",
+    "RelativePath": "api/TypeWork/GetByIdTypeWorkAsync",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "SistemaControlIngresos.Models.TypeWork",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.TypeWorkController",
+    "Method": "InsertTypeWorkAsync",
+    "RelativePath": "api/TypeWork/InsertTypeWorkAsync",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "typeswork",
+        "Type": "SistemaControlIngresos.Models.TypeWork",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.TypeWorkController",
+    "Method": "ToggleTypeWorkStatusAsync",
+    "RelativePath": "api/TypeWork/ToggleTypeWorkStatusAsync",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "typeswork",
+        "Type": "SistemaControlIngresos.Models.TypeWork",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.TypeWorkController",
+    "Method": "UpdateTypeWorkAsync",
+    "RelativePath": "api/TypeWork/UpdateTypeWorkAsync",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "typeswork",
+        "Type": "SistemaControlIngresos.Models.TypeWork",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.UserController",
+    "Method": "GetAllUsers",
+    "RelativePath": "api/User/GetAllUsers",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.User, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.UserController",
+    "Method": "InsertUser",
+    "RelativePath": "api/User/InsertUser",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "user",
+        "Type": "SistemaControlIngresos.Models.User",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.UserController",
+    "Method": "ToggleUserStatus",
+    "RelativePath": "api/User/ToggleUserStatus",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "user",
+        "Type": "SistemaControlIngresos.Models.User",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.UserController",
+    "Method": "UpdateUserAsync",
+    "RelativePath": "api/User/UpdateUserAsync",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "user",
+        "Type": "SistemaControlIngresos.Models.User",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.UserController",
+    "Method": "VerifyUserPassword",
+    "RelativePath": "api/User/VerifyUserPassword",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "user",
+        "Type": "SistemaControlIngresos.Models.User",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

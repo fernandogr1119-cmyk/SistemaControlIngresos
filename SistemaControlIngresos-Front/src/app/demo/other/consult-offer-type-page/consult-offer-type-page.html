@@ -1,0 +1,56 @@
+<div class="row">
+  <div class="col-sm-12" *ngIf="rol !== 'Consultor'">
+    <app-card cardTitle="Registrar Tipo de Oferta" blockClass="pc-component">
+      <form [formGroup]="form" nz-form>
+        <nz-form-item>
+          <nz-form-label>Nombre</nz-form-label>
+          <nz-form-control>
+            <input nz-input formControlName="name" />
+          </nz-form-control>
+        </nz-form-item>
+        <nz-form-item>
+          <nz-form-control>
+            <button type="button" class="btn btn-primary" (click)="onSubmit()">REGISTRAR</button>
+            <button type="button" class="btn btn-danger ms-2" (click)="form.reset()">BORRAR</button>
+          </nz-form-control>
+        </nz-form-item>
+      </form>
+    </app-card>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-sm-12">
+    <app-card cardTitle="Tipos de Oferta" blockClass="pc-component">
+      <nz-table #nzTable [nzData]="listOfDisplayData" nzTableLayout="fixed" nzNoResult="Sin resultados">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Estado</th>
+            <th *ngIf="rol !== 'Consultor'">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of nzTable.data">
+            <td>{{ data.name }}</td>
+            <td *ngIf="data.status === 'Active'">
+              <button type="button" class="btn btn-success" (click)="toggleStatus(data.id_offer_type, data.status, data.name)">
+                <span nz-icon nzType="check"></span>
+                Habilitado
+              </button>
+            </td>
+            <td *ngIf="data.status === 'Disabled'">
+              <button type="button" class="btn btn-warning" (click)="toggleStatus(data.id_offer_type, data.status, data.name)">
+                <span nz-icon nzType="exclamation-circle"></span>
+                Deshabilitado
+              </button>
+            </td>
+            <td *ngIf="rol !== 'Consultor'">
+              <button nz-button nzType="primary" (click)="edit(data)"><span nz-icon nzType="edit"></span></button>
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </app-card>
+  </div>
+</div>
