@@ -2559,11 +2559,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\FernandoGonzálezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\SistemaControlIngresos.csproj",
+      "projectUniqueName": "C:\\Users\\FernandoGonzálezRodr\\Documents\\SistemaControlIngresos\\SistemaControlIngresos\\SistemaControlIngresos\\SistemaControlIngresos.csproj",
       "projectName": "SistemaControlIngresos",
-      "projectPath": "C:\\Users\\FernandoGonzálezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\SistemaControlIngresos.csproj",
+      "projectPath": "C:\\Users\\FernandoGonzálezRodr\\Documents\\SistemaControlIngresos\\SistemaControlIngresos\\SistemaControlIngresos\\SistemaControlIngresos.csproj",
       "packagesPath": "C:\\Users\\FernandoGonzálezRodr\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\FernandoGonzálezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\obj\\",
+      "outputPath": "C:\\Users\\FernandoGonzálezRodr\\Documents\\SistemaControlIngresos\\SistemaControlIngresos\\SistemaControlIngresos\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

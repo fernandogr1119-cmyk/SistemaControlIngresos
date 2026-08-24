@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "lebyCObCY5E=",
+  "dgSpecHash": "U7h47xcLgLE=",
   "success": true,
-  "projectFilePath": "C:\\Users\\FernandoGonzálezRodr\\Documents\\GitHub\\SistemaControlIngresos\\SistemaControlIngresos\\SistemaControlIngresos.csproj",
+  "projectFilePath": "C:\\Users\\FernandoGonzálezRodr\\Documents\\SistemaControlIngresos\\SistemaControlIngresos\\SistemaControlIngresos\\SistemaControlIngresos.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\FernandoGonzálezRodr\\.nuget\\packages\\humanizer.core\\2.8.26\\humanizer.core.2.8.26.nupkg.sha512",
     "C:\\Users\\FernandoGonzálezRodr\\.nuget\\packages\\microsoft.aspnetcore.cors\\2.2.0\\microsoft.aspnetcore.cors.2.2.0.nupkg.sha512",
