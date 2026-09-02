@@ -336,6 +336,75 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "SistemaControlIngresos.Controllers.ContestBidderController",
+    "Method": "DeleteContestBidder",
+    "RelativePath": "api/ContestBidder/DeleteContestBidder",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idContest",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "idBidder",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ContestBidderController",
+    "Method": "GetContestBidders",
+    "RelativePath": "api/ContestBidder/GetContestBidders",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "idContest",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ContestBidderController",
+    "Method": "InsertContestBidder",
+    "RelativePath": "api/ContestBidder/InsertContestBidder",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "payload",
+        "Type": "SistemaControlIngresos.Models.ContestBidderDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.ContestBidderController",
+    "Method": "UpdateContestBidder",
+    "RelativePath": "api/ContestBidder/UpdateContestBidder",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "payload",
+        "Type": "SistemaControlIngresos.Models.ContestBidderDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "SistemaControlIngresos.Controllers.ContestServiceController",
     "Method": "DeleteContestService",
     "RelativePath": "api/ContestService/DeleteContestService",

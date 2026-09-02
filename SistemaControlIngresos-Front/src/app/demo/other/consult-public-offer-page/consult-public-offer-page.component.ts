@@ -173,6 +173,28 @@ export default class ConsultPublicOfferPageComponent {
     });
   }
 
+  syncContestBidders(idContest: number, participants: any[]): void {
+    if (!idContest) return;
+
+    this.contestService.getContestBidders(idContest).subscribe(existing => {
+      const existingIds = (existing ?? []).map((p: any) => Number(p.id_bidder));
+      const newIds = (participants ?? []).map((p: any) => Number(p.id_bidder));
+      const toRemove = existingIds.filter(id => !newIds.includes(id));
+
+      toRemove.forEach(id => {
+        this.contestService.deleteContestBidder(idContest, id).subscribe();
+      });
+
+      participants.forEach((p: any) => {
+        this.contestService.updateContestBidder({
+          id_contest: idContest,
+          id_bidder: p.id_bidder,
+          bid_mount: p.bid_mount
+        }).subscribe();
+      });
+    });
+  }
+
   async edit(item: any): Promise<void> {
     const institutionOptions = this.institutionList.map(i =>
       `<option value="${i.id_client}" ${Number(i.id_client) === Number(item.id_institution) ? 'selected' : ''}>${i.name}</option>`
@@ -187,15 +209,40 @@ export default class ConsultPublicOfferPageComponent {
       <option value="Renovación" ${item.contest_type === 'Renovación' ? 'selected' : ''}>Renovación</option>
     `;
 
-    const selectedServiceIds = await new Promise<number[]>((resolve) => {
-      this.contestService.getServicesByContestId(item.id_contest).subscribe((services: any[]) => {
-        resolve((services ?? []).map((service: any) => Number(service.id_service)));
-      });
-    });
+    const [selectedServiceIds, existingParticipants] = await Promise.all([
+      new Promise<number[]>((resolve) => {
+        this.contestService.getServicesByContestId(item.id_contest).subscribe((services: any[]) => {
+          resolve((services ?? []).map((service: any) => Number(service.id_service)));
+        });
+      }),
+      new Promise<any[]>((resolve) => {
+        this.contestService.getContestBidders(item.id_contest).subscribe((list: any[]) => resolve(list ?? []));
+      })
+    ]);
 
     const serviceCheckboxes = this.serviceList.map(service =>
       `<label class="offer-service-checkbox"><input type="checkbox" value="${service.id_service}" class="offer-service-check" ${selectedServiceIds.includes(Number(service.id_service)) ? 'checked' : ''}> ${service.name}</label>`
     ).join('');
+
+    const bidderSelectOptions = this.bidderList.map(b =>
+      `<option value="${b.id_bidder}">${b.name}</option>`
+    ).join('');
+
+    const participantRowsHtml = existingParticipants.map(p => {
+      const isWinner = item.id_winner && Number(p.id_bidder) === Number(item.id_winner);
+      const badge = isWinner ? ' <span class="badge bg-success">GANADOR</span>' : '';
+      return `<tr data-bidder="${p.id_bidder}"><td>${p.bidder_name}${badge}</td><td><input type="number" class="swal2-input partic-mount" style="margin:0;width:140px" value="${p.bid_mount}"></td><td><button type="button" class="btn btn-sm btn-danger btn-remove-participant">X</button></td></tr>`;
+    }).join('');
+
+    const participantTableHtml = participantRowsHtml
+      ? `<table class="table table-sm table-bordered mb-2" id="participant-table"><thead><tr><th>Empresa</th><th>Monto</th><th></th></tr></thead><tbody>${participantRowsHtml}</tbody></table>`
+      : `<div class="offer-detail-empty mb-2" id="participant-table">Sin participantes</div>`;
+
+    const newParticipantHtml =
+      `<div class="offer-detail-grid mt-2">` +
+        `<div class="offer-detail-item"><div class="offer-detail-label">Empresa</div><select id="swal-new-participant" class="swal2-input"><option value="">Seleccione empresa...</option>${bidderSelectOptions}</select></div>` +
+        `<div class="offer-detail-item"><div class="offer-detail-label">Monto</div><input id="swal-new-participant-mount" type="number" class="swal2-input" placeholder="Monto"></div>` +
+      `</div>`;
 
     Swal.fire({
       title: 'Modificar concurso',
@@ -221,6 +268,11 @@ export default class ConsultPublicOfferPageComponent {
         `<div class="offer-detail-section">` +
           `<div class="offer-detail-section-title">Servicios</div>` +
           `<div class="offer-service-list">${serviceCheckboxes}</div>` +
+        `</div>` +
+        `<div class="offer-detail-section">` +
+          `<div class="offer-detail-section-title">Participantes</div>` +
+          participantTableHtml +
+          newParticipantHtml +
         `</div>`,
       showCancelButton: true,
       confirmButtonText: 'ACEPTAR',
@@ -234,9 +286,70 @@ export default class ConsultPublicOfferPageComponent {
         actions: 'offer-modal-actions'
       },
       width: '52rem',
+      didOpen: () => {
+        const tbody = document.querySelector('#participant-table tbody');
+        if (tbody) {
+          tbody.addEventListener('click', (e: Event) => {
+            const target = e.target as HTMLElement;
+            if (target.classList.contains('btn-remove-participant')) {
+              const tr = target.closest('tr') as HTMLTableRowElement;
+              const bidId = tr?.getAttribute('data-bidder');
+              if (bidId) {
+                this.contestService.deleteContestBidder(item.id_contest, Number(bidId)).subscribe(() => {
+                  tr.remove();
+                });
+              }
+            }
+          });
+        }
+        const newPartBtn = document.querySelector('#swal-new-participant');
+        if (newPartBtn) {
+          newPartBtn.addEventListener('change', () => {
+            const select = document.getElementById('swal-new-participant') as HTMLSelectElement;
+            const mountInput = document.getElementById('swal-new-participant-mount') as HTMLInputElement;
+            const idBidder = Number(select.value);
+            const mount = Number(mountInput.value) || 0;
+            if (!idBidder) return;
+            this.contestService.insertContestBidder({
+              id_contest: item.id_contest,
+              id_bidder: idBidder,
+              bid_mount: mount
+            }).subscribe(() => {
+              const bidderObj = this.bidderList.find((b: any) => Number(b.id_bidder) === idBidder);
+              const isWinner = Number(item.id_winner) === idBidder;
+              const badge = isWinner ? ' <span class="badge bg-success">GANADOR</span>' : '';
+              const table = document.getElementById('participant-table');
+              let tbody = table?.querySelector('tbody');
+              if (!tbody) {
+                table?.remove();
+                const newTable = document.createElement('table');
+                newTable.id = 'participant-table';
+                newTable.className = 'table table-sm table-bordered mb-2';
+                newTable.innerHTML = '<thead><tr><th>Empresa</th><th>Monto</th><th></th></tr></thead><tbody></tbody>';
+                table?.parentNode?.insertBefore(newTable, table);
+                tbody = newTable.querySelector('tbody');
+              }
+              const tr = document.createElement('tr');
+              tr.setAttribute('data-bidder', String(idBidder));
+              tr.innerHTML = `<td>${bidderObj?.name ?? ''}${badge}</td><td><input type="number" class="swal2-input partic-mount" style="margin:0;width:140px" value="${mount}"></td><td><button type="button" class="btn btn-sm btn-danger btn-remove-participant">X</button></td>`;
+              tbody?.appendChild(tr);
+              select.value = '';
+              mountInput.value = '';
+            });
+          });
+        }
+      },
       preConfirm: () => {
         const checkedBoxes = document.querySelectorAll('.offer-service-check:checked');
         const selectedServices = Array.from(checkedBoxes).map(cb => Number((cb as HTMLInputElement).value));
+
+        const participantRows = document.querySelectorAll('#participant-table tbody tr');
+        const participants: any[] = [];
+        participantRows.forEach(row => {
+          const bidId = Number(row.getAttribute('data-bidder'));
+          const mountInput = row.querySelector('.partic-mount') as HTMLInputElement;
+          participants.push({ id_bidder: bidId, bid_mount: Number(mountInput.value) || 0 });
+        });
 
         return {
           id_institution: (document.getElementById('swal-institution') as HTMLSelectElement).value,
@@ -247,7 +360,8 @@ export default class ConsultPublicOfferPageComponent {
           budget: (document.getElementById('swal-budget') as HTMLInputElement).value,
           id_winner: (document.getElementById('swal-winner') as HTMLSelectElement).value,
           award_date: (document.getElementById('swal-award-date') as HTMLInputElement).value,
-          services: selectedServices
+          services: selectedServices,
+          participants: participants
         };
       }
     }).then((result) => {
@@ -267,9 +381,8 @@ export default class ConsultPublicOfferPageComponent {
 
       this.contestService.updateContestAsync(payload).subscribe((message) => {
         if (message && message.result === true) {
-          const selectedServices = result.value.services ?? [];
-          this.syncContestServices(item.id_contest, selectedServices);
-
+          this.syncContestServices(item.id_contest, result.value.services);
+          this.syncContestBidders(item.id_contest, result.value.participants);
           Swal.fire({ icon: 'success', title: 'Concurso actualizado', showConfirmButton: false, timer: 1500 });
           this.refreshData();
         }
@@ -278,11 +391,14 @@ export default class ConsultPublicOfferPageComponent {
   }
 
   async viewDetails(item: any): Promise<void> {
-    const services = await new Promise<any[]>((resolve) => {
-      this.contestService.getServicesByContestId(item.id_contest).subscribe((list: any[]) => {
-        resolve(list ?? []);
-      });
-    });
+    const [services, participants] = await Promise.all([
+      new Promise<any[]>((resolve) => {
+        this.contestService.getServicesByContestId(item.id_contest).subscribe((list: any[]) => resolve(list ?? []));
+      }),
+      new Promise<any[]>((resolve) => {
+        this.contestService.getContestBidders(item.id_contest).subscribe((list: any[]) => resolve(list ?? []));
+      })
+    ]);
 
     const serviceListHtml = services.length > 0
       ? `<ul class="offer-detail-services">${services.map(s => `<li>${s.name}</li>`).join('')}</ul>`
@@ -297,6 +413,21 @@ export default class ConsultPublicOfferPageComponent {
     const formatCurrency = (v: any) => {
       return Number(v || 0).toLocaleString('es-CR', { style: 'currency', currency: 'CRC', minimumFractionDigits: 2 });
     };
+
+    const participantsRowsHtml = participants.map(p => {
+      const isWinner = item.id_winner && Number(p.id_bidder) === Number(item.id_winner);
+      const badge = isWinner
+        ? '<span class="badge bg-success ms-2">GANADOR</span>'
+        : '';
+      return `<tr><td>${p.bidder_name ?? ''}${badge}</td><td style="text-align:right">${formatCurrency(p.bid_mount)}</td></tr>`;
+    }).join('');
+
+    const participantsHtml = participants.length > 0
+      ? `<table class="table table-sm table-bordered mb-0">
+           <thead><tr><th>Empresa</th><th style="text-align:right">Monto Ofertado</th></tr></thead>
+           <tbody>${participantsRowsHtml}</tbody>
+         </table>`
+      : `<div class="offer-detail-empty">Sin participantes registrados</div>`;
 
     Swal.fire({
       title: 'Detalle de Concurso',
@@ -322,6 +453,10 @@ export default class ConsultPublicOfferPageComponent {
         `<div class="offer-detail-section">` +
           `<div class="offer-detail-section-title">Servicios</div>` +
           serviceListHtml +
+        `</div>` +
+        `<div class="offer-detail-section">` +
+          `<div class="offer-detail-section-title">Participantes</div>` +
+          participantsHtml +
         `</div>`,
       confirmButtonText: 'CERRAR',
       customClass: {

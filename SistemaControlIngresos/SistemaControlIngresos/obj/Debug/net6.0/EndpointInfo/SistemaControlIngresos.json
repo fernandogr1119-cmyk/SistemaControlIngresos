@@ -579,6 +579,120 @@
         }
       }
     },
+    "/api/ContestBidder/GetContestBidders": {
+      "get": {
+        "tags": [
+          "ContestBidder"
+        ],
+        "parameters": [
+          {
+            "name": "idContest",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ContestBidder/InsertContestBidder": {
+      "post": {
+        "tags": [
+          "ContestBidder"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContestBidderDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContestBidderDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContestBidderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ContestBidder/UpdateContestBidder": {
+      "put": {
+        "tags": [
+          "ContestBidder"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContestBidderDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContestBidderDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContestBidderDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/ContestBidder/DeleteContestBidder": {
+      "delete": {
+        "tags": [
+          "ContestBidder"
+        ],
+        "parameters": [
+          {
+            "name": "idContest",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "idBidder",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
     "/api/ContestService/InsertContestService": {
       "post": {
         "tags": [
@@ -2906,6 +3020,24 @@
             "type": "number",
             "format": "double",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ContestBidderDto": {
+        "type": "object",
+        "properties": {
+          "id_contest": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "id_bidder": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "bid_mount": {
+            "type": "number",
+            "format": "double"
           }
         },
         "additionalProperties": false
