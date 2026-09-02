@@ -1156,6 +1156,32 @@
   },
   {
     "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportGetContestsByService",
+    "RelativePath": "api/Reports/ReportGetContestsByService",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_id_service",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.ContestsByService, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
     "Method": "ReportGetEarningsInColones",
     "RelativePath": "api/Reports/ReportGetEarningsInColones",
     "HttpMethod": "GET",
@@ -1207,6 +1233,32 @@
     "ReturnTypes": [
       {
         "Type": "SistemaControlIngresos.Models.Model_Reports.EarningsInDollars",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportGetOffersByService",
+    "RelativePath": "api/Reports/ReportGetOffersByService",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_id_service",
+        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.OffersByService, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -1346,6 +1398,32 @@
     "ReturnTypes": [
       {
         "Type": "SistemaControlIngresos.Models.Model_Reports.ConsolidatedEarningsInColones",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportGetServicesNotContracted",
+    "RelativePath": "api/Reports/ReportGetServicesNotContracted",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_year",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.ServicesNotContracted, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",

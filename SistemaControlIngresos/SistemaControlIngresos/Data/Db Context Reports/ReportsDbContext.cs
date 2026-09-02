@@ -22,6 +22,9 @@ namespace SistemaControlIngresos.Data.Db_Context_Reports
         public DbSet<ReportByTypeWorkAndClient> ReportByTypeWorkAndClient { get; set; }
         public DbSet<ReportByTypeSector> ReportByTypeSector { get; set; }
         public DbSet<ReportIncomeDistribution> ReportIncomeDistribution { get; set; }
+        public DbSet<OffersByService> OffersByService { get; set; }
+        public DbSet<ContestsByService> ContestsByService { get; set; }
+        public DbSet<ServicesNotContracted> ServicesNotContracted { get; set; }
 
         // Método OnModelCreating para configurar la entidad sin clave
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -31,7 +34,9 @@ namespace SistemaControlIngresos.Data.Db_Context_Reports
             modelBuilder.Entity<EarningsInColones>().HasNoKey();
             modelBuilder.Entity<EarningsInDollars>().HasNoKey();
             modelBuilder.Entity<ConsolidatedEarningsInColones>().HasNoKey();
-
+            modelBuilder.Entity<OffersByService>().HasNoKey();
+            modelBuilder.Entity<ContestsByService>().HasNoKey();
+            modelBuilder.Entity<ServicesNotContracted>().HasNoKey();
             base.OnModelCreating(modelBuilder);
         }
 
@@ -104,6 +109,24 @@ namespace SistemaControlIngresos.Data.Db_Context_Reports
             return await ReportIncomeDistribution.FromSqlRaw("CALL GetAllIncomesReport(@p_start_date, @p_end_date)",
                 new MySqlParameter("@p_start_date", p_start_date),
                 new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
+        }
+
+        public async Task<List<OffersByService>> ReportGetOffersByService(int? p_id_service)
+        {
+            return await OffersByService.FromSqlRaw("CALL ReportGetOffersByService(@p_id_service)",
+                new MySqlParameter("@p_id_service", p_id_service ?? (object)DBNull.Value)).ToListAsync();
+        }
+
+        public async Task<List<ContestsByService>> ReportGetContestsByService(int p_id_service)
+        {
+            return await ContestsByService.FromSqlRaw("CALL ReportGetContestsByService(@p_id_service)",
+                new MySqlParameter("@p_id_service", p_id_service)).ToListAsync();
+        }
+
+        public async Task<List<ServicesNotContracted>> ReportGetServicesNotContracted(int p_year)
+        {
+            return await ServicesNotContracted.FromSqlRaw("CALL ReportGetServicesNotContracted(@p_year)",
+                new MySqlParameter("@p_year", p_year)).ToListAsync();
         }
     }
 }

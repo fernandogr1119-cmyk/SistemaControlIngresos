@@ -87,5 +87,26 @@ namespace SistemaControlIngresos.Controllers.Controller_Report
             var report = await _context.GetAllIncomesReport(p_start_date, p_end_date);
             return Ok(report);
         }
+
+        [HttpGet("ReportGetOffersByService")]
+        public async Task<ActionResult<List<OffersByService>>> ReportGetOffersByService(int? p_id_service)
+        {
+            var reports = await _context.ReportGetOffersByService(p_id_service);
+            return Ok(reports);
+        }
+
+        [HttpGet("ReportGetContestsByService")]
+        public async Task<ActionResult<List<ContestsByService>>> ReportGetContestsByService(int p_id_service)
+        {
+            var reports = await _context.ReportGetContestsByService(p_id_service);
+            return Ok(reports);
+        }
+
+        [HttpGet("ReportGetServicesNotContracted")]
+        public async Task<ActionResult<List<ServicesNotContracted>>> ReportGetServicesNotContracted(int p_year)
+        {
+            var reports = await _context.ReportGetServicesNotContracted(p_year);
+            return Ok(reports);
+        }
     }
 }

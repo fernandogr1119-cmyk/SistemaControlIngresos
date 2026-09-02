@@ -62,22 +62,52 @@ BEGIN
     DELETE FROM CONTESTS WHERE ID_CONTEST = p_ID_CONTEST;
 END$$
 
--- Reporte Ofertas por Servicio
+-- Reporte Ofertas por Servicio (filtrado por id de servicio)
 DROP PROCEDURE IF EXISTS ReportGetOffersByService$$
 CREATE PROCEDURE ReportGetOffersByService(
-    IN p_year INT
+    IN p_id_service INT
 )
 BEGIN
     SELECT
-        S.ID_SERVICE,
-        S.NAME AS SERVICIO,
-        COUNT(DISTINCT O.ID_OFFER) AS TOTAL_OFERTAS,
-        SUM(O.HONORARIOS) AS MONTO_TOTAL
-    FROM SERVICES S
-    LEFT JOIN OFFER_SERVICES OS ON OS.ID_SERVICE = S.ID_SERVICE
-    LEFT JOIN OFFERS O ON O.ID_OFFER = OS.ID_OFFER
-                      AND YEAR(O.DATE_ENTRY) = p_year
-    GROUP BY S.ID_SERVICE, S.NAME;
+        O.ID_OFFER,
+        C.NAME AS CLIENTE,
+        OT.NAME AS TIPO_OFERTA,
+        OST.NAME AS ESTADO,
+        O.HONORARIOS,
+        O.PERIOD,
+        O.DATE_ENTRY,
+        O.OBSERVATIONS
+    FROM OFFERS O
+    JOIN OFFER_SERVICES OS ON OS.ID_OFFER = O.ID_OFFER
+    JOIN CLIENTS C        ON C.ID_CLIENT = O.ID_CLIENT
+    JOIN OFFER_TYPES OT   ON OT.ID_OFFER_TYPE = O.ID_OFFER_TYPE
+    JOIN OFFER_STATES OST ON OST.ID_OFFER_STATE = O.ID_OFFER_STATE
+    WHERE OS.ID_SERVICE = p_id_service
+    ORDER BY O.DATE_ENTRY DESC;
+END$$
+
+-- Reporte Concursos por Servicio (filtrado por id de servicio)
+DROP PROCEDURE IF EXISTS ReportGetContestsByService$$
+CREATE PROCEDURE ReportGetContestsByService(
+    IN p_id_service INT
+)
+BEGIN
+    SELECT
+        CT.ID_CONTEST,
+        CT.PROCEDURE_NUMBER,
+        CL.NAME AS INSTITUCION,
+        CT.CONTEST_TYPE,
+        CT.PUBLICATION,
+        CT.BUDGET,
+        W.NAME AS GANADOR,
+        CT.CONTEST_YEAR,
+        CT.AWARD_DATE
+    FROM CONTESTS CT
+    JOIN CONTEST_SERVICES CS ON CS.ID_CONTEST = CT.ID_CONTEST
+    LEFT JOIN CLIENTS CL ON CL.ID_CLIENT = CT.ID_INSTITUTION
+    LEFT JOIN BIDDERS W  ON W.ID_BIDDER   = CT.ID_WINNER
+    WHERE CS.ID_SERVICE = p_id_service
+    ORDER BY CT.AWARD_DATE DESC, CT.ID_CONTEST DESC;
 END$$
 
 -- Reporte Servicios no Contratados por Año
@@ -93,10 +123,15 @@ BEGIN
           SELECT OS.ID_SERVICE
           FROM OFFER_SERVICES OS
           JOIN OFFERS O ON O.ID_OFFER = OS.ID_OFFER
-          WHERE YEAR(O.DATE_ENTRY) = p_year);
+          WHERE YEAR(O.DATE_ENTRY) = p_year)
+      AND S.ID_SERVICE NOT IN (
+          SELECT CS.ID_SERVICE
+          FROM CONTEST_SERVICES CS
+          JOIN CONTESTS CT ON CT.ID_CONTEST = CS.ID_CONTEST
+          WHERE COALESCE(CT.CONTEST_YEAR, YEAR(CT.AWARD_DATE)) = p_year);
 END$$
 
--- Reporte Ofertas por Rango de Montos
+-- Reporte Ofertas y Concursos por Rango de Montos
 DROP PROCEDURE IF EXISTS ReportGetOffersByMountRange$$
 CREATE PROCEDURE ReportGetOffersByMountRange(
     IN p_min_mount DECIMAL(18,3),
@@ -105,46 +140,62 @@ CREATE PROCEDURE ReportGetOffersByMountRange(
     IN p_end_date DATE
 )
 BEGIN
-    SELECT
-        O.ID_OFFER,
-        C.NAME AS CLIENTE,
-        OT.NAME AS TIPO_OFERTA,
-        OST.NAME AS ESTADO,
-        O.HONORARIOS,
-        O.PERIOD,
-        O.DATE_ENTRY
-    FROM OFFERS O
-    JOIN CLIENTS C        ON C.ID_CLIENT = O.ID_CLIENT
-    JOIN OFFER_TYPES OT   ON OT.ID_OFFER_TYPE = O.ID_OFFER_TYPE
-    JOIN OFFER_STATES OST ON OST.ID_OFFER_STATE = O.ID_OFFER_STATE
-    WHERE O.HONORARIOS BETWEEN p_min_mount AND p_max_mount
-      AND O.DATE_ENTRY BETWEEN p_start_date AND p_end_date;
+    SELECT ORIGEN, ID_REGISTRO, CLIENTE, TIPO, ESTADO, MONTO, FECHA
+    FROM (
+        SELECT
+            'OFERTA' AS ORIGEN,
+            O.ID_OFFER AS ID_REGISTRO,
+            C.NAME AS CLIENTE,
+            OT.NAME AS TIPO,
+            OST.NAME AS ESTADO,
+            O.HONORARIOS AS MONTO,
+            O.DATE_ENTRY AS FECHA
+        FROM OFFERS O
+        JOIN CLIENTS C        ON C.ID_CLIENT = O.ID_CLIENT
+        JOIN OFFER_TYPES OT   ON OT.ID_OFFER_TYPE = O.ID_OFFER_TYPE
+        JOIN OFFER_STATES OST ON OST.ID_OFFER_STATE = O.ID_OFFER_STATE
+        WHERE O.HONORARIOS BETWEEN p_min_mount AND p_max_mount
+          AND O.DATE_ENTRY BETWEEN p_start_date AND p_end_date
+
+        UNION ALL
+
+        SELECT
+            'CONCURSO' AS ORIGEN,
+            CT.ID_CONTEST AS ID_REGISTRO,
+            CL.NAME AS CLIENTE,
+            COALESCE(W.NAME, 'Sin adjudicar') AS TIPO,
+            'Concurso' AS ESTADO,
+            CT.BUDGET AS MONTO,
+            CT.AWARD_DATE AS FECHA
+        FROM CONTESTS CT
+        LEFT JOIN CLIENTS CL ON CL.ID_CLIENT = CT.ID_INSTITUTION
+        LEFT JOIN BIDDERS W  ON W.ID_BIDDER = CT.ID_WINNER
+        WHERE CT.BUDGET BETWEEN p_min_mount AND p_max_mount
+          AND CT.AWARD_DATE BETWEEN p_start_date AND p_end_date
+    ) AS COMBINED
+    ORDER BY FECHA DESC;
 END$$
 
--- Reporte Participación en Concurso
+-- Reporte Participaciones de una Empresa en Concursos
 DROP PROCEDURE IF EXISTS ReportGetOffersContestParticipation$$
 CREATE PROCEDURE ReportGetOffersContestParticipation(
-    IN p_start_date DATE,
-    IN p_end_date DATE
+    IN p_id_bidder INT
 )
 BEGIN
     SELECT
-        O.ID_OFFER,
-        C.NAME AS CLIENTE,
-        OT.NAME AS TIPO_OFERTA,
-        OST.NAME AS ESTADO,
-        O.HONORARIOS,
-        O.DATE_ENTRY,
-        CASE WHEN EXISTS (
-            SELECT 1 FROM CONTESTS CT
-            WHERE CT.ID_INSTITUTION = O.ID_CLIENT
-              AND COALESCE(CT.CONTEST_YEAR, YEAR(CT.AWARD_DATE)) = YEAR(O.DATE_ENTRY)
-        ) THEN 'SI' ELSE 'NO' END AS PARTICIPO_CONCURSO
-    FROM OFFERS O
-    JOIN CLIENTS C        ON C.ID_CLIENT = O.ID_CLIENT
-    JOIN OFFER_TYPES OT   ON OT.ID_OFFER_TYPE = O.ID_OFFER_TYPE
-    JOIN OFFER_STATES OST ON OST.ID_OFFER_STATE = O.ID_OFFER_STATE
-    WHERE O.DATE_ENTRY BETWEEN p_start_date AND p_end_date;
+        CT.ID_CONTEST,
+        CT.PROCEDURE_NUMBER,
+        CL.NAME AS INSTITUCION,
+        CT.BUDGET AS PRESUPUESTO,
+        CB.BID_MOUNT AS MONTO_OFERTADO,
+        CASE WHEN CB.ID_BIDDER = CT.ID_WINNER
+             THEN 'GANADOR' ELSE 'PARTICIPANTE' END AS RESULTADO,
+        CT.AWARD_DATE AS FECHA
+    FROM CONTESTS CT
+    JOIN CONTEST_BIDDERS CB ON CB.ID_CONTEST = CT.ID_CONTEST
+    LEFT JOIN CLIENTS CL ON CL.ID_CLIENT = CT.ID_INSTITUTION
+    WHERE CB.ID_BIDDER = p_id_bidder
+    ORDER BY CT.AWARD_DATE DESC;
 END$$
 
 -- Reporte Competidores por Monto
