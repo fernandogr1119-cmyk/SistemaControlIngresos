@@ -1,0 +1,394 @@
+<div class="row">
+
+  <!-- Reporte: Ofertas por Servicio -->
+  <div class="col-md-12">
+    <app-card cardTitle="Ofertas por Servicio" blockClass="pc-component">
+      <form [formGroup]="reportOffersByService" nz-form>
+        <div class="row">
+          <section class="col-md-4">
+            <nz-form-item>
+              <nz-form-label>Servicio</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="id_service" nzPlaceHolder="Seleccione un servicio" [nzNotFoundContent]="'Sin resultados'">
+                  <nz-option *ngFor="let s of serviceList" [nzValue]="s.id_service" [nzLabel]="s.name"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </section>
+          <section class="col-md-8">
+            <nz-form-item>
+              <nz-form-control [nzSpan]="24">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <button type="button" class="btn btn-primary me-2" (click)="onSubmitOffersByService()">
+                      <span nz-icon nzType="search"></span>
+                      BUSCAR
+                    </button>
+                    <button type="button" class="btn btn-danger" (click)="onClearOffersByService()">
+                      <span nz-icon nzType="delete"></span>
+                      LIMPIAR
+                    </button>
+                  </div>
+                  <div>
+                    <button nz-dropdown [nzDropdownMenu]="menuOffersByService" type="button" class="btn btn-primary">
+                      <span nz-icon nzType="export"></span>
+                      EXPORTAR
+                    </button>
+                    <nz-dropdown-menu #menuOffersByService="nzDropdownMenu">
+                      <ul nz-menu>
+                        <li nz-menu-item (click)="exportOffersByService('PDF')">Exportar como PDF</li>
+                        <li nz-menu-item (click)="exportOffersByService('Excel')">Exportar como Excel</li>
+                      </ul>
+                    </nz-dropdown-menu>
+                  </div>
+                </div>
+              </nz-form-control>
+            </nz-form-item>
+          </section>
+        </div>
+      </form>
+
+      <nz-table #nzTableOffersByService [nzData]="listOffersByService" nzTableLayout="fixed" nzNoResult="Sin resultados">
+        <thead>
+          <tr>
+            <th style="text-align: center;">Id Oferta</th>
+            <th style="text-align: center;">Cliente</th>
+            <th style="text-align: center;">Tipo de Oferta</th>
+            <th style="text-align: center;">Estado</th>
+            <th style="text-align: center;">Honorarios</th>
+            <th style="text-align: center;">Período</th>
+            <th style="text-align: center;">Fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of nzTableOffersByService.data">
+            <td style="text-align: center;">{{ data.id_OFFER }}</td>
+            <td style="text-align: center;">{{ data.cliente }}</td>
+            <td style="text-align: center;">{{ data.tipo_OFERTA }}</td>
+            <td style="text-align: center;">{{ data.estado }}</td>
+            <td style="text-align: center;">{{ data.honorarios | currency:'':'':'1.0-0' }}</td>
+            <td style="text-align: center;">{{ data.period }}</td>
+            <td style="text-align: center;">{{ data.date_ENTRY | date : 'yyyy-MM-dd' }}</td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </app-card>
+  </div>
+
+  <!-- Reporte: Concursos por Servicio -->
+  <div class="col-md-12">
+    <app-card cardTitle="Concursos por Servicio" blockClass="pc-component">
+      <form [formGroup]="reportContestsByService" nz-form>
+        <div class="row">
+          <section class="col-md-4">
+            <nz-form-item>
+              <nz-form-label>Servicio</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="id_service" nzPlaceHolder="Seleccione un servicio" [nzNotFoundContent]="'Sin resultados'">
+                  <nz-option *ngFor="let s of serviceList" [nzValue]="s.id_service" [nzLabel]="s.name"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </section>
+          <section class="col-md-8">
+            <nz-form-item>
+              <nz-form-control [nzSpan]="24">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <button type="button" class="btn btn-primary me-2" (click)="onSubmitContestsByService()">
+                      <span nz-icon nzType="search"></span>
+                      BUSCAR
+                    </button>
+                    <button type="button" class="btn btn-danger" (click)="onClearContestsByService()">
+                      <span nz-icon nzType="delete"></span>
+                      LIMPIAR
+                    </button>
+                  </div>
+                  <div>
+                    <button nz-dropdown [nzDropdownMenu]="menuContestsByService" type="button" class="btn btn-primary">
+                      <span nz-icon nzType="export"></span>
+                      EXPORTAR
+                    </button>
+                    <nz-dropdown-menu #menuContestsByService="nzDropdownMenu">
+                      <ul nz-menu>
+                        <li nz-menu-item (click)="exportContestsByService('PDF')">Exportar como PDF</li>
+                        <li nz-menu-item (click)="exportContestsByService('Excel')">Exportar como Excel</li>
+                      </ul>
+                    </nz-dropdown-menu>
+                  </div>
+                </div>
+              </nz-form-control>
+            </nz-form-item>
+          </section>
+        </div>
+      </form>
+
+      <nz-table #nzTableContestsByService [nzData]="listContestsByService" nzTableLayout="fixed" nzNoResult="Sin resultados">
+        <thead>
+          <tr>
+            <th style="text-align: center;">Id Concurso</th>
+            <th style="text-align: center;">Procedimiento</th>
+            <th style="text-align: center;">Institución</th>
+            <th style="text-align: center;">Tipo</th>
+            <th style="text-align: center;">Publicación</th>
+            <th style="text-align: center;">Presupuesto</th>
+            <th style="text-align: center;">Ganador</th>
+            <th style="text-align: center;">Año</th>
+            <th style="text-align: center;">Fecha Adjudicación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of nzTableContestsByService.data">
+            <td style="text-align: center;">{{ data.id_CONTEST }}</td>
+            <td style="text-align: center;">{{ data.procedure_NUMBER }}</td>
+            <td style="text-align: center;">{{ data.institucion }}</td>
+            <td style="text-align: center;">{{ data.contest_TYPE }}</td>
+            <td style="text-align: center;">{{ data.publication }}</td>
+            <td style="text-align: center;">{{ data.budget | currency:'':'':'1.0-0' }}</td>
+            <td style="text-align: center;">{{ data.ganador }}</td>
+            <td style="text-align: center;">{{ data.contest_YEAR }}</td>
+            <td style="text-align: center;">{{ data.award_DATE | date : 'yyyy-MM-dd' }}</td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </app-card>
+  </div>
+
+  <!-- Reporte: Servicios no Contratados por Año -->
+  <div class="col-md-12">
+    <app-card cardTitle="Servicios no Contratados por Año" blockClass="pc-component">
+      <form [formGroup]="reportServicesNotContracted" nz-form>
+        <div class="row">
+          <section class="col-md-4">
+            <nz-form-item>
+              <nz-form-label>Año</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="year" type="number" min="1900" max="2100" />
+              </nz-form-control>
+            </nz-form-item>
+          </section>
+          <section class="col-md-8">
+            <nz-form-item>
+              <nz-form-control [nzSpan]="24">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <button type="button" class="btn btn-primary me-2" (click)="onSubmitServicesNotContracted()">
+                      <span nz-icon nzType="search"></span>
+                      BUSCAR
+                    </button>
+                    <button type="button" class="btn btn-danger" (click)="onClearServicesNotContracted()">
+                      <span nz-icon nzType="delete"></span>
+                      LIMPIAR
+                    </button>
+                  </div>
+                  <div>
+                    <button nz-dropdown [nzDropdownMenu]="menuServicesNotContracted" type="button" class="btn btn-primary">
+                      <span nz-icon nzType="export"></span>
+                      EXPORTAR
+                    </button>
+                    <nz-dropdown-menu #menuServicesNotContracted="nzDropdownMenu">
+                      <ul nz-menu>
+                        <li nz-menu-item (click)="exportServicesNotContracted('PDF')">Exportar como PDF</li>
+                        <li nz-menu-item (click)="exportServicesNotContracted('Excel')">Exportar como Excel</li>
+                      </ul>
+                    </nz-dropdown-menu>
+                  </div>
+                </div>
+              </nz-form-control>
+            </nz-form-item>
+          </section>
+        </div>
+      </form>
+
+      <nz-table #nzTableServicesNotContracted [nzData]="listServicesNotContracted" nzTableLayout="fixed" nzNoResult="Sin resultados">
+        <thead>
+          <tr>
+            <th style="text-align: center;">Id Servicio</th>
+            <th style="text-align: center;">Servicio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of nzTableServicesNotContracted.data">
+            <td style="text-align: center;">{{ data.id_SERVICE }}</td>
+            <td style="text-align: center;">{{ data.servicio }}</td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </app-card>
+  </div>
+
+  <!-- Reporte: Ofertas y Concursos por Rango de Montos -->
+  <div class="col-md-12">
+    <app-card cardTitle="Ofertas y Concursos por Rango de Montos" blockClass="pc-component">
+      <form [formGroup]="reportOffersByMountRange" nz-form>
+        <div class="row">
+          <section class="col-md-3">
+            <nz-form-item>
+              <nz-form-label>Monto Mínimo</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="min_amount" type="number" min="0" />
+              </nz-form-control>
+            </nz-form-item>
+          </section>
+          <section class="col-md-3">
+            <nz-form-item>
+              <nz-form-label>Monto Máximo</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="max_amount" type="number" min="0" />
+              </nz-form-control>
+            </nz-form-item>
+          </section>
+          <section class="col-md-3">
+            <nz-form-item>
+              <nz-form-label>Fecha Inicio</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="start_date" type="date" />
+              </nz-form-control>
+            </nz-form-item>
+          </section>
+          <section class="col-md-3">
+            <nz-form-item>
+              <nz-form-label>Fecha Fin</nz-form-label>
+              <nz-form-control>
+                <input nz-input formControlName="end_date" type="date" />
+              </nz-form-control>
+            </nz-form-item>
+          </section>
+        </div>
+        <div class="row">
+          <section class="col-md-12">
+            <nz-form-item>
+              <nz-form-control [nzSpan]="24">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <button type="button" class="btn btn-primary me-2" (click)="onSubmitOffersByMountRange()">
+                      <span nz-icon nzType="search"></span>
+                      BUSCAR
+                    </button>
+                    <button type="button" class="btn btn-danger" (click)="onClearOffersByMountRange()">
+                      <span nz-icon nzType="delete"></span>
+                      LIMPIAR
+                    </button>
+                  </div>
+                  <div>
+                    <button nz-dropdown [nzDropdownMenu]="menuOffersByMountRange" type="button" class="btn btn-primary">
+                      <span nz-icon nzType="export"></span>
+                      EXPORTAR
+                    </button>
+                    <nz-dropdown-menu #menuOffersByMountRange="nzDropdownMenu">
+                      <ul nz-menu>
+                        <li nz-menu-item (click)="exportOffersByMountRange('PDF')">Exportar como PDF</li>
+                        <li nz-menu-item (click)="exportOffersByMountRange('Excel')">Exportar como Excel</li>
+                      </ul>
+                    </nz-dropdown-menu>
+                  </div>
+                </div>
+              </nz-form-control>
+            </nz-form-item>
+          </section>
+        </div>
+      </form>
+
+      <nz-table #nzTableOffersByMountRange [nzData]="listOffersByMountRange" nzTableLayout="fixed" nzNoResult="Sin resultados">
+        <thead>
+          <tr>
+            <th style="text-align: center;">Origen</th>
+            <th style="text-align: center;">Id Registro</th>
+            <th style="text-align: center;">Cliente</th>
+            <th style="text-align: center;">Tipo</th>
+            <th style="text-align: center;">Estado</th>
+            <th style="text-align: center;">Monto</th>
+            <th style="text-align: center;">Fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of nzTableOffersByMountRange.data">
+            <td style="text-align: center;">{{ data.origen }}</td>
+            <td style="text-align: center;">{{ data.id_REGISTRO }}</td>
+            <td style="text-align: center;">{{ data.cliente }}</td>
+            <td style="text-align: center;">{{ data.tipo }}</td>
+            <td style="text-align: center;">{{ data.estado }}</td>
+            <td style="text-align: center;">{{ data.monto | currency:'':'':'1.0-0' }}</td>
+            <td style="text-align: center;">{{ data.fecha | date : 'yyyy-MM-dd' }}</td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </app-card>
+  </div>
+
+  <!-- Reporte: Participaciones de una Empresa en Concursos -->
+  <div class="col-md-12">
+    <app-card cardTitle="Participaciones de una Empresa en Concursos" blockClass="pc-component">
+      <form [formGroup]="reportOffersContestParticipation" nz-form>
+        <div class="row">
+          <section class="col-md-6">
+            <nz-form-item>
+              <nz-form-label>Empresa</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="id_bidder" nzPlaceHolder="Seleccione una empresa" [nzNotFoundContent]="'Sin resultados'">
+                  <nz-option *ngFor="let b of bidderList" [nzValue]="b.id_bidder" [nzLabel]="b.name"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </section>
+          <section class="col-md-6">
+            <nz-form-item>
+              <nz-form-control [nzSpan]="24">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <button type="button" class="btn btn-primary me-2" (click)="onSubmitOffersContestParticipation()">
+                      <span nz-icon nzType="search"></span>
+                      BUSCAR
+                    </button>
+                    <button type="button" class="btn btn-danger" (click)="onClearOffersContestParticipation()">
+                      <span nz-icon nzType="delete"></span>
+                      LIMPIAR
+                    </button>
+                  </div>
+                  <div>
+                    <button nz-dropdown [nzDropdownMenu]="menuOffersContestParticipation" type="button" class="btn btn-primary">
+                      <span nz-icon nzType="export"></span>
+                      EXPORTAR
+                    </button>
+                    <nz-dropdown-menu #menuOffersContestParticipation="nzDropdownMenu">
+                      <ul nz-menu>
+                        <li nz-menu-item (click)="exportOffersContestParticipation('PDF')">Exportar como PDF</li>
+                        <li nz-menu-item (click)="exportOffersContestParticipation('Excel')">Exportar como Excel</li>
+                      </ul>
+                    </nz-dropdown-menu>
+                  </div>
+                </div>
+              </nz-form-control>
+            </nz-form-item>
+          </section>
+        </div>
+      </form>
+
+      <nz-table #nzTableOffersContestParticipation [nzData]="listOffersContestParticipation" nzTableLayout="fixed" nzNoResult="Sin resultados">
+        <thead>
+          <tr>
+            <th style="text-align: center;">Id Concurso</th>
+            <th style="text-align: center;">Procedimiento</th>
+            <th style="text-align: center;">Institución</th>
+            <th style="text-align: center;">Presupuesto</th>
+            <th style="text-align: center;">Monto Ofertado</th>
+            <th style="text-align: center;">Resultado</th>
+            <th style="text-align: center;">Fecha</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let data of nzTableOffersContestParticipation.data">
+            <td style="text-align: center;">{{ data.id_CONTEST }}</td>
+            <td style="text-align: center;">{{ data.procedure_NUMBER }}</td>
+            <td style="text-align: center;">{{ data.institucion }}</td>
+            <td style="text-align: center;">{{ data.presupuesto | currency:'':'':'1.0-0' }}</td>
+            <td style="text-align: center;">{{ data.monto_OFERTADO | currency:'':'':'1.0-0' }}</td>
+            <td style="text-align: center;">{{ data.resultado }}</td>
+            <td style="text-align: center;">{{ data.fecha | date : 'yyyy-MM-dd' }}</td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </app-card>
+  </div>
+
+</div>

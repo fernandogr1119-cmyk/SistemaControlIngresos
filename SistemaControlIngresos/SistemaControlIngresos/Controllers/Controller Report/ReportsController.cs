@@ -108,5 +108,19 @@ namespace SistemaControlIngresos.Controllers.Controller_Report
             var reports = await _context.ReportGetServicesNotContracted(p_year);
             return Ok(reports);
         }
+
+        [HttpGet("ReportGetOffersByMountRange")]
+        public async Task<ActionResult<List<OffersByMountRange>>> ReportGetOffersByMountRange(decimal p_min_mount, decimal p_max_mount, DateTime p_start_date, DateTime p_end_date)
+        {
+            var reports = await _context.ReportGetOffersByMountRange(p_min_mount, p_max_mount, p_start_date, p_end_date);
+            return Ok(reports);
+        }
+
+        [HttpGet("ReportGetOffersContestParticipation")]
+        public async Task<ActionResult<List<OffersContestParticipation>>> ReportGetOffersContestParticipation(int p_id_bidder)
+        {
+            var reports = await _context.ReportGetOffersContestParticipation(p_id_bidder);
+            return Ok(reports);
+        }
     }
 }

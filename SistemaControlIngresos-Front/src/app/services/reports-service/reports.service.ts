@@ -107,4 +107,40 @@ export class ReportsService {
     });
   }
 
+  // Reportes de Ofertas y Concursos
+  getOffersByService(p_id_service: number): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/ReportGetOffersByService`, {
+      params: { p_id_service: p_id_service.toString() }
+    });
+  }
+
+  getContestsByService(p_id_service: number): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/ReportGetContestsByService`, {
+      params: { p_id_service: p_id_service.toString() }
+    });
+  }
+
+  getServicesNotContracted(p_year: number): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/ReportGetServicesNotContracted`, {
+      params: { p_year: p_year.toString() }
+    });
+  }
+
+  getOffersByMountRange(p_min_mount: number, p_max_mount: number, dateBegin: string, dateEnd: string): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/ReportGetOffersByMountRange`, {
+      params: {
+        p_min_mount: p_min_mount.toString(),
+        p_max_mount: p_max_mount.toString(),
+        p_start_date: dateBegin.toString(),
+        p_end_date: dateEnd.toString()
+      }
+    });
+  }
+
+  getOffersContestParticipation(p_id_bidder: number): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/ReportGetOffersContestParticipation`, {
+      params: { p_id_bidder: p_id_bidder.toString() }
+    });
+  }
+
 }

@@ -1244,6 +1244,47 @@
   },
   {
     "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportGetOffersByMountRange",
+    "RelativePath": "api/Reports/ReportGetOffersByMountRange",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_min_mount",
+        "Type": "System.Decimal",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_max_mount",
+        "Type": "System.Decimal",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.OffersByMountRange, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
     "Method": "ReportGetOffersByService",
     "RelativePath": "api/Reports/ReportGetOffersByService",
     "HttpMethod": "GET",
@@ -1259,6 +1300,32 @@
     "ReturnTypes": [
       {
         "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.OffersByService, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportGetOffersContestParticipation",
+    "RelativePath": "api/Reports/ReportGetOffersContestParticipation",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_id_bidder",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.OffersContestParticipation, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",

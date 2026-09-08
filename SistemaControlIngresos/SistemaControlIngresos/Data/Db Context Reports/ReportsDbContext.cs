@@ -25,6 +25,8 @@ namespace SistemaControlIngresos.Data.Db_Context_Reports
         public DbSet<OffersByService> OffersByService { get; set; }
         public DbSet<ContestsByService> ContestsByService { get; set; }
         public DbSet<ServicesNotContracted> ServicesNotContracted { get; set; }
+        public DbSet<OffersByMountRange> OffersByMountRange { get; set; }
+        public DbSet<OffersContestParticipation> OffersContestParticipation { get; set; }
 
         // Método OnModelCreating para configurar la entidad sin clave
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -37,6 +39,8 @@ namespace SistemaControlIngresos.Data.Db_Context_Reports
             modelBuilder.Entity<OffersByService>().HasNoKey();
             modelBuilder.Entity<ContestsByService>().HasNoKey();
             modelBuilder.Entity<ServicesNotContracted>().HasNoKey();
+            modelBuilder.Entity<OffersByMountRange>().HasNoKey();
+            modelBuilder.Entity<OffersContestParticipation>().HasNoKey();
             base.OnModelCreating(modelBuilder);
         }
 
@@ -127,6 +131,21 @@ namespace SistemaControlIngresos.Data.Db_Context_Reports
         {
             return await ServicesNotContracted.FromSqlRaw("CALL ReportGetServicesNotContracted(@p_year)",
                 new MySqlParameter("@p_year", p_year)).ToListAsync();
+        }
+
+        public async Task<List<OffersByMountRange>> ReportGetOffersByMountRange(decimal p_min_mount, decimal p_max_mount, DateTime p_start_date, DateTime p_end_date)
+        {
+            return await OffersByMountRange.FromSqlRaw("CALL ReportGetOffersByMountRange(@p_min_mount, @p_max_mount, @p_start_date, @p_end_date)",
+                new MySqlParameter("@p_min_mount", p_min_mount),
+                new MySqlParameter("@p_max_mount", p_max_mount),
+                new MySqlParameter("@p_start_date", p_start_date),
+                new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
+        }
+
+        public async Task<List<OffersContestParticipation>> ReportGetOffersContestParticipation(int p_id_bidder)
+        {
+            return await OffersContestParticipation.FromSqlRaw("CALL ReportGetOffersContestParticipation(@p_id_bidder)",
+                new MySqlParameter("@p_id_bidder", p_id_bidder)).ToListAsync();
         }
     }
 }

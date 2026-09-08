@@ -145,6 +145,14 @@ export const NavigationItems: NavigationItem[] = [
         url: '/consult-bidder-page',
         classes: 'nav-item',
         icon: 'shop'
+      },
+      {
+        id: 'offersReport',
+        title: 'Reportes de Ofertas y Concursos',
+        type: 'item',
+        url: '/offers-report-page',
+        classes: 'nav-item',
+        icon: 'bar-chart'
       }
     ]
   },

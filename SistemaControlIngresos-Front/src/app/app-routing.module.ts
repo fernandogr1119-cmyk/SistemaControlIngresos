@@ -102,6 +102,11 @@ const routes: Routes = [
         loadComponent: () => import('./demo/other/consult-bidder-page/consult-bidder-page.component'),
         canActivate: [AuthGuard]
       },
+      {
+        path: 'offers-report-page',
+        loadComponent: () => import('./demo/other/offers-report-page/offers-report-page.component'),
+        canActivate: [AuthGuard]
+      },
 
     ]
   },

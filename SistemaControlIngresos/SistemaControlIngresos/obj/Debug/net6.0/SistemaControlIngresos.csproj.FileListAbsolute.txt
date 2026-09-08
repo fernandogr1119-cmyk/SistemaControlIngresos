@@ -211,4 +211,12 @@ C:\Users\FernandoGonzálezRodr\Documents\SistemaControlIngresos\SistemaControlIn
 C:\Users\FernandoGonzálezRodr\Documents\SistemaControlIngresos\SistemaControlIngresos\SistemaControlIngresos\obj\Debug\net6.0\SistemaControlIngresos.pdb
 C:\Users\FernandoGonzálezRodr\Documents\SistemaControlIngresos\SistemaControlIngresos\SistemaControlIngresos\obj\Debug\net6.0\SistemaControlIngresos.genruntimeconfig.cache
 C:\Users\FernandoGonzálezRodr\Documents\SistemaControlIngresos\SistemaControlIngresos\SistemaControlIngresos\obj\Debug\net6.0\ref\SistemaControlIngresos.dll
+C:\Users\FernandoGonzálezRodr\AppData\Local\Temp\opencode\buildcheck\appsettings.Development.json
+C:\Users\FernandoGonzálezRodr\AppData\Local\Temp\opencode\buildcheck\appsettings.json
+C:\Users\FernandoGonzálezRodr\AppData\Local\Temp\opencode\buildcheck\SistemaControlIngresos.staticwebassets.endpoints.json
+C:\Users\FernandoGonzálezRodr\AppData\Local\Temp\opencode\buildcheck\SistemaControlIngresos.exe
+C:\Users\FernandoGonzálezRodr\AppData\Local\Temp\opencode\buildcheck\SistemaControlIngresos.deps.json
+C:\Users\FernandoGonzálezRodr\AppData\Local\Temp\opencode\buildcheck\SistemaControlIngresos.runtimeconfig.json
+C:\Users\FernandoGonzálezRodr\AppData\Local\Temp\opencode\buildcheck\SistemaControlIngresos.dll
+C:\Users\FernandoGonzálezRodr\AppData\Local\Temp\opencode\buildcheck\SistemaControlIngresos.pdb
 C:\Users\FernandoGonzálezRodr\Documents\SistemaControlIngresos\SistemaControlIngresos\SistemaControlIngresos\obj\Debug\net6.0\staticwebassets.upToDateCheck.txt
