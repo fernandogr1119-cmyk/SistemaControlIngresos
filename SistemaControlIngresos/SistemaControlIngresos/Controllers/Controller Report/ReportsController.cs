@@ -122,5 +122,33 @@ namespace SistemaControlIngresos.Controllers.Controller_Report
             var reports = await _context.ReportGetOffersContestParticipation(p_id_bidder);
             return Ok(reports);
         }
+
+        [HttpGet("ReportGetBiddersByContest")]
+        public async Task<ActionResult<List<BiddersByContest>>> ReportGetBiddersByContest(decimal p_min_mount, decimal p_max_mount)
+        {
+            var reports = await _context.ReportGetBiddersByContest(p_min_mount, p_max_mount);
+            return Ok(reports);
+        }
+
+        [HttpGet("ReportGetClientHistory")]
+        public async Task<ActionResult<List<ClientHistory>>> ReportGetClientHistory(int p_ID_CLIENT)
+        {
+            var reports = await _context.ReportGetClientHistory(p_ID_CLIENT);
+            return Ok(reports);
+        }
+
+        [HttpGet("ReportMonthlyStats")]
+        public async Task<ActionResult<List<MonthlyStats>>> ReportMonthlyStats(int p_year)
+        {
+            var reports = await _context.ReportMonthlyStats(p_year);
+            return Ok(reports);
+        }
+
+        [HttpGet("ReportMonthlyDetail")]
+        public async Task<ActionResult<List<MonthlyDetail>>> ReportMonthlyDetail(int p_year, int p_month)
+        {
+            var reports = await _context.ReportMonthlyDetail(p_year, p_month);
+            return Ok(reports);
+        }
     }
 }

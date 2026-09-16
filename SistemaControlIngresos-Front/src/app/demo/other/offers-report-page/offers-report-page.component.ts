@@ -22,8 +22,15 @@ import { headerImageBase64, footerImageBase64 } from '../../default/dashboard/im
 import { ReportsService } from 'src/app/services/reports-service/reports.service';
 import { ServiceService } from 'src/app/services/service-service/service.service';
 import { BidderService } from 'src/app/services/bidder-service/bidder.service';
+import { ClientServiceService } from 'src/app/services/client-service/client-service.service';
 import { LogService } from 'src/app/services/logs-service/log.service';
 import { AuthService } from '../../authentication/login/authService';
+
+interface ColDef {
+  header: string;
+  key: string;
+  type: 'text' | 'money' | 'date' | 'int';
+}
 
 @Component({
   selector: 'app-offers-report-page',
@@ -61,12 +68,35 @@ export default class OffersReportPageComponent {
 
   serviceList: any[] = [];
   bidderList: any[] = [];
+  clientList: any[] = [];
+
+  reportBiddersByContest: FormGroup;
+  listBiddersByContest: any[] = [];
+
+  reportClientHistory: FormGroup;
+  listClientHistory: any[] = [];
+
+  reportMonthlyStats: FormGroup;
+  listMonthlyStats: any[] = [];
+
+  reportMonthlyDetail: FormGroup;
+  listMonthlyDetail: any[] = [];
+
+  monthList = [
+    { value: 1, label: 'Enero' }, { value: 2, label: 'Febrero' },
+    { value: 3, label: 'Marzo' }, { value: 4, label: 'Abril' },
+    { value: 5, label: 'Mayo' }, { value: 6, label: 'Junio' },
+    { value: 7, label: 'Julio' }, { value: 8, label: 'Agosto' },
+    { value: 9, label: 'Septiembre' }, { value: 10, label: 'Octubre' },
+    { value: 11, label: 'Noviembre' }, { value: 12, label: 'Diciembre' }
+  ];
 
   constructor(
     private fb: FormBuilder,
     private reportsService: ReportsService,
     private serviceService: ServiceService,
     private bidderService: BidderService,
+    private clientService: ClientServiceService,
     private logService: LogService,
     private authService: AuthService
   ) {
@@ -95,12 +125,34 @@ export default class OffersReportPageComponent {
       id_bidder: [null, Validators.required]
     });
 
+    this.reportBiddersByContest = this.fb.group({
+      min_mount: [null, Validators.required],
+      max_mount: [null, Validators.required]
+    });
+
+    this.reportClientHistory = this.fb.group({
+      id_client: [null, Validators.required]
+    });
+
+    this.reportMonthlyStats = this.fb.group({
+      year: [null, Validators.required]
+    });
+
+    this.reportMonthlyDetail = this.fb.group({
+      year: [null, Validators.required],
+      month: [null, Validators.required]
+    });
+
     this.serviceService.getAllServices().subscribe(list => {
       this.serviceList = list;
     });
 
     this.bidderService.getAllBidders().subscribe(list => {
       this.bidderList = list;
+    });
+
+    this.clientService.getAllClient().subscribe(list => {
+      this.clientList = list;
     });
   }
 
@@ -122,20 +174,16 @@ export default class OffersReportPageComponent {
     if (!this.listOffersByService || this.listOffersByService.length === 0) { return; }
     const service = this.serviceList.find((s: any) => s.id_service === this.reportOffersByService.value.id_service);
     const title = `Ofertas por Servicio - ${service?.name ?? ''}`;
-    const rows = this.listOffersByService.map((item: any) => ({
-      'Id Oferta': item.id_OFFER,
-      'Cliente': item.cliente,
-      'Tipo de Oferta': item.tipo_OFERTA,
-      'Estado': item.estado,
-      'Honorarios': item.honorarios,
-      'Período': item.period,
-      'Fecha': this.formatDate(item.date_ENTRY)
-    }));
-    if (format === 'PDF') {
-      this.exportPdfHojas(rows, title, 'Ofertas por Servicio');
-    } else {
-      this.exportExcel(rows, 'ofertas_por_servicio', title);
-    }
+    const defs: ColDef[] = [
+      { header: 'Id Oferta', key: 'id_OFFER', type: 'int' },
+      { header: 'Cliente', key: 'cliente', type: 'text' },
+      { header: 'Tipo de Oferta', key: 'tipo_OFERTA', type: 'text' },
+      { header: 'Estado', key: 'estado', type: 'text' },
+      { header: 'Honorarios', key: 'honorarios', type: 'money' },
+      { header: 'Período', key: 'period', type: 'text' },
+      { header: 'Fecha', key: 'date_ENTRY', type: 'date' }
+    ];
+    this.exportReportRows(format, defs, this.listOffersByService, title, 'Ofertas por Servicio', 'ofertas_por_servicio');
   }
 
   // ==================== CONCURSOS POR SERVICIO ====================
@@ -156,22 +204,18 @@ export default class OffersReportPageComponent {
     if (!this.listContestsByService || this.listContestsByService.length === 0) { return; }
     const service = this.serviceList.find((s: any) => s.id_service === this.reportContestsByService.value.id_service);
     const title = `Concursos por Servicio - ${service?.name ?? ''}`;
-    const rows = this.listContestsByService.map((item: any) => ({
-      'Id Concurso': item.id_CONTEST,
-      'Procedimiento': item.procedure_NUMBER,
-      'Institución': item.institucion,
-      'Tipo': item.contest_TYPE,
-      'Publicación': item.publication,
-      'Presupuesto': item.budget,
-      'Ganador': item.ganador,
-      'Año': item.contest_YEAR,
-      'Fecha Adjudicación': this.formatDate(item.award_DATE)
-    }));
-    if (format === 'PDF') {
-      this.exportPdfHojas(rows, title, 'Concursos por Servicio');
-    } else {
-      this.exportExcel(rows, 'concursos_por_servicio', title);
-    }
+    const defs: ColDef[] = [
+      { header: 'Id Concurso', key: 'id_CONTEST', type: 'int' },
+      { header: 'Procedimiento', key: 'procedure_NUMBER', type: 'text' },
+      { header: 'Institución', key: 'institucion', type: 'text' },
+      { header: 'Tipo', key: 'contest_TYPE', type: 'text' },
+      { header: 'Publicación', key: 'publication', type: 'text' },
+      { header: 'Presupuesto', key: 'budget', type: 'money' },
+      { header: 'Ganador', key: 'ganador', type: 'text' },
+      { header: 'Año', key: 'contest_YEAR', type: 'int' },
+      { header: 'Fecha Adjudicación', key: 'award_DATE', type: 'date' }
+    ];
+    this.exportReportRows(format, defs, this.listContestsByService, title, 'Concursos por Servicio', 'concursos_por_servicio');
   }
 
   // ==================== SERVICIOS NO CONTRATADOS ====================
@@ -191,15 +235,11 @@ export default class OffersReportPageComponent {
   exportServicesNotContracted(format: string): void {
     if (!this.listServicesNotContracted || this.listServicesNotContracted.length === 0) { return; }
     const title = `Servicios no Contratados ${this.reportServicesNotContracted.value.year}`;
-    const rows = this.listServicesNotContracted.map((item: any) => ({
-      'Id Servicio': item.id_SERVICE,
-      'Servicio': item.servicio
-    }));
-    if (format === 'PDF') {
-      this.exportPdfHojas(rows, title, 'Servicios no Contratados');
-    } else {
-      this.exportExcel(rows, 'servicios_no_contratados', title);
-    }
+    const defs: ColDef[] = [
+      { header: 'Id Servicio', key: 'id_SERVICE', type: 'int' },
+      { header: 'Servicio', key: 'servicio', type: 'text' }
+    ];
+    this.exportReportRows(format, defs, this.listServicesNotContracted, title, 'Servicios no Contratados', 'servicios_no_contratados');
   }
 
   // ==================== OFERTAS Y CONCURSOS POR RANGO DE MONTOS ====================
@@ -220,20 +260,16 @@ export default class OffersReportPageComponent {
     if (!this.listOffersByMountRange || this.listOffersByMountRange.length === 0) { return; }
     const v = this.reportOffersByMountRange.value;
     const title = `Ofertas y Concursos ${v.min_amount} - ${v.max_amount}`;
-    const rows = this.listOffersByMountRange.map((item: any) => ({
-      'Origen': item.origen,
-      'Id Registro': item.id_REGISTRO,
-      'Cliente': item.cliente,
-      'Tipo': item.tipo,
-      'Estado': item.estado,
-      'Monto': item.monto,
-      'Fecha': this.formatDate(item.fecha)
-    }));
-    if (format === 'PDF') {
-      this.exportPdfHojas(rows, title, 'Ofertas y Concursos por Rango de Montos');
-    } else {
-      this.exportExcel(rows, 'ofertas_y_concursos_por_rango', title);
-    }
+    const defs: ColDef[] = [
+      { header: 'Origen', key: 'origen', type: 'text' },
+      { header: 'Id Registro', key: 'id_REGISTRO', type: 'int' },
+      { header: 'Cliente', key: 'cliente', type: 'text' },
+      { header: 'Tipo', key: 'tipo', type: 'text' },
+      { header: 'Estado', key: 'estado', type: 'text' },
+      { header: 'Monto', key: 'monto', type: 'money' },
+      { header: 'Fecha', key: 'fecha', type: 'date' }
+    ];
+    this.exportReportRows(format, defs, this.listOffersByMountRange, title, 'Ofertas y Concursos por Rango de Montos', 'ofertas_y_concursos_por_rango');
   }
 
   // ==================== PARTICIPACIONES EN CONCURSOS ====================
@@ -254,20 +290,134 @@ export default class OffersReportPageComponent {
     if (!this.listOffersContestParticipation || this.listOffersContestParticipation.length === 0) { return; }
     const bidder = this.bidderList.find((b: any) => b.id_bidder === this.reportOffersContestParticipation.value.id_bidder);
     const title = `Participaciones en Concursos - ${bidder?.name ?? ''}`;
-    const rows = this.listOffersContestParticipation.map((item: any) => ({
-      'Id Concurso': item.id_CONTEST,
-      'Procedimiento': item.procedure_NUMBER,
-      'Institución': item.institucion,
-      'Presupuesto': item.presupuesto,
-      'Monto Ofertado': item.monto_OFERTADO,
-      'Resultado': item.resultado,
-      'Fecha': this.formatDate(item.fecha)
-    }));
-    if (format === 'PDF') {
-      this.exportPdfHojas(rows, title, 'Participaciones en Concursos');
-    } else {
-      this.exportExcel(rows, 'participaciones_en_concursos', title);
-    }
+    const defs: ColDef[] = [
+      { header: 'Id Concurso', key: 'id_CONTEST', type: 'int' },
+      { header: 'Procedimiento', key: 'procedure_NUMBER', type: 'text' },
+      { header: 'Institución', key: 'institucion', type: 'text' },
+      { header: 'Presupuesto', key: 'presupuesto', type: 'money' },
+      { header: 'Monto Ofertado', key: 'monto_OFERTADO', type: 'money' },
+      { header: 'Resultado', key: 'resultado', type: 'text' },
+      { header: 'Fecha', key: 'fecha', type: 'date' }
+    ];
+    this.exportReportRows(format, defs, this.listOffersContestParticipation, title, 'Participaciones en Concursos', 'participaciones_en_concursos');
+  }
+
+  // ==================== COMPETIDORES EN CONCURSOS ====================
+  onSubmitBiddersByContest(): void {
+    if (this.reportBiddersByContest.invalid) { return; }
+    const v = this.reportBiddersByContest.value;
+    this.reportsService.getBiddersByContest(v.min_mount, v.max_mount).subscribe(list => {
+      this.listBiddersByContest = list;
+    });
+  }
+
+  onClearBiddersByContest(): void {
+    this.reportBiddersByContest.reset();
+    this.listBiddersByContest = [];
+  }
+
+  exportBiddersByContest(format: string): void {
+    if (!this.listBiddersByContest || this.listBiddersByContest.length === 0) { return; }
+    const title = `Competidores en Concursos ${this.reportBiddersByContest.value.min_mount} - ${this.reportBiddersByContest.value.max_mount}`;
+    const defs: ColDef[] = [
+      { header: 'Id Concurso', key: 'id_CONTEST', type: 'int' },
+      { header: 'Procedimiento', key: 'procedure_NUMBER', type: 'text' },
+      { header: 'Institución', key: 'institucion', type: 'text' },
+      { header: 'Presupuesto', key: 'presupuesto', type: 'money' },
+      { header: 'Competidor', key: 'competidor', type: 'text' },
+      { header: 'Monto Ofertado', key: 'monto_OFERTADO', type: 'money' },
+      { header: 'Resultado', key: 'resultado', type: 'text' }
+    ];
+    this.exportReportRows(format, defs, this.listBiddersByContest, title, 'Competidores en Concursos', 'competidores_en_concursos');
+  }
+
+  // ==================== HISTORIAL DEL CLIENTE ====================
+  onSubmitClientHistory(): void {
+    if (this.reportClientHistory.invalid) { return; }
+    const cid = this.reportClientHistory.value.id_client;
+    this.reportsService.getClientHistory(cid).subscribe(list => {
+      this.listClientHistory = list;
+    });
+  }
+
+  onClearClientHistory(): void {
+    this.reportClientHistory.reset();
+    this.listClientHistory = [];
+  }
+
+  exportClientHistory(format: string): void {
+    if (!this.listClientHistory || this.listClientHistory.length === 0) { return; }
+    const client = this.clientList.find((c: any) => c.id_client === this.reportClientHistory.value.id_client);
+    const title = `Historial del Cliente - ${client?.name ?? ''}`;
+    const defs: ColDef[] = [
+      { header: 'Origen', key: 'origen', type: 'text' },
+      { header: 'Id Registro', key: 'id_REGISTRO', type: 'int' },
+      { header: 'Detalle', key: 'detalle', type: 'text' },
+      { header: 'Estado', key: 'estado', type: 'text' },
+      { header: 'Monto', key: 'monto', type: 'money' },
+      { header: 'Fecha', key: 'fecha', type: 'date' }
+    ];
+    this.exportReportRows(format, defs, this.listClientHistory, title, 'Historial del Cliente', 'historial_del_cliente');
+  }
+
+  // ==================== ESTADÍSTICAS MENSUALES ====================
+  onSubmitMonthlyStats(): void {
+    if (this.reportMonthlyStats.invalid) { return; }
+    const year = this.reportMonthlyStats.value.year;
+    this.reportsService.getMonthlyStats(year).subscribe(list => {
+      this.listMonthlyStats = list;
+    });
+  }
+
+  onClearMonthlyStats(): void {
+    this.reportMonthlyStats.reset();
+    this.listMonthlyStats = [];
+  }
+
+  exportMonthlyStats(format: string): void {
+    if (!this.listMonthlyStats || this.listMonthlyStats.length === 0) { return; }
+    const title = `Estadísticas Mensuales ${this.reportMonthlyStats.value.year}`;
+    const defs: ColDef[] = [
+      { header: 'Mes', key: 'nombre_MES', type: 'text' },
+      { header: 'Unidades', key: 'unidades', type: 'int' },
+      { header: 'Total Despachado', key: 'total_DESPACHADO', type: 'money' },
+      { header: 'Total Aprobado', key: 'total_APROBADO', type: 'money' },
+      { header: 'Total Rechazado', key: 'total_RECHAZADO', type: 'money' },
+      { header: 'Total Calientes', key: 'total_CALIENTES', type: 'money' },
+      { header: 'Total Pendientes', key: 'total_PENDIENTES', type: 'money' }
+    ];
+    this.exportReportRows(format, defs, this.listMonthlyStats, title, 'Estadísticas Mensuales', 'estadisticas_mensuales');
+  }
+
+  // ==================== DETALLE MENSUAL ====================
+  onSubmitMonthlyDetail(): void {
+    if (this.reportMonthlyDetail.invalid) { return; }
+    const v = this.reportMonthlyDetail.value;
+    this.reportsService.getMonthlyDetail(v.year, v.month).subscribe(list => {
+      this.listMonthlyDetail = list;
+    });
+  }
+
+  onClearMonthlyDetail(): void {
+    this.reportMonthlyDetail.reset();
+    this.listMonthlyDetail = [];
+  }
+
+  exportMonthlyDetail(format: string): void {
+    if (!this.listMonthlyDetail || this.listMonthlyDetail.length === 0) { return; }
+    const v = this.reportMonthlyDetail.value;
+    const monthName = this.monthList.find(m => m.value === Number(v.month))?.label ?? v.month;
+    const title = `Ofertas de ${monthName} ${v.year}`;
+    const defs: ColDef[] = [
+      { header: 'Id Oferta', key: 'id_OFFER', type: 'int' },
+      { header: 'Cliente', key: 'cliente', type: 'text' },
+      { header: 'Honorarios', key: 'honorarios', type: 'money' },
+      { header: 'Tipo', key: 'tipo', type: 'text' },
+      { header: 'Estado', key: 'estado', type: 'text' },
+      { header: 'Período', key: 'period', type: 'text' },
+      { header: 'Fecha', key: 'fecha', type: 'date' }
+    ];
+    this.exportReportRows(format, defs, this.listMonthlyDetail, title, 'Detalle Mensual', 'detalle_mensual');
   }
 
   private formatDate(value: any): string {
@@ -281,12 +431,71 @@ export default class OffersReportPageComponent {
   }
 
   // ==================== EXPORTACIÓN GENÉRICA ====================
-  private exportExcel(list: any[], fileName: string, title: string): void {
+  private exportReportRows(format: string, defs: ColDef[], source: any[], title: string, subtitle: string, fileName: string): void {
+    if (format === 'PDF') {
+      const pdfRows = source.map(item => {
+        const row: any = {};
+        defs.forEach(d => {
+          let v = item[d.key];
+          if (d.type === 'date') v = this.formatDate(v);
+          if (d.type === 'money') v = this.formatMoney(v);
+          row[d.header] = v;
+        });
+        return row;
+      });
+      this.exportPdfHojas(pdfRows, title, subtitle);
+    } else {
+      const excelRows = source.map(item => {
+        const row: any = {};
+        defs.forEach(d => {
+          let v = item[d.key];
+          if (d.type === 'date') v = this.formatDate(v);
+          row[d.header] = v;
+        });
+        return row;
+      });
+      this.exportExcel(excelRows, defs.filter(d => d.type === 'money').map(d => d.header), fileName, title);
+    }
+  }
+
+  private formatMoney(v: any): string {
+    if (v === null || v === undefined) return '';
+    const n = Number(v);
+    if (isNaN(n)) return String(v);
+    return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  private exportExcel(list: any[], moneyHeaders: string[], fileName: string, title: string): void {
     const ws = XLSX.utils.json_to_sheet(list);
+    ws['!cols'] = this.autoWidthsExcel(list);
+    if (list.length) {
+      const keys = Object.keys(list[0]);
+      moneyHeaders.forEach(h => {
+        const i = keys.indexOf(h);
+        if (i < 0) return;
+        const col = XLSX.utils.encode_col(i);
+        for (let r = 1; r <= list.length; r++) {
+          const cell = ws[col + r];
+          if (cell && typeof cell.v === 'number') cell.z = '#,##0.00';
+        }
+      });
+    }
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, title.slice(0, 31));
     XLSX.writeFile(wb, `${fileName}.xlsx`);
     this.log('Generación Reporte Excel ' + fileName);
+  }
+
+  private autoWidthsExcel(list: any[]): any[] {
+    if (!list.length) return [];
+    const keys = Object.keys(list[0]);
+    return keys.map(key => {
+      const maxLen = Math.max(this.maxSegLen(key), ...list.map(item => {
+        const v = item[key];
+        return (v === null || v === undefined) ? 0 : String(v).length;
+      }));
+      return { wch: Math.max(10, maxLen + 2) };
+    });
   }
 
   private exportPdfHojas(list: any[], title: string, subtitle: string): void {
@@ -345,6 +554,7 @@ export default class OffersReportPageComponent {
     if (text === null || text === undefined) { return ''; }
     const s = String(text);
     if (s.length <= 10 || /\s/.test(s)) { return s; }
+    if (/^\d[\d.,]*$/.test(s)) { return s; }
     return s.replace(/(.{8})/g, '$1\n');
   }
 

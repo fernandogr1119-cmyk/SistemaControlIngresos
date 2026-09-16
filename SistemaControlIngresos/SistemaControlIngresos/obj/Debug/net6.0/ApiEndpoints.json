@@ -1125,6 +1125,63 @@
   },
   {
     "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportGetBiddersByContest",
+    "RelativePath": "api/Reports/ReportGetBiddersByContest",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_min_mount",
+        "Type": "System.Decimal",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_max_mount",
+        "Type": "System.Decimal",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.BiddersByContest, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportGetClientHistory",
+    "RelativePath": "api/Reports/ReportGetClientHistory",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_ID_CLIENT",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.ClientHistory, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
     "Method": "ReportGetConsolidatedEarningsInColones",
     "RelativePath": "api/Reports/ReportGetConsolidatedEarningsInColones",
     "HttpMethod": "GET",
@@ -1532,6 +1589,63 @@
     "ReturnTypes": [
       {
         "Type": "SistemaControlIngresos.Models.Model_Reports.TotalEarningsMinusAmount",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportMonthlyDetail",
+    "RelativePath": "api/Reports/ReportMonthlyDetail",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_year",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_month",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.MonthlyDetail, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportMonthlyStats",
+    "RelativePath": "api/Reports/ReportMonthlyStats",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_year",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.MonthlyStats, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",

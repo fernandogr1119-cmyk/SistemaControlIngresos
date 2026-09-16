@@ -27,6 +27,10 @@ namespace SistemaControlIngresos.Data.Db_Context_Reports
         public DbSet<ServicesNotContracted> ServicesNotContracted { get; set; }
         public DbSet<OffersByMountRange> OffersByMountRange { get; set; }
         public DbSet<OffersContestParticipation> OffersContestParticipation { get; set; }
+        public DbSet<BiddersByContest> BiddersByContest { get; set; }
+        public DbSet<ClientHistory> ClientHistory { get; set; }
+        public DbSet<MonthlyStats> MonthlyStats { get; set; }
+        public DbSet<MonthlyDetail> MonthlyDetail { get; set; }
 
         // Método OnModelCreating para configurar la entidad sin clave
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -41,6 +45,10 @@ namespace SistemaControlIngresos.Data.Db_Context_Reports
             modelBuilder.Entity<ServicesNotContracted>().HasNoKey();
             modelBuilder.Entity<OffersByMountRange>().HasNoKey();
             modelBuilder.Entity<OffersContestParticipation>().HasNoKey();
+            modelBuilder.Entity<BiddersByContest>().HasNoKey();
+            modelBuilder.Entity<ClientHistory>().HasNoKey();
+            modelBuilder.Entity<MonthlyStats>().HasNoKey();
+            modelBuilder.Entity<MonthlyDetail>().HasNoKey();
             base.OnModelCreating(modelBuilder);
         }
 
@@ -146,6 +154,32 @@ namespace SistemaControlIngresos.Data.Db_Context_Reports
         {
             return await OffersContestParticipation.FromSqlRaw("CALL ReportGetOffersContestParticipation(@p_id_bidder)",
                 new MySqlParameter("@p_id_bidder", p_id_bidder)).ToListAsync();
+        }
+
+        public async Task<List<BiddersByContest>> ReportGetBiddersByContest(decimal p_min_mount, decimal p_max_mount)
+        {
+            return await BiddersByContest.FromSqlRaw("CALL ReportGetBiddersByContest(@p_min_mount, @p_max_mount)",
+                new MySqlParameter("@p_min_mount", p_min_mount),
+                new MySqlParameter("@p_max_mount", p_max_mount)).ToListAsync();
+        }
+
+        public async Task<List<ClientHistory>> ReportGetClientHistory(int p_ID_CLIENT)
+        {
+            return await ClientHistory.FromSqlRaw("CALL ReportGetClientHistory(@p_ID_CLIENT)",
+                new MySqlParameter("@p_ID_CLIENT", p_ID_CLIENT)).ToListAsync();
+        }
+
+        public async Task<List<MonthlyStats>> ReportMonthlyStats(int p_year)
+        {
+            return await MonthlyStats.FromSqlRaw("CALL ReportMonthlyStats(@p_year)",
+                new MySqlParameter("@p_year", p_year)).ToListAsync();
+        }
+
+        public async Task<List<MonthlyDetail>> ReportMonthlyDetail(int p_year, int p_month)
+        {
+            return await MonthlyDetail.FromSqlRaw("CALL ReportMonthlyDetail(@p_year, @p_month)",
+                new MySqlParameter("@p_year", p_year),
+                new MySqlParameter("@p_month", p_month)).ToListAsync();
         }
     }
 }

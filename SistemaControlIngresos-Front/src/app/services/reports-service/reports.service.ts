@@ -143,4 +143,31 @@ export class ReportsService {
     });
   }
 
+  getBiddersByContest(p_min_mount: number, p_max_mount: number): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/ReportGetBiddersByContest`, {
+      params: { p_min_mount: p_min_mount.toString(), p_max_mount: p_max_mount.toString() }
+    });
+  }
+
+  getClientHistory(p_ID_CLIENT: number): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/ReportGetClientHistory`, {
+      params: { p_ID_CLIENT: p_ID_CLIENT.toString() }
+    });
+  }
+
+  getMonthlyStats(p_year: number): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/ReportMonthlyStats`, {
+      params: { p_year: p_year.toString() }
+    });
+  }
+
+  getMonthlyDetail(p_year: number, p_month: number): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/ReportMonthlyDetail`, {
+      params: {
+        p_year: p_year.toString(),
+        p_month: p_month.toString()
+      }
+    });
+  }
+
 }
