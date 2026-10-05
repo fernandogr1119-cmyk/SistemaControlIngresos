@@ -1089,6 +1089,99 @@
   },
   {
     "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportContestMonthlyDetail",
+    "RelativePath": "api/Reports/ReportContestMonthlyDetail",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.ContestMonthlyDetail, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportContestMonthlyStats",
+    "RelativePath": "api/Reports/ReportContestMonthlyStats",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.ContestMonthlyStats, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportContestStatsBySector",
+    "RelativePath": "api/Reports/ReportContestStatsBySector",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.ContestStatsBySector, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
     "Method": "ReportControlClients",
     "RelativePath": "api/Reports/ReportControlClients",
     "HttpMethod": "GET",
@@ -1140,6 +1233,16 @@
         "Name": "p_max_mount",
         "Type": "System.Decimal",
         "IsRequired": false
+      },
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
       }
     ],
     "ReturnTypes": [
@@ -1165,6 +1268,16 @@
       {
         "Name": "p_ID_CLIENT",
         "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
         "IsRequired": false
       }
     ],
@@ -1223,11 +1336,57 @@
         "Name": "p_id_service",
         "Type": "System.Int32",
         "IsRequired": false
+      },
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
       }
     ],
     "ReturnTypes": [
       {
         "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.ContestsByService, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportGetContestsByState",
+    "RelativePath": "api/Reports/ReportGetContestsByState",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_estado",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.ContestsByState, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -1352,11 +1511,57 @@
         "Name": "p_id_service",
         "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=6.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "IsRequired": false
+      },
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
       }
     ],
     "ReturnTypes": [
       {
         "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.OffersByService, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportGetOffersByState",
+    "RelativePath": "api/Reports/ReportGetOffersByState",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_estado",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.OffersByState, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -1377,6 +1582,16 @@
       {
         "Name": "p_id_bidder",
         "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
         "IsRequired": false
       }
     ],
@@ -1540,8 +1755,18 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "p_year",
-        "Type": "System.Int32",
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_origen",
+        "Type": "System.String",
         "IsRequired": false
       }
     ],
@@ -1607,13 +1832,13 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "p_year",
-        "Type": "System.Int32",
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
         "IsRequired": false
       },
       {
-        "Name": "p_month",
-        "Type": "System.Int32",
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
         "IsRequired": false
       }
     ],
@@ -1638,14 +1863,50 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "p_year",
-        "Type": "System.Int32",
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
         "IsRequired": false
       }
     ],
     "ReturnTypes": [
       {
         "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.MonthlyStats, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.Controller_Report.ReportsController",
+    "Method": "ReportOfferStatsBySector",
+    "RelativePath": "api/Reports/ReportOfferStatsBySector",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "p_start_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "p_end_date",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.Model_Reports.OfferStatsBySector, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -1724,6 +1985,80 @@
       {
         "Name": "service",
         "Type": "SistemaControlIngresos.Models.Service",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.SocioController",
+    "Method": "GetAllSocios",
+    "RelativePath": "api/Socio/GetAllSocios",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.SocioController",
+    "Method": "GetSocioById",
+    "RelativePath": "api/Socio/GetSocioById",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.SocioController",
+    "Method": "InsertSocio",
+    "RelativePath": "api/Socio/InsertSocio",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "socio",
+        "Type": "SistemaControlIngresos.Models.Socio",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.SocioController",
+    "Method": "ToggleSocioStatus",
+    "RelativePath": "api/Socio/ToggleSocioStatus",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.SocioController",
+    "Method": "UpdateSocio",
+    "RelativePath": "api/Socio/UpdateSocio",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "socio",
+        "Type": "SistemaControlIngresos.Models.Socio",
         "IsRequired": true
       }
     ],

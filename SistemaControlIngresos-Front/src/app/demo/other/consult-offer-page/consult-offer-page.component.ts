@@ -24,12 +24,15 @@ import { OfferService } from 'src/app/services/offer-service/offer.service';
 import { OfferTypeService } from 'src/app/services/offer-type-service/offer-type.service';
 import { OfferStateService } from 'src/app/services/offer-state-service/offer-state.service';
 import { ServiceService } from 'src/app/services/service-service/service.service';
+import { SocioService } from 'src/app/services/socio-service/socio.service';
 
 interface DataItem {
   id_offer: number;
   client_name: string;
   offer_type_name: string;
   offer_state_name: string;
+  id_socio: number | null;
+  socio_name: string;
   contact_name: string;
   contact_phone: string;
   contact_email: string;
@@ -71,6 +74,7 @@ export default class ConsultOfferPageComponent {
   clientList: any[] = [];
   offerTypeList: any[] = [];
   offerStateList: any[] = [];
+  socioList: any[] = [];
   serviceList: any[] = [];
   selectedServices: number[] = [];
   rol = '';
@@ -86,12 +90,14 @@ export default class ConsultOfferPageComponent {
     private offerService: OfferService,
     private offerTypeService: OfferTypeService,
     private offerStateService: OfferStateService,
-    private serviceService: ServiceService
+    private serviceService: ServiceService,
+    private socioService: SocioService
   ) {
     this.offerForm = this.fb.group({
       id_client: [null, Validators.required],
       id_offer_type: [null, Validators.required],
       id_offer_state: [null, Validators.required],
+      id_socio: [null],
       contact_name: ['', [Validators.required, Validators.pattern('^[a-zA-ZÀ-ÿ\s]+$')]],
       contact_phone: ['', [Validators.required, Validators.pattern('^[0-9+\-\s]+$')]],
       contact_email: ['', [Validators.required, Validators.email]],
@@ -127,6 +133,10 @@ export default class ConsultOfferPageComponent {
       this.offerStateList = list;
     });
 
+    this.socioService.getAllSocios().subscribe(list => {
+      this.socioList = list.filter((s: any) => s.status === 'Active' || s.status === 'Activo');
+    });
+
     this.serviceService.getAllServices().subscribe(list => {
       this.serviceList = list;
     });
@@ -153,6 +163,7 @@ export default class ConsultOfferPageComponent {
       id_client: Number(this.offerForm.value.id_client),
       id_offer_type: Number(this.offerForm.value.id_offer_type),
       id_offer_state: Number(this.offerForm.value.id_offer_state),
+      id_socio: this.offerForm.value.id_socio ? Number(this.offerForm.value.id_socio) : null,
       contact_name: this.offerForm.value.contact_name,
       contact_phone: this.offerForm.value.contact_phone,
       contact_email: this.offerForm.value.contact_email,
@@ -264,6 +275,11 @@ export default class ConsultOfferPageComponent {
       `<option value="${s.id_offer_state}" ${Number(s.id_offer_state) === Number(item.id_offer_state) ? 'selected' : ''}>${s.name}</option>`
     ).join('');
 
+    const socioOptions = `<option value="">Sin firmar</option>` +
+      this.socioList.map(s =>
+        `<option value="${s.id_socio}" ${Number(s.id_socio) === Number(item.id_socio) ? 'selected' : ''}>${s.name}</option>`
+      ).join('');
+
     const selectedServiceIds = await new Promise<number[]>((resolve) => {
       this.offerService.getServicesByOfferId(item.id_offer).subscribe((services: any[]) => {
         resolve((services ?? []).map((service: any) => Number(service.id_service)));
@@ -283,6 +299,7 @@ export default class ConsultOfferPageComponent {
             `<div class="offer-detail-item"><div class="offer-detail-label">Cliente</div><select id="swal-client" class="swal2-input">${clientOptions}</select></div>` +
             `<div class="offer-detail-item"><div class="offer-detail-label">Tipo de oferta</div><select id="swal-type" class="swal2-input">${typeOptions}</select></div>` +
             `<div class="offer-detail-item"><div class="offer-detail-label">Estado</div><select id="swal-state" class="swal2-input">${stateOptions}</select></div>` +
+            `<div class="offer-detail-item"><div class="offer-detail-label">Firma</div><select id="swal-socio" class="swal2-input">${socioOptions}</select></div>` +
             `<div class="offer-detail-item"><div class="offer-detail-label">Fecha de ingreso</div><input id="swal-date-entry" class="swal2-input" type="date" value="${item.date_entry ? item.date_entry.split('T')[0] : ''}"></div>` +
             `<div class="offer-detail-item"><div class="offer-detail-label">Honorarios</div><input id="swal-honorarios" class="swal2-input" type="number" value="${item.honorarios ?? 0}" placeholder="Honorarios"></div>` +
             `<div class="offer-detail-item"><div class="offer-detail-label">Período</div><input id="swal-period" class="swal2-input" value="${item.period ?? ''}" placeholder="Periodo"></div>` +
@@ -325,6 +342,7 @@ export default class ConsultOfferPageComponent {
           id_client: (document.getElementById('swal-client') as HTMLSelectElement).value,
           id_offer_type: (document.getElementById('swal-type') as HTMLSelectElement).value,
           id_offer_state: (document.getElementById('swal-state') as HTMLSelectElement).value,
+          id_socio: (document.getElementById('swal-socio') as HTMLSelectElement).value,
           contact_name: (document.getElementById('swal-contact-name') as HTMLInputElement).value,
           contact_phone: (document.getElementById('swal-contact-phone') as HTMLInputElement).value,
           contact_email: (document.getElementById('swal-contact-email') as HTMLInputElement).value,
@@ -345,6 +363,7 @@ export default class ConsultOfferPageComponent {
         id_client: Number(result.value.id_client),
         id_offer_type: Number(result.value.id_offer_type),
         id_offer_state: Number(result.value.id_offer_state),
+        id_socio: result.value.id_socio ? Number(result.value.id_socio) : null,
         contact_name: result.value.contact_name,
         contact_phone: result.value.contact_phone,
         contact_email: result.value.contact_email,
@@ -422,6 +441,7 @@ export default class ConsultOfferPageComponent {
             `<div class="offer-detail-item"><div class="offer-detail-label">Cliente</div><div class="offer-detail-value">${item.client_name ?? ''}</div></div>` +
             `<div class="offer-detail-item"><div class="offer-detail-label">Tipo de oferta</div><div class="offer-detail-value">${item.offer_type_name ?? ''}</div></div>` +
             `<div class="offer-detail-item"><div class="offer-detail-label">Estado</div><div class="offer-detail-value">${item.offer_state_name ?? ''}</div></div>` +
+            `<div class="offer-detail-item"><div class="offer-detail-label">Firma</div><div class="offer-detail-value">${item.socio_name ?? 'Sin firmar'}</div></div>` +
             `<div class="offer-detail-item"><div class="offer-detail-label">Fecha de ingreso</div><div class="offer-detail-value">${formatDate(item.date_entry)}</div></div>` +
             `<div class="offer-detail-item"><div class="offer-detail-label">Honorarios</div><div class="offer-detail-value">${formatCurrency(item.honorarios)}</div></div>` +
             `<div class="offer-detail-item"><div class="offer-detail-label">Período</div><div class="offer-detail-value">${item.period ?? ''}</div></div>` +

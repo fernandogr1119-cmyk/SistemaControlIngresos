@@ -10,6 +10,7 @@ TRUNCATE TABLE OFFER_SERVICES;
 TRUNCATE TABLE CONTESTS;
 TRUNCATE TABLE OFFERS;
 TRUNCATE TABLE BIDDERS;
+TRUNCATE TABLE SOCIOS;
 TRUNCATE TABLE SERVICES;
 TRUNCATE TABLE CLIENTS;
 TRUNCATE TABLE TYPE;
@@ -29,10 +30,10 @@ INSERT INTO OFFER_STATES (NAME) VALUES
 ('Pendiente'),
 ('Caliente');
 
--- TIPOS DE OFERTA
+-- TIPOS DE OFERTA (clasificación de cliente nuevo o antiguo)
 INSERT INTO OFFER_TYPES (NAME) VALUES
-('N'),
-('V'),
+('Nuevo'),
+('Viejo'),
 ('SICOP');
 
 -- SERVICIOS BASE TOMADOS DE LOS ALCANCES
@@ -46,6 +47,13 @@ INSERT INTO SERVICES (NAME) VALUES
 ('Auditoria Externa y Forense 2016'),
 ('Precios de Transferencia'),
 ('Activos Fijos');
+
+-- SOCIOS DE LA FIRMA QUE PUEDEN FIRMAR OFERTAS
+INSERT INTO SOCIOS (NAME) VALUES
+('Fernando González Rodríguez'),
+('Juan Pérez'),
+('María López'),
+('Carlos Jiménez');
 
 -- OFERENTES TOMADOS DE LOS EXCEL
 INSERT INTO BIDDERS (NAME) VALUES
@@ -90,31 +98,31 @@ INSERT INTO CLIENTS (NAME, SECTOR, LEGAL_ID, ID_TYPE, STATUS) VALUES
 
 -- OFERTAS BASADAS EN APERTURAS / ESTADISTICAS
 INSERT INTO OFFERS
-(ID_CLIENT, ID_OFFER_TYPE, ID_OFFER_STATE, CONTACT_NAME, CONTACT_PHONE, CONTACT_EMAIL, HONORARIOS, PERIOD, OBSERVATIONS, DATE_ENTRY)
+(ID_CLIENT, ID_OFFER_TYPE, ID_OFFER_STATE, ID_SOCIO, CONTACT_NAME, CONTACT_PHONE, CONTACT_EMAIL, HONORARIOS, PERIOD, OBSERVATIONS, DATE_ENTRY)
 VALUES
-(1, 2, 1, 'Esteban Murillo', NULL, 'N/A', 9246679.000, '2016-2018', 'Auditoría Externa 2016, 2017 y 2018', '2016-01-01'),
-(2, 2, 1, 'Esteban Murillo', NULL, 'N/A', 962180.800, '2016', 'Auditoria Externa y Presupuestaria 2016', '2016-01-01'),
-(3, 2, 1, 'Esteban Murillo', NULL, 'N/A', 3993296.000, '2016', 'Auditoría Externa 2016', '2016-01-01'),
-(4, 2, 1, 'Esteban', NULL, 'N/A', 13887.000, '2016', 'Auditoria Externa 2016', '2016-01-01'),
-(5, 2, 1, 'Carvajal', NULL, 'N/A', 15000000.000, '2015', 'Auditoria Externa y Presupuestaria 2015', '2015-01-01'),
-(6, 2, 3, 'Desconocido', NULL, 'N/A', 7506096.000, '2017', 'Pendiente a actualizar', '2017-02-08'),
-(7, 2, 1, 'Desconocido', NULL, 'N/A', 3680568.000, '2017', 'Auditoria Externa 2015 y 2016', '2017-05-08'),
-(8, 1, 1, 'Desconocido', NULL, 'N/A', 3993056.320, '2016', 'Auditoria Externa 2015', '2016-09-20'),
-(9, 1, 1, 'Desconocido', NULL, 'N/A', 3091196.000, '2016', 'Auditoria Externa 2016', '2016-11-10'),
-(10, 1, 1, 'Desconocido', NULL, 'N/A', 15588288.000, '2017-2018', 'Auditoría Externa 2016, 2017 y 2018', '2016-12-16');
+(1, 2, 1, 1, 'Esteban Murillo', NULL, 'N/A', 9246679.000, '2016-2018', 'Auditoría Externa 2016, 2017 y 2018', '2016-01-01'),
+(2, 2, 1, 2, 'Esteban Murillo', NULL, 'N/A', 962180.800, '2016', 'Auditoria Externa y Presupuestaria 2016', '2016-01-01'),
+(3, 2, 1, NULL, 'Esteban Murillo', NULL, 'N/A', 3993296.000, '2016', 'Auditoría Externa 2016', '2016-01-01'),
+(4, 2, 1, 3, 'Esteban', NULL, 'N/A', 13887.000, '2016', 'Auditoria Externa 2016', '2016-01-01'),
+(5, 2, 1, NULL, 'Carvajal', NULL, 'N/A', 15000000.000, '2015', 'Auditoria Externa y Presupuestaria 2015', '2015-01-01'),
+(6, 2, 3, 4, 'Desconocido', NULL, 'N/A', 7506096.000, '2017', 'Pendiente a actualizar', '2017-02-08'),
+(7, 2, 1, NULL, 'Desconocido', NULL, 'N/A', 3680568.000, '2017', 'Auditoria Externa 2015 y 2016', '2017-05-08'),
+(8, 1, 1, 1, 'Desconocido', NULL, 'N/A', 3993056.320, '2016', 'Auditoria Externa 2015', '2016-09-20'),
+(9, 1, 1, 2, 'Desconocido', NULL, 'N/A', 3091196.000, '2016', 'Auditoria Externa 2016', '2016-11-10'),
+(10, 1, 1, NULL, 'Desconocido', NULL, 'N/A', 15588288.000, '2017-2018', 'Auditoría Externa 2016, 2017 y 2018', '2016-12-16');
 
 -- OFERTAS ADICIONALES
 INSERT INTO OFFERS
-(ID_CLIENT, ID_OFFER_TYPE, ID_OFFER_STATE, CONTACT_NAME, CONTACT_PHONE, CONTACT_EMAIL, HONORARIOS, PERIOD, OBSERVATIONS, DATE_ENTRY)
+(ID_CLIENT, ID_OFFER_TYPE, ID_OFFER_STATE, ID_SOCIO, CONTACT_NAME, CONTACT_PHONE, CONTACT_EMAIL, HONORARIOS, PERIOD, OBSERVATIONS, DATE_ENTRY)
 VALUES
-(12, 3, 4, 'Ana Rojas', NULL, 'N/A', 2500000.000, '2018', 'SICOP en evaluacion', '2018-03-15'),
-(13, 2, 2, 'Luis Mena', NULL, 'N/A', 500000.000, '2018', 'Oferta rechazada por monto', '2018-05-02'),
-(14, 2, 1, 'Esteban Murillo', NULL, 'N/A', 2700.000, '2018', 'Precios de Transferencia', '2018-07-20'),
-(16, 1, 3, 'Carvajal', NULL, 'N/A', 4600.000, '2019', 'Pendiente respuesta cliente', '2019-01-25'),
-(20, 1, 4, 'Juan C Corrales', NULL, 'N/A', 850000.000, '2017', 'Cliente caliente', '2017-09-30'),
-(17, 3, 1, 'Crowe', NULL, 'N/A', 18000000.000, '2019', 'Auditoria grupo bananero', '2019-03-10'),
-(18, 2, 1, 'Mejias y Asoc', NULL, 'N/A', 3200000.000, '2019', 'Auditoria externa anual', '2019-04-18'),
-(19, 2, 2, 'Gutierrez', NULL, 'N/A', 1500000.000, '2015', 'No continuo el proceso', '2015-06-11');
+(12, 3, 4, 3, 'Ana Rojas', NULL, 'N/A', 2500000.000, '2018', 'SICOP en evaluacion', '2018-03-15'),
+(13, 2, 2, NULL, 'Luis Mena', NULL, 'N/A', 500000.000, '2018', 'Oferta rechazada por monto', '2018-05-02'),
+(14, 2, 1, 4, 'Esteban Murillo', NULL, 'N/A', 2700.000, '2018', 'Precios de Transferencia', '2018-07-20'),
+(16, 1, 3, NULL, 'Carvajal', NULL, 'N/A', 4600.000, '2019', 'Pendiente respuesta cliente', '2019-01-25'),
+(20, 1, 4, 1, 'Juan C Corrales', NULL, 'N/A', 850000.000, '2017', 'Cliente caliente', '2017-09-30'),
+(17, 3, 1, 2, 'Crowe', NULL, 'N/A', 18000000.000, '2019', 'Auditoria grupo bananero', '2019-03-10'),
+(18, 2, 1, NULL, 'Mejias y Asoc', NULL, 'N/A', 3200000.000, '2019', 'Auditoria externa anual', '2019-04-18'),
+(19, 2, 2, 3, 'Gutierrez', NULL, 'N/A', 1500000.000, '2015', 'No continuo el proceso', '2015-06-11');
 
 -- RELACION OFERTA / SERVICIO
 INSERT INTO OFFER_SERVICES (ID_OFFER, ID_SERVICE) VALUES

@@ -12,6 +12,7 @@ import { NzSwitchModule } from 'ng-zorro-antd/switch';
 import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzInputNumberModule } from 'ng-zorro-antd/input-number';
 import { NzSelectModule } from 'ng-zorro-antd/select';
+import { NzTabsModule } from 'ng-zorro-antd/tabs';
 
 import * as XLSX from 'xlsx';
 import * as pdfMake from 'pdfmake/build/pdfmake';
@@ -37,7 +38,7 @@ interface ColDef {
   standalone: true,
   imports: [SharedModule, NzTableComponent, NzDropDownModule,
     NzTableModule, NzIconModule, NzButtonModule, NzInputModule, NzSwitchModule,
-    FormsModule, NzFormModule, NzInputNumberModule, NzSelectModule,
+    FormsModule, NzFormModule, NzInputNumberModule, NzSelectModule, NzTabsModule,
     ReactiveFormsModule],
   templateUrl: './offers-report-page.html',
   styleUrls: ['./offers-report-page.component.scss'],
@@ -54,13 +55,21 @@ export default class OffersReportPageComponent {
   reportContestsByService: FormGroup;
   listContestsByService: any[] = [];
 
-  // Reporte: Servicios no contratados por año
+  // Reporte: Servicios no contratados por año (Ofertas)
   reportServicesNotContracted: FormGroup;
   listServicesNotContracted: any[] = [];
 
-  // Reporte: Ofertas y Concursos por rango de montos
+  // Reporte: Servicios no contratados por año (Concursos)
+  reportServicesNotContractedContests: FormGroup;
+  listServicesNotContractedContests: any[] = [];
+
+  // Reporte: Ofertas por rango de montos
   reportOffersByMountRange: FormGroup;
   listOffersByMountRange: any[] = [];
+
+  // Reporte: Concursos por rango de montos
+  reportContestsByMountRange: FormGroup;
+  listContestsByMountRange: any[] = [];
 
   // Reporte: Participaciones de una empresa en concursos
   reportOffersContestParticipation: FormGroup;
@@ -73,8 +82,13 @@ export default class OffersReportPageComponent {
   reportBiddersByContest: FormGroup;
   listBiddersByContest: any[] = [];
 
+  // Reporte: Historial de Ofertas del Cliente
   reportClientHistory: FormGroup;
-  listClientHistory: any[] = [];
+  listClientHistoryOffers: any[] = [];
+
+  // Reporte: Historial de Concursos del Cliente
+  reportClientHistoryContests: FormGroup;
+  listClientHistoryContests: any[] = [];
 
   reportMonthlyStats: FormGroup;
   listMonthlyStats: any[] = [];
@@ -82,14 +96,32 @@ export default class OffersReportPageComponent {
   reportMonthlyDetail: FormGroup;
   listMonthlyDetail: any[] = [];
 
-  monthList = [
-    { value: 1, label: 'Enero' }, { value: 2, label: 'Febrero' },
-    { value: 3, label: 'Marzo' }, { value: 4, label: 'Abril' },
-    { value: 5, label: 'Mayo' }, { value: 6, label: 'Junio' },
-    { value: 7, label: 'Julio' }, { value: 8, label: 'Agosto' },
-    { value: 9, label: 'Septiembre' }, { value: 10, label: 'Octubre' },
-    { value: 11, label: 'Noviembre' }, { value: 12, label: 'Diciembre' }
-  ];
+  // Reporte: Ofertas por Estado
+  reportOffersByState: FormGroup;
+  listOffersByState: any[] = [];
+
+  // Reporte: Concursos por Estado (Adjudicado / Sin adjudicar)
+  reportContestsByState: FormGroup;
+  listContestsByState: any[] = [];
+
+  // Reporte: Estadísticas Mensuales de Concursos
+  reportContestMonthlyStats: FormGroup;
+  listContestMonthlyStats: any[] = [];
+
+  // Reporte: Detalle Mensual de Concursos
+  reportContestMonthlyDetail: FormGroup;
+  listContestMonthlyDetail: any[] = [];
+
+  // Reporte: Estadísticas de Ofertas por Sector
+  reportOfferStatsBySector: FormGroup;
+  listOfferStatsBySector: any[] = [];
+
+  // Reporte: Estadísticas de Concursos por Sector
+  reportContestStatsBySector: FormGroup;
+  listContestStatsBySector: any[] = [];
+
+  offerStateList = ['Aprobado', 'Rechazado', 'Pendiente', 'Caliente'];
+  contestStateList = ['Adjudicado', 'Sin adjudicar'];
 
   constructor(
     private fb: FormBuilder,
@@ -103,15 +135,25 @@ export default class OffersReportPageComponent {
     this.user = this.authService.getEmail();
 
     this.reportOffersByService = this.fb.group({
-      id_service: [null, Validators.required]
+      id_service: [null, Validators.required],
+      start_date: [null, Validators.required],
+      end_date: [null, Validators.required]
     });
 
     this.reportContestsByService = this.fb.group({
-      id_service: [null, Validators.required]
+      id_service: [null, Validators.required],
+      start_date: [null, Validators.required],
+      end_date: [null, Validators.required]
     });
 
     this.reportServicesNotContracted = this.fb.group({
-      year: [null, Validators.required]
+      start_date: [null, Validators.required],
+      end_date: [null, Validators.required]
+    });
+
+    this.reportServicesNotContractedContests = this.fb.group({
+      start_date: [null, Validators.required],
+      end_date: [null, Validators.required]
     });
 
     this.reportOffersByMountRange = this.fb.group({
@@ -121,26 +163,78 @@ export default class OffersReportPageComponent {
       end_date: [null, Validators.required]
     });
 
+    this.reportContestsByMountRange = this.fb.group({
+      min_amount: [null, Validators.required],
+      max_amount: [null, Validators.required],
+      start_date: [null, Validators.required],
+      end_date: [null, Validators.required]
+    });
+
     this.reportOffersContestParticipation = this.fb.group({
-      id_bidder: [null, Validators.required]
+      id_bidder: [null, Validators.required],
+      start_date: [null, Validators.required],
+      end_date: [null, Validators.required]
     });
 
     this.reportBiddersByContest = this.fb.group({
       min_mount: [null, Validators.required],
-      max_mount: [null, Validators.required]
+      max_mount: [null, Validators.required],
+      start_date: [null, Validators.required],
+      end_date: [null, Validators.required]
     });
 
     this.reportClientHistory = this.fb.group({
-      id_client: [null, Validators.required]
+      id_client: [null, Validators.required],
+      start_date: [null, Validators.required],
+      end_date: [null, Validators.required]
+    });
+
+    this.reportClientHistoryContests = this.fb.group({
+      id_client: [null, Validators.required],
+      start_date: [null, Validators.required],
+      end_date: [null, Validators.required]
     });
 
     this.reportMonthlyStats = this.fb.group({
-      year: [null, Validators.required]
+      start_date: [null, Validators.required],
+      end_date: [null, Validators.required]
     });
 
     this.reportMonthlyDetail = this.fb.group({
-      year: [null, Validators.required],
-      month: [null, Validators.required]
+      start_date: [null, Validators.required],
+      end_date: [null, Validators.required]
+    });
+
+    this.reportOffersByState = this.fb.group({
+      estado: ['Aprobado', Validators.required],
+      start_date: [null, Validators.required],
+      end_date: [null, Validators.required]
+    });
+
+    this.reportContestsByState = this.fb.group({
+      estado: ['Adjudicado', Validators.required],
+      start_date: [null, Validators.required],
+      end_date: [null, Validators.required]
+    });
+
+    this.reportContestMonthlyStats = this.fb.group({
+      start_date: [null, Validators.required],
+      end_date: [null, Validators.required]
+    });
+
+    this.reportContestMonthlyDetail = this.fb.group({
+      start_date: [null, Validators.required],
+      end_date: [null, Validators.required]
+    });
+
+    this.reportOfferStatsBySector = this.fb.group({
+      start_date: [null, Validators.required],
+      end_date: [null, Validators.required]
+    });
+
+    this.reportContestStatsBySector = this.fb.group({
+      start_date: [null, Validators.required],
+      end_date: [null, Validators.required]
     });
 
     this.serviceService.getAllServices().subscribe(list => {
@@ -159,8 +253,8 @@ export default class OffersReportPageComponent {
   // ==================== OFERTAS POR SERVICIO ====================
   onSubmitOffersByService(): void {
     if (this.reportOffersByService.invalid) { return; }
-    const sid = this.reportOffersByService.value.id_service;
-    this.reportsService.getOffersByService(sid).subscribe(list => {
+    const v = this.reportOffersByService.value;
+    this.reportsService.getOffersByService(v.id_service, v.start_date, v.end_date).subscribe(list => {
       this.listOffersByService = list;
     });
   }
@@ -177,10 +271,11 @@ export default class OffersReportPageComponent {
     const defs: ColDef[] = [
       { header: 'Id Oferta', key: 'id_OFFER', type: 'int' },
       { header: 'Cliente', key: 'cliente', type: 'text' },
-      { header: 'Tipo de Oferta', key: 'tipo_OFERTA', type: 'text' },
+      { header: 'Clasificación', key: 'tipo_OFERTA', type: 'text' },
       { header: 'Estado', key: 'estado', type: 'text' },
       { header: 'Honorarios', key: 'honorarios', type: 'money' },
       { header: 'Período', key: 'period', type: 'text' },
+      { header: 'Firma', key: 'socio_NAME', type: 'text' },
       { header: 'Fecha', key: 'date_ENTRY', type: 'date' }
     ];
     this.exportReportRows(format, defs, this.listOffersByService, title, 'Ofertas por Servicio', 'ofertas_por_servicio');
@@ -189,8 +284,8 @@ export default class OffersReportPageComponent {
   // ==================== CONCURSOS POR SERVICIO ====================
   onSubmitContestsByService(): void {
     if (this.reportContestsByService.invalid) { return; }
-    const sid = this.reportContestsByService.value.id_service;
-    this.reportsService.getContestsByService(sid).subscribe(list => {
+    const v = this.reportContestsByService.value;
+    this.reportsService.getContestsByService(v.id_service, v.start_date, v.end_date).subscribe(list => {
       this.listContestsByService = list;
     });
   }
@@ -209,7 +304,7 @@ export default class OffersReportPageComponent {
       { header: 'Procedimiento', key: 'procedure_NUMBER', type: 'text' },
       { header: 'Institución', key: 'institucion', type: 'text' },
       { header: 'Tipo', key: 'contest_TYPE', type: 'text' },
-      { header: 'Publicación', key: 'publication', type: 'text' },
+      { header: 'Origen', key: 'publication', type: 'text' },
       { header: 'Presupuesto', key: 'budget', type: 'money' },
       { header: 'Ganador', key: 'ganador', type: 'text' },
       { header: 'Año', key: 'contest_YEAR', type: 'int' },
@@ -221,8 +316,8 @@ export default class OffersReportPageComponent {
   // ==================== SERVICIOS NO CONTRATADOS ====================
   onSubmitServicesNotContracted(): void {
     if (this.reportServicesNotContracted.invalid) { return; }
-    const year = this.reportServicesNotContracted.value.year;
-    this.reportsService.getServicesNotContracted(year).subscribe(list => {
+    const v = this.reportServicesNotContracted.value;
+    this.reportsService.getServicesNotContracted(v.start_date, v.end_date, 'ofertas').subscribe(list => {
       this.listServicesNotContracted = list;
     });
   }
@@ -234,20 +329,50 @@ export default class OffersReportPageComponent {
 
   exportServicesNotContracted(format: string): void {
     if (!this.listServicesNotContracted || this.listServicesNotContracted.length === 0) { return; }
-    const title = `Servicios no Contratados ${this.reportServicesNotContracted.value.year}`;
+    const v = this.reportServicesNotContracted.value;
+    const title = `Servicios no Contratados en Ofertas ${this.formatDate(v.start_date)} al ${this.formatDate(v.end_date)}`;
     const defs: ColDef[] = [
       { header: 'Id Servicio', key: 'id_SERVICE', type: 'int' },
-      { header: 'Servicio', key: 'servicio', type: 'text' }
+      { header: 'Servicio', key: 'servicio', type: 'text' },
+      { header: 'Ofertas Rechazadas', key: 'registros', type: 'int' },
+      { header: 'Monto', key: 'monto', type: 'money' }
     ];
-    this.exportReportRows(format, defs, this.listServicesNotContracted, title, 'Servicios no Contratados', 'servicios_no_contratados');
+    this.exportReportRows(format, defs, this.listServicesNotContracted, title, 'Servicios no Contratados (Ofertas Rechazadas)', 'servicios_no_contratados_ofertas');
   }
 
-  // ==================== OFERTAS Y CONCURSOS POR RANGO DE MONTOS ====================
+  // ==================== SERVICIOS NO CONTRATADOS EN CONCURSOS ====================
+  onSubmitServicesNotContractedContests(): void {
+    if (this.reportServicesNotContractedContests.invalid) { return; }
+    const v = this.reportServicesNotContractedContests.value;
+    this.reportsService.getServicesNotContracted(v.start_date, v.end_date, 'concursos').subscribe(list => {
+      this.listServicesNotContractedContests = list;
+    });
+  }
+
+  onClearServicesNotContractedContests(): void {
+    this.reportServicesNotContractedContests.reset();
+    this.listServicesNotContractedContests = [];
+  }
+
+  exportServicesNotContractedContests(format: string): void {
+    if (!this.listServicesNotContractedContests || this.listServicesNotContractedContests.length === 0) { return; }
+    const v = this.reportServicesNotContractedContests.value;
+    const title = `Servicios no Contratados en Concursos ${this.formatDate(v.start_date)} al ${this.formatDate(v.end_date)}`;
+    const defs: ColDef[] = [
+      { header: 'Id Servicio', key: 'id_SERVICE', type: 'int' },
+      { header: 'Servicio', key: 'servicio', type: 'text' },
+      { header: 'Concursos sin Adjudicar', key: 'registros', type: 'int' },
+      { header: 'Monto', key: 'monto', type: 'money' }
+    ];
+    this.exportReportRows(format, defs, this.listServicesNotContractedContests, title, 'Servicios no Contratados (Concursos sin Adjudicar)', 'servicios_no_contratados_concursos');
+  }
+
+  // ==================== OFERTAS POR RANGO DE MONTOS ====================
   onSubmitOffersByMountRange(): void {
     if (this.reportOffersByMountRange.invalid) { return; }
     const v = this.reportOffersByMountRange.value;
     this.reportsService.getOffersByMountRange(v.min_amount, v.max_amount, v.start_date, v.end_date).subscribe(list => {
-      this.listOffersByMountRange = list;
+      this.listOffersByMountRange = list.filter(x => (x.origen || '').toUpperCase() === 'OFERTA');
     });
   }
 
@@ -259,24 +384,52 @@ export default class OffersReportPageComponent {
   exportOffersByMountRange(format: string): void {
     if (!this.listOffersByMountRange || this.listOffersByMountRange.length === 0) { return; }
     const v = this.reportOffersByMountRange.value;
-    const title = `Ofertas y Concursos ${v.min_amount} - ${v.max_amount}`;
+    const title = `Ofertas por Rango de Montos ${v.min_amount} - ${v.max_amount}`;
     const defs: ColDef[] = [
-      { header: 'Origen', key: 'origen', type: 'text' },
-      { header: 'Id Registro', key: 'id_REGISTRO', type: 'int' },
+{ header: 'Id Oferta', key: 'id_REGISTRO', type: 'int' },
       { header: 'Cliente', key: 'cliente', type: 'text' },
-      { header: 'Tipo', key: 'tipo', type: 'text' },
+      { header: 'Clasificación', key: 'tipo', type: 'text' },
       { header: 'Estado', key: 'estado', type: 'text' },
+      { header: 'Firma', key: 'socio_NAME', type: 'text' },
       { header: 'Monto', key: 'monto', type: 'money' },
       { header: 'Fecha', key: 'fecha', type: 'date' }
     ];
-    this.exportReportRows(format, defs, this.listOffersByMountRange, title, 'Ofertas y Concursos por Rango de Montos', 'ofertas_y_concursos_por_rango');
+    this.exportReportRows(format, defs, this.listOffersByMountRange, title, 'Ofertas por Rango de Montos', 'ofertas_por_rango');
+  }
+
+  // ==================== CONCURSOS POR RANGO DE MONTOS ====================
+  onSubmitContestsByMountRange(): void {
+    if (this.reportContestsByMountRange.invalid) { return; }
+    const v = this.reportContestsByMountRange.value;
+    this.reportsService.getOffersByMountRange(v.min_amount, v.max_amount, v.start_date, v.end_date).subscribe(list => {
+      this.listContestsByMountRange = list.filter(x => (x.origen || '').toUpperCase() === 'CONCURSO');
+    });
+  }
+
+  onClearContestsByMountRange(): void {
+    this.reportContestsByMountRange.reset();
+    this.listContestsByMountRange = [];
+  }
+
+  exportContestsByMountRange(format: string): void {
+    if (!this.listContestsByMountRange || this.listContestsByMountRange.length === 0) { return; }
+    const v = this.reportContestsByMountRange.value;
+    const title = `Concursos por Rango de Montos ${v.min_amount} - ${v.max_amount}`;
+    const defs: ColDef[] = [
+      { header: 'Id Concurso', key: 'id_REGISTRO', type: 'int' },
+      { header: 'Institución', key: 'cliente', type: 'text' },
+      { header: 'Ganador', key: 'tipo', type: 'text' },
+      { header: 'Monto', key: 'monto', type: 'money' },
+      { header: 'Fecha', key: 'fecha', type: 'date' }
+    ];
+    this.exportReportRows(format, defs, this.listContestsByMountRange, title, 'Concursos por Rango de Montos', 'concursos_por_rango');
   }
 
   // ==================== PARTICIPACIONES EN CONCURSOS ====================
   onSubmitOffersContestParticipation(): void {
     if (this.reportOffersContestParticipation.invalid) { return; }
-    const bid = this.reportOffersContestParticipation.value.id_bidder;
-    this.reportsService.getOffersContestParticipation(bid).subscribe(list => {
+    const v = this.reportOffersContestParticipation.value;
+    this.reportsService.getOffersContestParticipation(v.id_bidder, v.start_date, v.end_date).subscribe(list => {
       this.listOffersContestParticipation = list;
     });
   }
@@ -306,7 +459,7 @@ export default class OffersReportPageComponent {
   onSubmitBiddersByContest(): void {
     if (this.reportBiddersByContest.invalid) { return; }
     const v = this.reportBiddersByContest.value;
-    this.reportsService.getBiddersByContest(v.min_mount, v.max_mount).subscribe(list => {
+    this.reportsService.getBiddersByContest(v.min_mount, v.max_mount, v.start_date, v.end_date).subscribe(list => {
       this.listBiddersByContest = list;
     });
   }
@@ -331,40 +484,68 @@ export default class OffersReportPageComponent {
     this.exportReportRows(format, defs, this.listBiddersByContest, title, 'Competidores en Concursos', 'competidores_en_concursos');
   }
 
-  // ==================== HISTORIAL DEL CLIENTE ====================
+  // ==================== HISTORIAL DE OFERTAS DEL CLIENTE ====================
   onSubmitClientHistory(): void {
     if (this.reportClientHistory.invalid) { return; }
-    const cid = this.reportClientHistory.value.id_client;
-    this.reportsService.getClientHistory(cid).subscribe(list => {
-      this.listClientHistory = list;
+    const v = this.reportClientHistory.value;
+    this.reportsService.getClientHistory(v.id_client, v.start_date, v.end_date).subscribe(list => {
+      this.listClientHistoryOffers = list.filter(x => (x.origen || '').toUpperCase() === 'OFERTA');
     });
   }
 
   onClearClientHistory(): void {
     this.reportClientHistory.reset();
-    this.listClientHistory = [];
+    this.listClientHistoryOffers = [];
   }
 
   exportClientHistory(format: string): void {
-    if (!this.listClientHistory || this.listClientHistory.length === 0) { return; }
+    if (!this.listClientHistoryOffers || this.listClientHistoryOffers.length === 0) { return; }
     const client = this.clientList.find((c: any) => c.id_client === this.reportClientHistory.value.id_client);
-    const title = `Historial del Cliente - ${client?.name ?? ''}`;
+    const title = `Historial de Ofertas del Cliente - ${client?.name ?? ''}`;
     const defs: ColDef[] = [
-      { header: 'Origen', key: 'origen', type: 'text' },
-      { header: 'Id Registro', key: 'id_REGISTRO', type: 'int' },
-      { header: 'Detalle', key: 'detalle', type: 'text' },
+      { header: 'Id Oferta', key: 'id_REGISTRO', type: 'int' },
+      { header: 'Clasificación', key: 'detalle', type: 'text' },
+      { header: 'Estado', key: 'estado', type: 'text' },
+      { header: 'Firma', key: 'socio_NAME', type: 'text' },
+      { header: 'Monto', key: 'monto', type: 'money' },
+      { header: 'Fecha', key: 'fecha', type: 'date' }
+    ];
+    this.exportReportRows(format, defs, this.listClientHistoryOffers, title, 'Historial de Ofertas', 'historial_de_ofertas');
+  }
+
+  // ==================== HISTORIAL DE CONCURSOS DEL CLIENTE ====================
+  onSubmitClientHistoryContests(): void {
+    if (this.reportClientHistoryContests.invalid) { return; }
+    const v = this.reportClientHistoryContests.value;
+    this.reportsService.getClientHistory(v.id_client, v.start_date, v.end_date).subscribe(list => {
+      this.listClientHistoryContests = list.filter(x => (x.origen || '').toUpperCase() === 'CONCURSO');
+    });
+  }
+
+  onClearClientHistoryContests(): void {
+    this.reportClientHistoryContests.reset();
+    this.listClientHistoryContests = [];
+  }
+
+  exportClientHistoryContests(format: string): void {
+    if (!this.listClientHistoryContests || this.listClientHistoryContests.length === 0) { return; }
+    const client = this.clientList.find((c: any) => c.id_client === this.reportClientHistoryContests.value.id_client);
+    const title = `Historial de Concursos del Cliente - ${client?.name ?? ''}`;
+    const defs: ColDef[] = [
+      { header: 'Id Concurso', key: 'id_REGISTRO', type: 'int' },
+      { header: 'Procedimiento', key: 'detalle', type: 'text' },
       { header: 'Estado', key: 'estado', type: 'text' },
       { header: 'Monto', key: 'monto', type: 'money' },
       { header: 'Fecha', key: 'fecha', type: 'date' }
     ];
-    this.exportReportRows(format, defs, this.listClientHistory, title, 'Historial del Cliente', 'historial_del_cliente');
+    this.exportReportRows(format, defs, this.listClientHistoryContests, title, 'Historial de Concursos', 'historial_de_concursos');
   }
 
   // ==================== ESTADÍSTICAS MENSUALES ====================
   onSubmitMonthlyStats(): void {
     if (this.reportMonthlyStats.invalid) { return; }
-    const year = this.reportMonthlyStats.value.year;
-    this.reportsService.getMonthlyStats(year).subscribe(list => {
+    const v = this.reportMonthlyStats.value;
+    this.reportsService.getMonthlyStats(v.start_date, v.end_date).subscribe(list => {
       this.listMonthlyStats = list;
     });
   }
@@ -376,7 +557,8 @@ export default class OffersReportPageComponent {
 
   exportMonthlyStats(format: string): void {
     if (!this.listMonthlyStats || this.listMonthlyStats.length === 0) { return; }
-    const title = `Estadísticas Mensuales ${this.reportMonthlyStats.value.year}`;
+    const v = this.reportMonthlyStats.value;
+    const title = `Estadísticas Mensuales ${this.formatDate(v.start_date)} al ${this.formatDate(v.end_date)}`;
     const defs: ColDef[] = [
       { header: 'Mes', key: 'nombre_MES', type: 'text' },
       { header: 'Unidades', key: 'unidades', type: 'int' },
@@ -393,7 +575,7 @@ export default class OffersReportPageComponent {
   onSubmitMonthlyDetail(): void {
     if (this.reportMonthlyDetail.invalid) { return; }
     const v = this.reportMonthlyDetail.value;
-    this.reportsService.getMonthlyDetail(v.year, v.month).subscribe(list => {
+    this.reportsService.getMonthlyDetail(v.start_date, v.end_date).subscribe(list => {
       this.listMonthlyDetail = list;
     });
   }
@@ -406,18 +588,192 @@ export default class OffersReportPageComponent {
   exportMonthlyDetail(format: string): void {
     if (!this.listMonthlyDetail || this.listMonthlyDetail.length === 0) { return; }
     const v = this.reportMonthlyDetail.value;
-    const monthName = this.monthList.find(m => m.value === Number(v.month))?.label ?? v.month;
-    const title = `Ofertas de ${monthName} ${v.year}`;
+    const title = `Ofertas por Rango de Fechas ${this.formatDate(v.start_date)} al ${this.formatDate(v.end_date)}`;
     const defs: ColDef[] = [
       { header: 'Id Oferta', key: 'id_OFFER', type: 'int' },
       { header: 'Cliente', key: 'cliente', type: 'text' },
       { header: 'Honorarios', key: 'honorarios', type: 'money' },
-      { header: 'Tipo', key: 'tipo', type: 'text' },
+      { header: 'Clasificación', key: 'tipo', type: 'text' },
       { header: 'Estado', key: 'estado', type: 'text' },
       { header: 'Período', key: 'period', type: 'text' },
+      { header: 'Firma', key: 'socio_NAME', type: 'text' },
       { header: 'Fecha', key: 'fecha', type: 'date' }
     ];
     this.exportReportRows(format, defs, this.listMonthlyDetail, title, 'Detalle Mensual', 'detalle_mensual');
+  }
+
+  // ==================== OFERTAS POR ESTADO ====================
+  onSubmitOffersByState(): void {
+    if (this.reportOffersByState.invalid) { return; }
+    const v = this.reportOffersByState.value;
+    this.reportsService.getOffersByState(v.estado, v.start_date, v.end_date).subscribe(list => {
+      this.listOffersByState = list;
+    });
+  }
+
+  onClearOffersByState(): void {
+    this.reportOffersByState.reset();
+    this.listOffersByState = [];
+  }
+
+  exportOffersByState(format: string): void {
+    if (!this.listOffersByState || this.listOffersByState.length === 0) { return; }
+    const estado = this.reportOffersByState.value.estado;
+    const title = `Ofertas ${estado}`;
+    const defs: ColDef[] = [
+      { header: 'Id Oferta', key: 'id_OFFER', type: 'int' },
+      { header: 'Cliente', key: 'cliente', type: 'text' },
+      { header: 'Clasificación', key: 'clasificacion', type: 'text' },
+      { header: 'Estado', key: 'estado', type: 'text' },
+      { header: 'Honorarios', key: 'honorarios', type: 'money' },
+      { header: 'Período', key: 'period', type: 'text' },
+      { header: 'Firma', key: 'socio_NAME', type: 'text' },
+      { header: 'Fecha', key: 'date_ENTRY', type: 'date' }
+    ];
+    this.exportReportRows(format, defs, this.listOffersByState, title, 'Ofertas por Estado', 'ofertas_por_estado');
+  }
+
+  // ==================== CONCURSOS POR ESTADO ====================
+  onSubmitContestsByState(): void {
+    if (this.reportContestsByState.invalid) { return; }
+    const v = this.reportContestsByState.value;
+    this.reportsService.getContestsByState(v.estado, v.start_date, v.end_date).subscribe(list => {
+      this.listContestsByState = list;
+    });
+  }
+
+  onClearContestsByState(): void {
+    this.reportContestsByState.reset();
+    this.listContestsByState = [];
+  }
+
+  exportContestsByState(format: string): void {
+    if (!this.listContestsByState || this.listContestsByState.length === 0) { return; }
+    const estado = this.reportContestsByState.value.estado;
+    const title = `Concursos ${estado}`;
+    const defs: ColDef[] = [
+      { header: 'Id Concurso', key: 'id_CONTEST', type: 'int' },
+      { header: 'Procedimiento', key: 'procedure_NUMBER', type: 'text' },
+      { header: 'Institución', key: 'institucion', type: 'text' },
+      { header: 'Tipo', key: 'contest_TYPE', type: 'text' },
+      { header: 'Origen', key: 'publication', type: 'text' },
+      { header: 'Presupuesto', key: 'budget', type: 'money' },
+      { header: 'Ganador', key: 'ganador', type: 'text' },
+      { header: 'Año', key: 'contest_YEAR', type: 'int' },
+      { header: 'Fecha de Adjudicación', key: 'award_DATE', type: 'date' }
+    ];
+    this.exportReportRows(format, defs, this.listContestsByState, title, 'Concursos por Estado', 'concursos_por_estado');
+  }
+
+  // ==================== ESTADÍSTICAS MENSUALES DE CONCURSOS ====================
+  onSubmitContestMonthlyStats(): void {
+    if (this.reportContestMonthlyStats.invalid) { return; }
+    const v = this.reportContestMonthlyStats.value;
+    this.reportsService.getContestMonthlyStats(v.start_date, v.end_date).subscribe(list => {
+      this.listContestMonthlyStats = list;
+    });
+  }
+
+  onClearContestMonthlyStats(): void {
+    this.reportContestMonthlyStats.reset();
+    this.listContestMonthlyStats = [];
+  }
+
+  exportContestMonthlyStats(format: string): void {
+    if (!this.listContestMonthlyStats || this.listContestMonthlyStats.length === 0) { return; }
+    const v = this.reportContestMonthlyStats.value;
+    const title = `Estadísticas Mensuales de Concursos ${this.formatDate(v.start_date)} al ${this.formatDate(v.end_date)}`;
+    const defs: ColDef[] = [
+      { header: 'Mes', key: 'nombre_MES', type: 'text' },
+      { header: 'Unidades', key: 'unidades', type: 'int' },
+      { header: 'Total Presupuesto', key: 'total_PRESUPUESTO', type: 'money' },
+      { header: 'Adjudicado', key: 'total_ADJUDICADO', type: 'money' },
+      { header: 'Sin Adjudicar', key: 'total_SIN_ADJUDICAR', type: 'money' },
+      { header: 'Ganados', key: 'ganados', type: 'int' }
+    ];
+    this.exportReportRows(format, defs, this.listContestMonthlyStats, title, 'Estadísticas Mensuales de Concursos', 'estadisticas_mensuales_concursos');
+  }
+
+  // ==================== DETALLE MENSUAL DE CONCURSOS ====================
+  onSubmitContestMonthlyDetail(): void {
+    if (this.reportContestMonthlyDetail.invalid) { return; }
+    const v = this.reportContestMonthlyDetail.value;
+    this.reportsService.getContestMonthlyDetail(v.start_date, v.end_date).subscribe(list => {
+      this.listContestMonthlyDetail = list;
+    });
+  }
+
+  onClearContestMonthlyDetail(): void {
+    this.reportContestMonthlyDetail.reset();
+    this.listContestMonthlyDetail = [];
+  }
+
+  exportContestMonthlyDetail(format: string): void {
+    if (!this.listContestMonthlyDetail || this.listContestMonthlyDetail.length === 0) { return; }
+    const v = this.reportContestMonthlyDetail.value;
+    const title = `Concursos por Rango de Fechas ${this.formatDate(v.start_date)} al ${this.formatDate(v.end_date)}`;
+    const defs: ColDef[] = [
+      { header: 'Id Concurso', key: 'id_CONTEST', type: 'int' },
+      { header: 'Procedimiento', key: 'procedure_NUMBER', type: 'text' },
+      { header: 'Institución', key: 'institucion', type: 'text' },
+      { header: 'Tipo', key: 'contest_TYPE', type: 'text' },
+      { header: 'Presupuesto', key: 'budget', type: 'money' },
+      { header: 'Ganador', key: 'ganador', type: 'text' },
+      { header: 'Fecha de Adjudicación', key: 'award_DATE', type: 'date' }
+    ];
+    this.exportReportRows(format, defs, this.listContestMonthlyDetail, title, 'Detalle Mensual de Concursos', 'detalle_mensual_concursos');
+  }
+
+  // ==================== ESTADÍSTICAS DE OFERTAS POR SECTOR ====================
+  onSubmitOfferStatsBySector(): void {
+    if (this.reportOfferStatsBySector.invalid) { return; }
+    const v = this.reportOfferStatsBySector.value;
+    this.reportsService.getOfferStatsBySector(v.start_date, v.end_date).subscribe(list => {
+      this.listOfferStatsBySector = list;
+    });
+  }
+
+  onClearOfferStatsBySector(): void {
+    this.reportOfferStatsBySector.reset();
+    this.listOfferStatsBySector = [];
+  }
+
+  exportOfferStatsBySector(format: string): void {
+    if (!this.listOfferStatsBySector || this.listOfferStatsBySector.length === 0) { return; }
+    const v = this.reportOfferStatsBySector.value;
+    const title = `Estadísticas por Sector (Ofertas) ${this.formatDate(v.start_date)} al ${this.formatDate(v.end_date)}`;
+    const defs: ColDef[] = [
+      { header: 'Sector', key: 'sector', type: 'text' },
+      { header: 'Unidades', key: 'unidades', type: 'int' },
+      { header: 'Total Honorarios', key: 'total_HONORARIOS', type: 'money' }
+    ];
+    this.exportReportRows(format, defs, this.listOfferStatsBySector, title, 'Estadísticas por Sector (Ofertas)', 'estadisticas_por_sector_ofertas');
+  }
+
+  // ==================== ESTADÍSTICAS DE CONCURSOS POR SECTOR ====================
+  onSubmitContestStatsBySector(): void {
+    if (this.reportContestStatsBySector.invalid) { return; }
+    const v = this.reportContestStatsBySector.value;
+    this.reportsService.getContestStatsBySector(v.start_date, v.end_date).subscribe(list => {
+      this.listContestStatsBySector = list;
+    });
+  }
+
+  onClearContestStatsBySector(): void {
+    this.reportContestStatsBySector.reset();
+    this.listContestStatsBySector = [];
+  }
+
+  exportContestStatsBySector(format: string): void {
+    if (!this.listContestStatsBySector || this.listContestStatsBySector.length === 0) { return; }
+    const v = this.reportContestStatsBySector.value;
+    const title = `Estadísticas por Sector (Concursos) ${this.formatDate(v.start_date)} al ${this.formatDate(v.end_date)}`;
+    const defs: ColDef[] = [
+      { header: 'Sector', key: 'sector', type: 'text' },
+      { header: 'Unidades', key: 'unidades', type: 'int' },
+      { header: 'Total Presupuesto', key: 'total_PRESUPUESTO', type: 'money' }
+    ];
+    this.exportReportRows(format, defs, this.listContestStatsBySector, title, 'Estadísticas por Sector (Concursos)', 'estadisticas_por_sector_concursos');
   }
 
   private formatDate(value: any): string {
@@ -432,6 +788,8 @@ export default class OffersReportPageComponent {
 
   // ==================== EXPORTACIÓN GENÉRICA ====================
   private exportReportRows(format: string, defs: ColDef[], source: any[], title: string, subtitle: string, fileName: string): void {
+    const moneyHeaders = defs.filter(d => d.type === 'money').map(d => d.header);
+    const totals = this.computeTotals(defs, source);
     if (format === 'PDF') {
       const pdfRows = source.map(item => {
         const row: any = {};
@@ -443,6 +801,7 @@ export default class OffersReportPageComponent {
         });
         return row;
       });
+      this.appendTotalsRow(pdfRows, defs, moneyHeaders, totals, this.formatMoney);
       this.exportPdfHojas(pdfRows, title, subtitle);
     } else {
       const excelRows = source.map(item => {
@@ -454,8 +813,35 @@ export default class OffersReportPageComponent {
         });
         return row;
       });
-      this.exportExcel(excelRows, defs.filter(d => d.type === 'money').map(d => d.header), fileName, title);
+      this.appendTotalsRow(excelRows, defs, moneyHeaders, totals, (v: any) => v);
+      this.exportExcel(excelRows, moneyHeaders, fileName, title);
     }
+  }
+
+  private computeTotals(defs: ColDef[], source: any[]): any {
+    const totals: any = {};
+    defs.forEach((d: ColDef) => {
+      if (d.type === 'money') {
+        totals[d.header] = source.reduce((acc, item) => {
+          const v = Number(item[d.key]);
+          return acc + (isNaN(v) ? 0 : v);
+        }, 0);
+      }
+    });
+    return totals;
+  }
+
+  private appendTotalsRow(rows: any[], defs: ColDef[], moneyHeaders: string[], totals: any, formatFn: (v: any) => any): void {
+    if (rows.length === 0) { return; }
+    const totalRow: any = {};
+    defs.forEach((d: ColDef) => {
+      totalRow[d.header] = '';
+    });
+    totalRow[defs[0].header] = 'TOTAL';
+    moneyHeaders.forEach(h => {
+      totalRow[h] = formatFn(totals[h]);
+    });
+    rows.push(totalRow);
   }
 
   private formatMoney(v: any): string {

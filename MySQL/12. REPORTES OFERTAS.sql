@@ -62,10 +62,12 @@ BEGIN
     DELETE FROM CONTESTS WHERE ID_CONTEST = p_ID_CONTEST;
 END$$
 
--- Reporte Ofertas por Servicio (filtrado por id de servicio)
+-- Reporte Ofertas por Servicio (filtrado por id de servicio y rango de fechas)
 DROP PROCEDURE IF EXISTS ReportGetOffersByService$$
 CREATE PROCEDURE ReportGetOffersByService(
-    IN p_id_service INT
+    IN p_id_service INT,
+    IN p_start_date DATE,
+    IN p_end_date DATE
 )
 BEGIN
     SELECT
@@ -76,20 +78,25 @@ BEGIN
         O.HONORARIOS,
         O.PERIOD,
         O.DATE_ENTRY,
-        O.OBSERVATIONS
+        O.OBSERVATIONS,
+        S.NAME AS SOCIO_NAME
     FROM OFFERS O
     JOIN OFFER_SERVICES OS ON OS.ID_OFFER = O.ID_OFFER
     JOIN CLIENTS C        ON C.ID_CLIENT = O.ID_CLIENT
     JOIN OFFER_TYPES OT   ON OT.ID_OFFER_TYPE = O.ID_OFFER_TYPE
     JOIN OFFER_STATES OST ON OST.ID_OFFER_STATE = O.ID_OFFER_STATE
+    LEFT JOIN SOCIOS S    ON S.ID_SOCIO = O.ID_SOCIO
     WHERE OS.ID_SERVICE = p_id_service
+      AND O.DATE_ENTRY BETWEEN p_start_date AND p_end_date
     ORDER BY O.DATE_ENTRY DESC;
 END$$
 
--- Reporte Concursos por Servicio (filtrado por id de servicio)
+-- Reporte Concursos por Servicio (filtrado por id de servicio y rango de fechas)
 DROP PROCEDURE IF EXISTS ReportGetContestsByService$$
 CREATE PROCEDURE ReportGetContestsByService(
-    IN p_id_service INT
+    IN p_id_service INT,
+    IN p_start_date DATE,
+    IN p_end_date DATE
 )
 BEGIN
     SELECT
@@ -107,28 +114,182 @@ BEGIN
     LEFT JOIN CLIENTS CL ON CL.ID_CLIENT = CT.ID_INSTITUTION
     LEFT JOIN BIDDERS W  ON W.ID_BIDDER   = CT.ID_WINNER
     WHERE CS.ID_SERVICE = p_id_service
+      AND CT.AWARD_DATE BETWEEN p_start_date AND p_end_date
     ORDER BY CT.AWARD_DATE DESC, CT.ID_CONTEST DESC;
 END$$
 
--- Reporte Servicios no Contratados por Año
+-- Reporte Servicios no Contratados por Rango de Fechas
 DROP PROCEDURE IF EXISTS ReportGetServicesNotContracted$$
 CREATE PROCEDURE ReportGetServicesNotContracted(
-    IN p_year INT
+    IN p_start_date DATE,
+    IN p_end_date DATE,
+    IN p_origen VARCHAR(20)
 )
 BEGIN
-    SELECT S.ID_SERVICE, S.NAME AS SERVICIO
-    FROM SERVICES S
-    WHERE S.STATUS = 'Active'
-      AND S.ID_SERVICE NOT IN (
-          SELECT OS.ID_SERVICE
-          FROM OFFER_SERVICES OS
-          JOIN OFFERS O ON O.ID_OFFER = OS.ID_OFFER
-          WHERE YEAR(O.DATE_ENTRY) = p_year)
-      AND S.ID_SERVICE NOT IN (
-          SELECT CS.ID_SERVICE
-          FROM CONTEST_SERVICES CS
-          JOIN CONTESTS CT ON CT.ID_CONTEST = CS.ID_CONTEST
-          WHERE COALESCE(CT.CONTEST_YEAR, YEAR(CT.AWARD_DATE)) = p_year);
+    IF LOWER(p_origen) = 'concursos' THEN
+        SELECT
+            S.ID_SERVICE,
+            S.NAME AS SERVICIO,
+            COUNT(DISTINCT CT.ID_CONTEST) AS REGISTROS,
+            COALESCE(SUM(CT.BUDGET), 0) AS MONTO
+        FROM SERVICES S
+        JOIN CONTEST_SERVICES CS ON CS.ID_SERVICE = S.ID_SERVICE
+        JOIN CONTESTS CT ON CT.ID_CONTEST = CS.ID_CONTEST
+        WHERE CT.ID_WINNER IS NULL
+          AND CT.AWARD_DATE BETWEEN p_start_date AND p_end_date
+        GROUP BY S.ID_SERVICE, S.NAME
+        ORDER BY S.NAME;
+    ELSE
+        SELECT
+            S.ID_SERVICE,
+            S.NAME AS SERVICIO,
+            COUNT(DISTINCT O.ID_OFFER) AS REGISTROS,
+            COALESCE(SUM(O.HONORARIOS), 0) AS MONTO
+        FROM SERVICES S
+        JOIN OFFER_SERVICES OS ON OS.ID_SERVICE = S.ID_SERVICE
+        JOIN OFFERS O ON O.ID_OFFER = OS.ID_OFFER
+        JOIN OFFER_STATES OST ON OST.ID_OFFER_STATE = O.ID_OFFER_STATE
+        WHERE OST.NAME = 'Rechazado'
+          AND O.DATE_ENTRY BETWEEN p_start_date AND p_end_date
+        GROUP BY S.ID_SERVICE, S.NAME
+        ORDER BY S.NAME;
+    END IF;
+END$$
+
+-- Reporte Ofertas por Estado
+DROP PROCEDURE IF EXISTS ReportGetOffersByState$$
+CREATE PROCEDURE ReportGetOffersByState(
+    IN p_estado VARCHAR(50),
+    IN p_start_date DATE,
+    IN p_end_date DATE
+)
+BEGIN
+    SELECT
+        O.ID_OFFER,
+        C.NAME AS CLIENTE,
+        OT.NAME AS CLASIFICACION,
+        OST.NAME AS ESTADO,
+        O.HONORARIOS,
+        O.PERIOD,
+        O.DATE_ENTRY,
+        S.NAME AS SOCIO_NAME
+    FROM OFFERS O
+    JOIN CLIENTS C       ON C.ID_CLIENT = O.ID_CLIENT
+    JOIN OFFER_TYPES OT  ON OT.ID_OFFER_TYPE = O.ID_OFFER_TYPE
+    JOIN OFFER_STATES OST ON OST.ID_OFFER_STATE = O.ID_OFFER_STATE
+    LEFT JOIN SOCIOS S   ON S.ID_SOCIO = O.ID_SOCIO
+    WHERE OST.NAME = p_estado
+      AND O.DATE_ENTRY BETWEEN p_start_date AND p_end_date
+    ORDER BY O.DATE_ENTRY DESC;
+END$$
+
+-- Reporte Concursos por Estado (Adjudicado / Sin adjudicar)
+DROP PROCEDURE IF EXISTS ReportGetContestsByState$$
+CREATE PROCEDURE ReportGetContestsByState(
+    IN p_estado VARCHAR(50),
+    IN p_start_date DATE,
+    IN p_end_date DATE
+)
+BEGIN
+    SELECT
+        CT.ID_CONTEST,
+        CT.PROCEDURE_NUMBER,
+        CL.NAME AS INSTITUCION,
+        CT.CONTEST_TYPE,
+        CT.PUBLICATION,
+        CT.BUDGET,
+        W.NAME AS GANADOR,
+        CT.CONTEST_YEAR,
+        CT.AWARD_DATE
+    FROM CONTESTS CT
+    LEFT JOIN CLIENTS CL ON CL.ID_CLIENT = CT.ID_INSTITUTION
+    LEFT JOIN BIDDERS W  ON W.ID_BIDDER = CT.ID_WINNER
+    WHERE ((p_estado = 'Adjudicado' AND CT.ID_WINNER IS NOT NULL)
+       OR (p_estado = 'Sin adjudicar' AND CT.ID_WINNER IS NULL))
+      AND (CT.AWARD_DATE BETWEEN p_start_date AND p_end_date
+           OR (p_estado = 'Sin adjudicar' AND CT.AWARD_DATE IS NULL))
+    ORDER BY CT.AWARD_DATE DESC;
+END$$
+
+-- Reporte Estadísticas Mensuales de Concursos
+DROP PROCEDURE IF EXISTS ReportContestMonthlyStats$$
+CREATE PROCEDURE ReportContestMonthlyStats(
+    IN p_start_date DATE,
+    IN p_end_date DATE
+)
+BEGIN
+    SELECT
+        MONTH(CT.AWARD_DATE) AS MES,
+        MONTHNAME(CT.AWARD_DATE) AS NOMBRE_MES,
+        COUNT(*) AS UNIDADES,
+        COALESCE(SUM(CT.BUDGET), 0) AS TOTAL_PRESUPUESTO,
+        COALESCE(SUM(CASE WHEN CT.ID_WINNER IS NOT NULL THEN CT.BUDGET ELSE 0 END), 0) AS TOTAL_ADJUDICADO,
+        COALESCE(SUM(CASE WHEN CT.ID_WINNER IS NULL THEN CT.BUDGET ELSE 0 END), 0) AS TOTAL_SIN_ADJUDICAR,
+        COUNT(CASE WHEN CT.ID_WINNER IS NOT NULL THEN 1 END) AS GANADOS
+    FROM CONTESTS CT
+    WHERE CT.AWARD_DATE BETWEEN p_start_date AND p_end_date
+    GROUP BY MONTH(CT.AWARD_DATE), MONTHNAME(CT.AWARD_DATE)
+    ORDER BY MONTH(CT.AWARD_DATE);
+END$$
+
+-- Reporte Detalle de Concursos por Rango de Fechas
+DROP PROCEDURE IF EXISTS ReportContestMonthlyDetail$$
+CREATE PROCEDURE ReportContestMonthlyDetail(
+    IN p_start_date DATE,
+    IN p_end_date DATE
+)
+BEGIN
+    SELECT
+        CT.ID_CONTEST,
+        CT.PROCEDURE_NUMBER,
+        CL.NAME AS INSTITUCION,
+        CT.CONTEST_TYPE,
+        CT.PUBLICATION,
+        CT.BUDGET,
+        W.NAME AS GANADOR,
+        CT.CONTEST_YEAR,
+        CT.AWARD_DATE
+    FROM CONTESTS CT
+    LEFT JOIN CLIENTS CL ON CL.ID_CLIENT = CT.ID_INSTITUTION
+    LEFT JOIN BIDDERS W  ON W.ID_BIDDER = CT.ID_WINNER
+    WHERE CT.AWARD_DATE BETWEEN p_start_date AND p_end_date
+    ORDER BY CT.AWARD_DATE DESC;
+END$$
+
+-- Reporte Estadísticas de Ofertas por Sector
+DROP PROCEDURE IF EXISTS ReportOfferStatsBySector$$
+CREATE PROCEDURE ReportOfferStatsBySector(
+    IN p_start_date DATE,
+    IN p_end_date DATE
+)
+BEGIN
+    SELECT
+        C.SECTOR AS SECTOR,
+        COUNT(*) AS UNIDADES,
+        COALESCE(SUM(O.HONORARIOS), 0) AS TOTAL_HONORARIOS
+    FROM OFFERS O
+    JOIN CLIENTS C ON C.ID_CLIENT = O.ID_CLIENT
+    WHERE O.DATE_ENTRY BETWEEN p_start_date AND p_end_date
+    GROUP BY C.SECTOR
+    ORDER BY C.SECTOR;
+END$$
+
+-- Reporte Estadísticas de Concursos por Sector
+DROP PROCEDURE IF EXISTS ReportContestStatsBySector$$
+CREATE PROCEDURE ReportContestStatsBySector(
+    IN p_start_date DATE,
+    IN p_end_date DATE
+)
+BEGIN
+    SELECT
+        C.SECTOR AS SECTOR,
+        COUNT(*) AS UNIDADES,
+        COALESCE(SUM(CT.BUDGET), 0) AS TOTAL_PRESUPUESTO
+    FROM CONTESTS CT
+    JOIN CLIENTS C ON C.ID_CLIENT = CT.ID_INSTITUTION
+    WHERE CT.AWARD_DATE BETWEEN p_start_date AND p_end_date
+    GROUP BY C.SECTOR
+    ORDER BY C.SECTOR;
 END$$
 
 -- Reporte Ofertas y Concursos por Rango de Montos
@@ -140,7 +301,7 @@ CREATE PROCEDURE ReportGetOffersByMountRange(
     IN p_end_date DATE
 )
 BEGIN
-    SELECT ORIGEN, ID_REGISTRO, CLIENTE, TIPO, ESTADO, MONTO, FECHA
+    SELECT ORIGEN, ID_REGISTRO, CLIENTE, TIPO, ESTADO, MONTO, FECHA, SOCIO_NAME
     FROM (
         SELECT
             'OFERTA' AS ORIGEN,
@@ -149,11 +310,13 @@ BEGIN
             OT.NAME AS TIPO,
             OST.NAME AS ESTADO,
             O.HONORARIOS AS MONTO,
-            O.DATE_ENTRY AS FECHA
+            O.DATE_ENTRY AS FECHA,
+            S.NAME AS SOCIO_NAME
         FROM OFFERS O
         JOIN CLIENTS C        ON C.ID_CLIENT = O.ID_CLIENT
         JOIN OFFER_TYPES OT   ON OT.ID_OFFER_TYPE = O.ID_OFFER_TYPE
         JOIN OFFER_STATES OST ON OST.ID_OFFER_STATE = O.ID_OFFER_STATE
+        LEFT JOIN SOCIOS S    ON S.ID_SOCIO = O.ID_SOCIO
         WHERE O.HONORARIOS BETWEEN p_min_mount AND p_max_mount
           AND O.DATE_ENTRY BETWEEN p_start_date AND p_end_date
 
@@ -166,7 +329,8 @@ BEGIN
             COALESCE(W.NAME, 'Sin adjudicar') AS TIPO,
             'Concurso' AS ESTADO,
             CT.BUDGET AS MONTO,
-            CT.AWARD_DATE AS FECHA
+            CT.AWARD_DATE AS FECHA,
+            NULL AS SOCIO_NAME
         FROM CONTESTS CT
         LEFT JOIN CLIENTS CL ON CL.ID_CLIENT = CT.ID_INSTITUTION
         LEFT JOIN BIDDERS W  ON W.ID_BIDDER = CT.ID_WINNER
@@ -179,7 +343,9 @@ END$$
 -- Reporte Participaciones de una Empresa en Concursos
 DROP PROCEDURE IF EXISTS ReportGetOffersContestParticipation$$
 CREATE PROCEDURE ReportGetOffersContestParticipation(
-    IN p_id_bidder INT
+    IN p_id_bidder INT,
+    IN p_start_date DATE,
+    IN p_end_date DATE
 )
 BEGIN
     SELECT
@@ -195,6 +361,7 @@ BEGIN
     JOIN CONTEST_BIDDERS CB ON CB.ID_CONTEST = CT.ID_CONTEST
     LEFT JOIN CLIENTS CL ON CL.ID_CLIENT = CT.ID_INSTITUTION
     WHERE CB.ID_BIDDER = p_id_bidder
+      AND CT.AWARD_DATE BETWEEN p_start_date AND p_end_date
     ORDER BY CT.AWARD_DATE DESC;
 END$$
 
@@ -202,7 +369,9 @@ END$$
 DROP PROCEDURE IF EXISTS ReportGetBiddersByContest$$
 CREATE PROCEDURE ReportGetBiddersByContest(
     IN p_min_mount DECIMAL(18,3),
-    IN p_max_mount DECIMAL(18,3)
+    IN p_max_mount DECIMAL(18,3),
+    IN p_start_date DATE,
+    IN p_end_date DATE
 )
 BEGIN
     SELECT
@@ -219,13 +388,16 @@ BEGIN
     JOIN CONTEST_BIDDERS CB ON CB.ID_CONTEST = CT.ID_CONTEST
     JOIN BIDDERS B ON B.ID_BIDDER = CB.ID_BIDDER
     WHERE CB.BID_MOUNT BETWEEN p_min_mount AND p_max_mount
+      AND CT.AWARD_DATE BETWEEN p_start_date AND p_end_date
     ORDER BY CT.ID_CONTEST, CB.BID_MOUNT DESC;
 END$$
 
 -- Reporte Historial del Cliente
 DROP PROCEDURE IF EXISTS ReportGetClientHistory$$
 CREATE PROCEDURE ReportGetClientHistory(
-    IN p_ID_CLIENT INT
+    IN p_ID_CLIENT INT,
+    IN p_start_date DATE,
+    IN p_end_date DATE
 )
 BEGIN
     SELECT
@@ -234,11 +406,14 @@ BEGIN
         OT.NAME AS DETALLE,
         OST.NAME AS ESTADO,
         O.HONORARIOS AS MONTO,
-        O.DATE_ENTRY AS FECHA
+        O.DATE_ENTRY AS FECHA,
+        S.NAME AS SOCIO_NAME
     FROM OFFERS O
     LEFT JOIN OFFER_TYPES OT   ON OT.ID_OFFER_TYPE = O.ID_OFFER_TYPE
     LEFT JOIN OFFER_STATES OST ON OST.ID_OFFER_STATE = O.ID_OFFER_STATE
+    LEFT JOIN SOCIOS S         ON S.ID_SOCIO = O.ID_SOCIO
     WHERE O.ID_CLIENT = p_ID_CLIENT
+      AND O.DATE_ENTRY BETWEEN p_start_date AND p_end_date
 
     UNION ALL
 
@@ -248,17 +423,20 @@ BEGIN
         CT.PROCEDURE_NUMBER,
         COALESCE(W.NAME, 'Sin adjudicar'),
         CT.BUDGET,
-        CT.AWARD_DATE
+        CT.AWARD_DATE,
+        NULL
     FROM CONTESTS CT
     LEFT JOIN BIDDERS W ON W.ID_BIDDER = CT.ID_WINNER
     WHERE CT.ID_INSTITUTION = p_ID_CLIENT
+      AND CT.AWARD_DATE BETWEEN p_start_date AND p_end_date
 
     ORDER BY FECHA DESC;
 END$$
 
 DROP PROCEDURE IF EXISTS ReportMonthlyStats$$
 CREATE PROCEDURE ReportMonthlyStats(
-    IN p_year INT
+    IN p_start_date DATE,
+    IN p_end_date DATE
 )
 BEGIN
     SELECT
@@ -272,15 +450,15 @@ BEGIN
         COALESCE(SUM(CASE WHEN OST.NAME = 'Pendiente' THEN O.HONORARIOS ELSE 0 END), 0) AS TOTAL_PENDIENTES
     FROM OFFERS O
     JOIN OFFER_STATES OST ON OST.ID_OFFER_STATE = O.ID_OFFER_STATE
-    WHERE YEAR(O.DATE_ENTRY) = p_year
+    WHERE O.DATE_ENTRY BETWEEN p_start_date AND p_end_date
     GROUP BY MONTH(O.DATE_ENTRY), MONTHNAME(O.DATE_ENTRY)
     ORDER BY MONTH(O.DATE_ENTRY);
 END$$
 
 DROP PROCEDURE IF EXISTS ReportMonthlyDetail$$
 CREATE PROCEDURE ReportMonthlyDetail(
-    IN p_year INT,
-    IN p_month INT
+    IN p_start_date DATE,
+    IN p_end_date DATE
 )
 BEGIN
     SELECT
@@ -290,13 +468,14 @@ BEGIN
         OT.NAME AS TIPO,
         OST.NAME AS ESTADO,
         O.PERIOD,
-        O.DATE_ENTRY AS FECHA
+        O.DATE_ENTRY AS FECHA,
+        S.NAME AS SOCIO_NAME
     FROM OFFERS O
     JOIN CLIENTS C       ON C.ID_CLIENT = O.ID_CLIENT
     JOIN OFFER_TYPES OT  ON OT.ID_OFFER_TYPE = O.ID_OFFER_TYPE
     JOIN OFFER_STATES OST ON OST.ID_OFFER_STATE = O.ID_OFFER_STATE
-    WHERE YEAR(O.DATE_ENTRY) = p_year
-      AND MONTH(O.DATE_ENTRY) = p_month
+    LEFT JOIN SOCIOS S   ON S.ID_SOCIO = O.ID_SOCIO
+    WHERE O.DATE_ENTRY BETWEEN p_start_date AND p_end_date
     ORDER BY O.DATE_ENTRY DESC;
 END$$
 

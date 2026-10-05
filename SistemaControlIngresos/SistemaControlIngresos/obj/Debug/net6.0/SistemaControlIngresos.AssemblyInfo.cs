@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SistemaControlIngresos")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+67fb604cfa1c6006e74921694889ca9e9f1728db")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e6c17b7033b1b09dd40e3b21c0116ccc31acb771")]
 [assembly: System.Reflection.AssemblyProductAttribute("SistemaControlIngresos")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SistemaControlIngresos")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

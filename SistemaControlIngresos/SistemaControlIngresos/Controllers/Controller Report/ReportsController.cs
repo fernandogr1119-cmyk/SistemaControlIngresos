@@ -89,23 +89,23 @@ namespace SistemaControlIngresos.Controllers.Controller_Report
         }
 
         [HttpGet("ReportGetOffersByService")]
-        public async Task<ActionResult<List<OffersByService>>> ReportGetOffersByService(int? p_id_service)
+        public async Task<ActionResult<List<OffersByService>>> ReportGetOffersByService(int? p_id_service, DateTime p_start_date, DateTime p_end_date)
         {
-            var reports = await _context.ReportGetOffersByService(p_id_service);
+            var reports = await _context.ReportGetOffersByService(p_id_service, p_start_date, p_end_date);
             return Ok(reports);
         }
 
         [HttpGet("ReportGetContestsByService")]
-        public async Task<ActionResult<List<ContestsByService>>> ReportGetContestsByService(int p_id_service)
+        public async Task<ActionResult<List<ContestsByService>>> ReportGetContestsByService(int p_id_service, DateTime p_start_date, DateTime p_end_date)
         {
-            var reports = await _context.ReportGetContestsByService(p_id_service);
+            var reports = await _context.ReportGetContestsByService(p_id_service, p_start_date, p_end_date);
             return Ok(reports);
         }
 
         [HttpGet("ReportGetServicesNotContracted")]
-        public async Task<ActionResult<List<ServicesNotContracted>>> ReportGetServicesNotContracted(int p_year)
+        public async Task<ActionResult<List<ServicesNotContracted>>> ReportGetServicesNotContracted(DateTime p_start_date, DateTime p_end_date, string p_origen)
         {
-            var reports = await _context.ReportGetServicesNotContracted(p_year);
+            var reports = await _context.ReportGetServicesNotContracted(p_start_date, p_end_date, p_origen);
             return Ok(reports);
         }
 
@@ -117,37 +117,79 @@ namespace SistemaControlIngresos.Controllers.Controller_Report
         }
 
         [HttpGet("ReportGetOffersContestParticipation")]
-        public async Task<ActionResult<List<OffersContestParticipation>>> ReportGetOffersContestParticipation(int p_id_bidder)
+        public async Task<ActionResult<List<OffersContestParticipation>>> ReportGetOffersContestParticipation(int p_id_bidder, DateTime p_start_date, DateTime p_end_date)
         {
-            var reports = await _context.ReportGetOffersContestParticipation(p_id_bidder);
+            var reports = await _context.ReportGetOffersContestParticipation(p_id_bidder, p_start_date, p_end_date);
             return Ok(reports);
         }
 
         [HttpGet("ReportGetBiddersByContest")]
-        public async Task<ActionResult<List<BiddersByContest>>> ReportGetBiddersByContest(decimal p_min_mount, decimal p_max_mount)
+        public async Task<ActionResult<List<BiddersByContest>>> ReportGetBiddersByContest(decimal p_min_mount, decimal p_max_mount, DateTime p_start_date, DateTime p_end_date)
         {
-            var reports = await _context.ReportGetBiddersByContest(p_min_mount, p_max_mount);
+            var reports = await _context.ReportGetBiddersByContest(p_min_mount, p_max_mount, p_start_date, p_end_date);
             return Ok(reports);
         }
 
         [HttpGet("ReportGetClientHistory")]
-        public async Task<ActionResult<List<ClientHistory>>> ReportGetClientHistory(int p_ID_CLIENT)
+        public async Task<ActionResult<List<ClientHistory>>> ReportGetClientHistory(int p_ID_CLIENT, DateTime p_start_date, DateTime p_end_date)
         {
-            var reports = await _context.ReportGetClientHistory(p_ID_CLIENT);
+            var reports = await _context.ReportGetClientHistory(p_ID_CLIENT, p_start_date, p_end_date);
             return Ok(reports);
         }
 
         [HttpGet("ReportMonthlyStats")]
-        public async Task<ActionResult<List<MonthlyStats>>> ReportMonthlyStats(int p_year)
+        public async Task<ActionResult<List<MonthlyStats>>> ReportMonthlyStats(DateTime p_start_date, DateTime p_end_date)
         {
-            var reports = await _context.ReportMonthlyStats(p_year);
+            var reports = await _context.ReportMonthlyStats(p_start_date, p_end_date);
             return Ok(reports);
         }
 
         [HttpGet("ReportMonthlyDetail")]
-        public async Task<ActionResult<List<MonthlyDetail>>> ReportMonthlyDetail(int p_year, int p_month)
+        public async Task<ActionResult<List<MonthlyDetail>>> ReportMonthlyDetail(DateTime p_start_date, DateTime p_end_date)
         {
-            var reports = await _context.ReportMonthlyDetail(p_year, p_month);
+            var reports = await _context.ReportMonthlyDetail(p_start_date, p_end_date);
+            return Ok(reports);
+        }
+
+        [HttpGet("ReportGetOffersByState")]
+        public async Task<ActionResult<List<OffersByState>>> ReportGetOffersByState(string p_estado, DateTime p_start_date, DateTime p_end_date)
+        {
+            var reports = await _context.ReportGetOffersByState(p_estado, p_start_date, p_end_date);
+            return Ok(reports);
+        }
+
+        [HttpGet("ReportGetContestsByState")]
+        public async Task<ActionResult<List<ContestsByState>>> ReportGetContestsByState(string p_estado, DateTime p_start_date, DateTime p_end_date)
+        {
+            var reports = await _context.ReportGetContestsByState(p_estado, p_start_date, p_end_date);
+            return Ok(reports);
+        }
+
+        [HttpGet("ReportContestMonthlyStats")]
+        public async Task<ActionResult<List<ContestMonthlyStats>>> ReportContestMonthlyStats(DateTime p_start_date, DateTime p_end_date)
+        {
+            var reports = await _context.ReportContestMonthlyStats(p_start_date, p_end_date);
+            return Ok(reports);
+        }
+
+        [HttpGet("ReportContestMonthlyDetail")]
+        public async Task<ActionResult<List<ContestMonthlyDetail>>> ReportContestMonthlyDetail(DateTime p_start_date, DateTime p_end_date)
+        {
+            var reports = await _context.ReportContestMonthlyDetail(p_start_date, p_end_date);
+            return Ok(reports);
+        }
+
+        [HttpGet("ReportOfferStatsBySector")]
+        public async Task<ActionResult<List<OfferStatsBySector>>> ReportOfferStatsBySector(DateTime p_start_date, DateTime p_end_date)
+        {
+            var reports = await _context.ReportOfferStatsBySector(p_start_date, p_end_date);
+            return Ok(reports);
+        }
+
+        [HttpGet("ReportContestStatsBySector")]
+        public async Task<ActionResult<List<ContestStatsBySector>>> ReportContestStatsBySector(DateTime p_start_date, DateTime p_end_date)
+        {
+            var reports = await _context.ReportContestStatsBySector(p_start_date, p_end_date);
             return Ok(reports);
         }
     }

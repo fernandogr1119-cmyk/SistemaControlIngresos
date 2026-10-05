@@ -108,21 +108,33 @@ export class ReportsService {
   }
 
   // Reportes de Ofertas y Concursos
-  getOffersByService(p_id_service: number): Observable<any[]> {
+  getOffersByService(p_id_service: number, dateBegin: string, dateEnd: string): Observable<any[]> {
     return this.http.get<any[]>(`${this.baseUrl}/ReportGetOffersByService`, {
-      params: { p_id_service: p_id_service.toString() }
+      params: {
+        p_id_service: p_id_service.toString(),
+        p_start_date: dateBegin.toString(),
+        p_end_date: dateEnd.toString()
+      }
     });
   }
 
-  getContestsByService(p_id_service: number): Observable<any[]> {
+  getContestsByService(p_id_service: number, dateBegin: string, dateEnd: string): Observable<any[]> {
     return this.http.get<any[]>(`${this.baseUrl}/ReportGetContestsByService`, {
-      params: { p_id_service: p_id_service.toString() }
+      params: {
+        p_id_service: p_id_service.toString(),
+        p_start_date: dateBegin.toString(),
+        p_end_date: dateEnd.toString()
+      }
     });
   }
 
-  getServicesNotContracted(p_year: number): Observable<any[]> {
+  getServicesNotContracted(dateBegin: string, dateEnd: string, p_origen: string): Observable<any[]> {
     return this.http.get<any[]>(`${this.baseUrl}/ReportGetServicesNotContracted`, {
-      params: { p_year: p_year.toString() }
+      params: {
+        p_start_date: dateBegin.toString(),
+        p_end_date: dateEnd.toString(),
+        p_origen: p_origen.toString()
+      }
     });
   }
 
@@ -137,35 +149,107 @@ export class ReportsService {
     });
   }
 
-  getOffersContestParticipation(p_id_bidder: number): Observable<any[]> {
+  getOffersContestParticipation(p_id_bidder: number, dateBegin: string, dateEnd: string): Observable<any[]> {
     return this.http.get<any[]>(`${this.baseUrl}/ReportGetOffersContestParticipation`, {
-      params: { p_id_bidder: p_id_bidder.toString() }
+      params: {
+        p_id_bidder: p_id_bidder.toString(),
+        p_start_date: dateBegin.toString(),
+        p_end_date: dateEnd.toString()
+      }
     });
   }
 
-  getBiddersByContest(p_min_mount: number, p_max_mount: number): Observable<any[]> {
+  getBiddersByContest(p_min_mount: number, p_max_mount: number, dateBegin: string, dateEnd: string): Observable<any[]> {
     return this.http.get<any[]>(`${this.baseUrl}/ReportGetBiddersByContest`, {
-      params: { p_min_mount: p_min_mount.toString(), p_max_mount: p_max_mount.toString() }
+      params: {
+        p_min_mount: p_min_mount.toString(),
+        p_max_mount: p_max_mount.toString(),
+        p_start_date: dateBegin.toString(),
+        p_end_date: dateEnd.toString()
+      }
     });
   }
 
-  getClientHistory(p_ID_CLIENT: number): Observable<any[]> {
+  getClientHistory(p_ID_CLIENT: number, dateBegin: string, dateEnd: string): Observable<any[]> {
     return this.http.get<any[]>(`${this.baseUrl}/ReportGetClientHistory`, {
-      params: { p_ID_CLIENT: p_ID_CLIENT.toString() }
+      params: {
+        p_ID_CLIENT: p_ID_CLIENT.toString(),
+        p_start_date: dateBegin.toString(),
+        p_end_date: dateEnd.toString()
+      }
     });
   }
 
-  getMonthlyStats(p_year: number): Observable<any[]> {
+  getMonthlyStats(dateBegin: string, dateEnd: string): Observable<any[]> {
     return this.http.get<any[]>(`${this.baseUrl}/ReportMonthlyStats`, {
-      params: { p_year: p_year.toString() }
+      params: {
+        p_start_date: dateBegin.toString(),
+        p_end_date: dateEnd.toString()
+      }
     });
   }
 
-  getMonthlyDetail(p_year: number, p_month: number): Observable<any[]> {
+  getMonthlyDetail(dateBegin: string, dateEnd: string): Observable<any[]> {
     return this.http.get<any[]>(`${this.baseUrl}/ReportMonthlyDetail`, {
       params: {
-        p_year: p_year.toString(),
-        p_month: p_month.toString()
+        p_start_date: dateBegin.toString(),
+        p_end_date: dateEnd.toString()
+      }
+    });
+  }
+
+  getOffersByState(p_estado: string, dateBegin: string, dateEnd: string): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/ReportGetOffersByState`, {
+      params: {
+        p_estado: p_estado.toString(),
+        p_start_date: dateBegin.toString(),
+        p_end_date: dateEnd.toString()
+      }
+    });
+  }
+
+  getContestsByState(p_estado: string, dateBegin: string, dateEnd: string): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/ReportGetContestsByState`, {
+      params: {
+        p_estado: p_estado.toString(),
+        p_start_date: dateBegin.toString(),
+        p_end_date: dateEnd.toString()
+      }
+    });
+  }
+
+  getContestMonthlyStats(dateBegin: string, dateEnd: string): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/ReportContestMonthlyStats`, {
+      params: {
+        p_start_date: dateBegin.toString(),
+        p_end_date: dateEnd.toString()
+      }
+    });
+  }
+
+  getContestMonthlyDetail(dateBegin: string, dateEnd: string): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/ReportContestMonthlyDetail`, {
+      params: {
+        p_start_date: dateBegin.toString(),
+        p_end_date: dateEnd.toString()
+      }
+    });
+  }
+
+  getOfferStatsBySector(dateBegin: string, dateEnd: string): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/ReportOfferStatsBySector`, {
+      params: {
+        p_start_date: dateBegin.toString(),
+        p_end_date: dateEnd.toString()
+      }
+    });
+  }
+
+  getContestStatsBySector(dateBegin: string, dateEnd: string): Observable<any[]> {
+    return this.http.get<any[]>(`${this.baseUrl}/ReportContestStatsBySector`, {
+      params: {
+        p_start_date: dateBegin.toString(),
+        p_end_date: dateEnd.toString()
       }
     });
   }

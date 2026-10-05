@@ -20,13 +20,14 @@ namespace SistemaControlIngresos.Data
             return await Offer.FromSqlRaw("CALL GetOfferById(@Id)", new MySqlParameter("@Id", id)).ToListAsync();
         }
 
-        public async Task<bool> InsertOfferAsync(int idClient, int idOfferType, int idOfferState, string contactName, string contactPhone, string contactEmail, decimal honorarios, string period, string observations, DateTime? dateEntry)
+        public async Task<bool> InsertOfferAsync(int idClient, int idOfferType, int idOfferState, int? idSocio, string contactName, string contactPhone, string contactEmail, decimal honorarios, string period, string observations, DateTime? dateEntry)
         {
             var rows = await Database.ExecuteSqlRawAsync(
-                "CALL InsertOffer(@IdClient, @IdOfferType, @IdOfferState, @ContactName, @ContactPhone, @ContactEmail, @Honorarios, @Period, @Observations, @DateEntry);",
+                "CALL InsertOffer(@IdClient, @IdOfferType, @IdOfferState, @IdSocio, @ContactName, @ContactPhone, @ContactEmail, @Honorarios, @Period, @Observations, @DateEntry);",
                 new MySqlParameter("@IdClient", idClient),
                 new MySqlParameter("@IdOfferType", idOfferType),
                 new MySqlParameter("@IdOfferState", idOfferState),
+                new MySqlParameter("@IdSocio", idSocio.HasValue ? (object)idSocio.Value : DBNull.Value),
                 new MySqlParameter("@ContactName", contactName ?? string.Empty),
                 new MySqlParameter("@ContactPhone", contactPhone ?? string.Empty),
                 new MySqlParameter("@ContactEmail", contactEmail ?? string.Empty),
@@ -39,14 +40,15 @@ namespace SistemaControlIngresos.Data
             return rows > 0;
         }
 
-        public async Task<bool> UpdateOfferAsync(int idOffer, int idClient, int idOfferType, int idOfferState, string contactName, string contactPhone, string contactEmail, decimal honorarios, string period, string observations, DateTime? dateEntry)
+        public async Task<bool> UpdateOfferAsync(int idOffer, int idClient, int idOfferType, int idOfferState, int? idSocio, string contactName, string contactPhone, string contactEmail, decimal honorarios, string period, string observations, DateTime? dateEntry)
         {
             var rows = await Database.ExecuteSqlRawAsync(
-                "CALL UpdateOffer(@IdOffer, @IdClient, @IdOfferType, @IdOfferState, @ContactName, @ContactPhone, @ContactEmail, @Honorarios, @Period, @Observations, @DateEntry);",
+                "CALL UpdateOffer(@IdOffer, @IdClient, @IdOfferType, @IdOfferState, @IdSocio, @ContactName, @ContactPhone, @ContactEmail, @Honorarios, @Period, @Observations, @DateEntry);",
                 new MySqlParameter("@IdOffer", idOffer),
                 new MySqlParameter("@IdClient", idClient),
                 new MySqlParameter("@IdOfferType", idOfferType),
                 new MySqlParameter("@IdOfferState", idOfferState),
+                new MySqlParameter("@IdSocio", idSocio.HasValue ? (object)idSocio.Value : DBNull.Value),
                 new MySqlParameter("@ContactName", contactName ?? string.Empty),
                 new MySqlParameter("@ContactPhone", contactPhone ?? string.Empty),
                 new MySqlParameter("@ContactEmail", contactEmail ?? string.Empty),

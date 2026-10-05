@@ -42,6 +42,17 @@
 
           <div class="col-md-6">
             <nz-form-item>
+              <nz-form-label>Firma (socio)</nz-form-label>
+              <nz-form-control>
+                <nz-select formControlName="id_socio" nzPlaceHolder="Seleccione socio (opcional)" nzAllowClear>
+                  <nz-option *ngFor="let s of socioList" [nzValue]="s.id_socio" [nzLabel]="s.name"></nz-option>
+                </nz-select>
+              </nz-form-control>
+            </nz-form-item>
+          </div>
+
+          <div class="col-md-6">
+            <nz-form-item>
               <nz-form-label>Nombre del contacto</nz-form-label>
               <nz-form-control>
                 <input nz-input formControlName="contact_name" />
@@ -167,6 +178,7 @@
                 <span nz-icon nzType="search"></span>
               </nz-filter-trigger>
             </th>
+            <th>Firma</th>
             <th>Honorarios</th>
             <th>
               Periodo
@@ -184,6 +196,7 @@
             <td>{{ data.offer_type_name }}</td>
             <td>{{ data.offer_state_name }}</td>
             <td>{{ data.contact_name }}</td>
+            <td>{{ data.socio_name || 'Sin firmar' }}</td>
             <td>{{ data.honorarios | currency:'CRC':'symbol-narrow':'1.0-2' }}</td>
             <td>{{ data.period }}</td>
             <td>{{ data.date_entry | date:'dd/MM/yyyy' }}</td>

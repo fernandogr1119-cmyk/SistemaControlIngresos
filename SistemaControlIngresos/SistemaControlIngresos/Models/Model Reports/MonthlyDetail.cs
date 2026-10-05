@@ -18,5 +18,7 @@ namespace SistemaControlIngresos.Models.Model_Reports
         public string? PERIOD { get; set; }
         [JsonPropertyName("fecha")]
         public DateTime? FECHA { get; set; }
+        [JsonPropertyName("socio_NAME")]
+        public string? SOCIO_NAME { get; set; }
     }
 }

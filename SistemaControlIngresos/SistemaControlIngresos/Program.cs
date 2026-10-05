@@ -67,6 +67,9 @@ builder.Services.AddDbContext<ContestDbContext>(
 builder.Services.AddDbContext<ContestBidderDbContext>(
     o => o.UseMySql(builder.Configuration.GetConnectionString("SqlServer"),
             new MySqlServerVersion(new Version(8, 0, 21))));
+builder.Services.AddDbContext<SocioDbContext>(
+    o => o.UseMySql(builder.Configuration.GetConnectionString("SqlServer"),
+            new MySqlServerVersion(new Version(8, 0, 21))));
 
 
 builder.Services.AddCors(options =>

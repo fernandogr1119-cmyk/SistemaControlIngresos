@@ -8,6 +8,7 @@ namespace SistemaControlIngresos.Models
         public int id_client { get; set; }
         public int id_offer_type { get; set; }
         public int id_offer_state { get; set; }
+        public int? id_socio { get; set; }
         public string? contact_name { get; set; }
         public string? contact_phone { get; set; }
         public string? contact_email { get; set; }

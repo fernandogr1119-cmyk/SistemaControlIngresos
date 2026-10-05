@@ -20,5 +20,7 @@ namespace SistemaControlIngresos.Models.Model_Reports
         public DateTime? DATE_ENTRY { get; set; }
         [JsonPropertyName("observations")]
         public string? OBSERVATIONS { get; set; }
+        [JsonPropertyName("socio_NAME")]
+        public string? SOCIO_NAME { get; set; }
     }
 }

@@ -12,6 +12,8 @@ namespace SistemaControlIngresos.Models
         public string? offer_type_name { get; set; }
         public int id_offer_state { get; set; }
         public string? offer_state_name { get; set; }
+        public int? id_socio { get; set; }
+        public string? socio_name { get; set; }
         public string? contact_name { get; set; }
         public string? contact_phone { get; set; }
         public string? contact_email { get; set; }

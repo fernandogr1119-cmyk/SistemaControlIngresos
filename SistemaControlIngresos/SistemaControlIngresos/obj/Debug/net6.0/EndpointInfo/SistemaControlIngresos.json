@@ -2317,6 +2317,22 @@
               "type": "integer",
               "format": "int32"
             }
+          },
+          {
+            "name": "p_start_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "p_end_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
           }
         ],
         "responses": {
@@ -2365,6 +2381,22 @@
               "type": "integer",
               "format": "int32"
             }
+          },
+          {
+            "name": "p_start_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "p_end_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
           }
         ],
         "responses": {
@@ -2407,11 +2439,26 @@
         ],
         "parameters": [
           {
-            "name": "p_year",
+            "name": "p_start_date",
             "in": "query",
             "schema": {
-              "type": "integer",
-              "format": "int32"
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "p_end_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "p_origen",
+            "in": "query",
+            "schema": {
+              "type": "string"
             }
           }
         ],
@@ -2533,6 +2580,22 @@
               "type": "integer",
               "format": "int32"
             }
+          },
+          {
+            "name": "p_start_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "p_end_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
           }
         ],
         "responses": {
@@ -2589,6 +2652,22 @@
               "type": "number",
               "format": "double"
             }
+          },
+          {
+            "name": "p_start_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "p_end_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
           }
         ],
         "responses": {
@@ -2637,6 +2716,22 @@
               "type": "integer",
               "format": "int32"
             }
+          },
+          {
+            "name": "p_start_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "p_end_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
           }
         ],
         "responses": {
@@ -2679,11 +2774,19 @@
         ],
         "parameters": [
           {
-            "name": "p_year",
+            "name": "p_start_date",
             "in": "query",
             "schema": {
-              "type": "integer",
-              "format": "int32"
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "p_end_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
             }
           }
         ],
@@ -2727,19 +2830,19 @@
         ],
         "parameters": [
           {
-            "name": "p_year",
+            "name": "p_start_date",
             "in": "query",
             "schema": {
-              "type": "integer",
-              "format": "int32"
+              "type": "string",
+              "format": "date-time"
             }
           },
           {
-            "name": "p_month",
+            "name": "p_end_date",
             "in": "query",
             "schema": {
-              "type": "integer",
-              "format": "int32"
+              "type": "string",
+              "format": "date-time"
             }
           }
         ],
@@ -2768,6 +2871,356 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/MonthlyDetail"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Reports/ReportGetOffersByState": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "parameters": [
+          {
+            "name": "p_estado",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "p_start_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "p_end_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OffersByState"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OffersByState"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OffersByState"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Reports/ReportGetContestsByState": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "parameters": [
+          {
+            "name": "p_estado",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "p_start_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "p_end_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ContestsByState"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ContestsByState"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ContestsByState"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Reports/ReportContestMonthlyStats": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "parameters": [
+          {
+            "name": "p_start_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "p_end_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ContestMonthlyStats"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ContestMonthlyStats"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ContestMonthlyStats"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Reports/ReportContestMonthlyDetail": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "parameters": [
+          {
+            "name": "p_start_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "p_end_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ContestMonthlyDetail"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ContestMonthlyDetail"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ContestMonthlyDetail"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Reports/ReportOfferStatsBySector": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "parameters": [
+          {
+            "name": "p_start_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "p_end_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfferStatsBySector"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfferStatsBySector"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OfferStatsBySector"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Reports/ReportContestStatsBySector": {
+      "get": {
+        "tags": [
+          "Reports"
+        ],
+        "parameters": [
+          {
+            "name": "p_start_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "p_end_date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ContestStatsBySector"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ContestStatsBySector"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ContestStatsBySector"
                   }
                 }
               }
@@ -2876,6 +3329,124 @@
       "put": {
         "tags": [
           "Service"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Socio/GetAllSocios": {
+      "get": {
+        "tags": [
+          "Socio"
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Socio/GetSocioById": {
+      "get": {
+        "tags": [
+          "Socio"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Socio/InsertSocio": {
+      "post": {
+        "tags": [
+          "Socio"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Socio"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Socio"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Socio"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Socio/UpdateSocio": {
+      "put": {
+        "tags": [
+          "Socio"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Socio"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Socio"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/Socio"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          }
+        }
+      }
+    },
+    "/api/Socio/ToggleSocioStatus": {
+      "put": {
+        "tags": [
+          "Socio"
         ],
         "parameters": [
           {
@@ -3533,6 +4104,10 @@
             "type": "string",
             "format": "date-time",
             "nullable": true
+          },
+          "socio_NAME": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -3626,7 +4201,139 @@
         },
         "additionalProperties": false
       },
+      "ContestMonthlyDetail": {
+        "type": "object",
+        "properties": {
+          "id_CONTEST": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "procedure_NUMBER": {
+            "type": "string",
+            "nullable": true
+          },
+          "institucion": {
+            "type": "string",
+            "nullable": true
+          },
+          "contest_TYPE": {
+            "type": "string",
+            "nullable": true
+          },
+          "publication": {
+            "type": "string",
+            "nullable": true
+          },
+          "budget": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "ganador": {
+            "type": "string",
+            "nullable": true
+          },
+          "contest_YEAR": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "award_DATE": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ContestMonthlyStats": {
+        "type": "object",
+        "properties": {
+          "mes": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "nombre_MES": {
+            "type": "string",
+            "nullable": true
+          },
+          "unidades": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "total_PRESUPUESTO": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "total_ADJUDICADO": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "total_SIN_ADJUDICAR": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "ganados": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "ContestsByService": {
+        "type": "object",
+        "properties": {
+          "id_CONTEST": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "procedure_NUMBER": {
+            "type": "string",
+            "nullable": true
+          },
+          "institucion": {
+            "type": "string",
+            "nullable": true
+          },
+          "contest_TYPE": {
+            "type": "string",
+            "nullable": true
+          },
+          "publication": {
+            "type": "string",
+            "nullable": true
+          },
+          "budget": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "ganador": {
+            "type": "string",
+            "nullable": true
+          },
+          "contest_YEAR": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "award_DATE": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "ContestsByState": {
         "type": "object",
         "properties": {
           "id_CONTEST": {
@@ -3682,6 +4389,26 @@
           "id_service": {
             "type": "integer",
             "format": "int32"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ContestStatsBySector": {
+        "type": "object",
+        "properties": {
+          "sector": {
+            "type": "string",
+            "nullable": true
+          },
+          "unidades": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "total_PRESUPUESTO": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -3873,6 +4600,10 @@
             "type": "string",
             "format": "date-time",
             "nullable": true
+          },
+          "socio_NAME": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -3936,6 +4667,11 @@
           "id_offer_state": {
             "type": "integer",
             "format": "int32"
+          },
+          "id_socio": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
           },
           "contact_name": {
             "type": "string",
@@ -4002,6 +4738,10 @@
             "type": "string",
             "format": "date-time",
             "nullable": true
+          },
+          "socio_NAME": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -4041,6 +4781,51 @@
             "nullable": true
           },
           "observations": {
+            "type": "string",
+            "nullable": true
+          },
+          "socio_NAME": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "OffersByState": {
+        "type": "object",
+        "properties": {
+          "id_OFFER": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "cliente": {
+            "type": "string",
+            "nullable": true
+          },
+          "clasificacion": {
+            "type": "string",
+            "nullable": true
+          },
+          "estado": {
+            "type": "string",
+            "nullable": true
+          },
+          "honorarios": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "period": {
+            "type": "string",
+            "nullable": true
+          },
+          "date_ENTRY": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "socio_NAME": {
             "type": "string",
             "nullable": true
           }
@@ -4117,6 +4902,26 @@
         },
         "additionalProperties": false
       },
+      "OfferStatsBySector": {
+        "type": "object",
+        "properties": {
+          "sector": {
+            "type": "string",
+            "nullable": true
+          },
+          "unidades": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "total_HONORARIOS": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "OfferType": {
         "type": "object",
         "properties": {
@@ -4153,6 +4958,11 @@
           "id_offer_state": {
             "type": "integer",
             "format": "int32"
+          },
+          "id_socio": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
           },
           "contact_name": {
             "type": "string",
@@ -4595,6 +5405,34 @@
             "nullable": true
           },
           "servicio": {
+            "type": "string",
+            "nullable": true
+          },
+          "registros": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "monto": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Socio": {
+        "type": "object",
+        "properties": {
+          "id_socio": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
             "type": "string",
             "nullable": true
           }

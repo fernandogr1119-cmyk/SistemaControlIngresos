@@ -31,6 +31,12 @@ namespace SistemaControlIngresos.Data.Db_Context_Reports
         public DbSet<ClientHistory> ClientHistory { get; set; }
         public DbSet<MonthlyStats> MonthlyStats { get; set; }
         public DbSet<MonthlyDetail> MonthlyDetail { get; set; }
+        public DbSet<OffersByState> OffersByState { get; set; }
+        public DbSet<ContestsByState> ContestsByState { get; set; }
+        public DbSet<ContestMonthlyStats> ContestMonthlyStats { get; set; }
+        public DbSet<ContestMonthlyDetail> ContestMonthlyDetail { get; set; }
+        public DbSet<OfferStatsBySector> OfferStatsBySector { get; set; }
+        public DbSet<ContestStatsBySector> ContestStatsBySector { get; set; }
 
         // Método OnModelCreating para configurar la entidad sin clave
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -49,6 +55,12 @@ namespace SistemaControlIngresos.Data.Db_Context_Reports
             modelBuilder.Entity<ClientHistory>().HasNoKey();
             modelBuilder.Entity<MonthlyStats>().HasNoKey();
             modelBuilder.Entity<MonthlyDetail>().HasNoKey();
+            modelBuilder.Entity<OffersByState>().HasNoKey();
+            modelBuilder.Entity<ContestsByState>().HasNoKey();
+            modelBuilder.Entity<ContestMonthlyStats>().HasNoKey();
+            modelBuilder.Entity<ContestMonthlyDetail>().HasNoKey();
+            modelBuilder.Entity<OfferStatsBySector>().HasNoKey();
+            modelBuilder.Entity<ContestStatsBySector>().HasNoKey();
             base.OnModelCreating(modelBuilder);
         }
 
@@ -123,22 +135,28 @@ namespace SistemaControlIngresos.Data.Db_Context_Reports
                 new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
         }
 
-        public async Task<List<OffersByService>> ReportGetOffersByService(int? p_id_service)
+        public async Task<List<OffersByService>> ReportGetOffersByService(int? p_id_service, DateTime p_start_date, DateTime p_end_date)
         {
-            return await OffersByService.FromSqlRaw("CALL ReportGetOffersByService(@p_id_service)",
-                new MySqlParameter("@p_id_service", p_id_service ?? (object)DBNull.Value)).ToListAsync();
+            return await OffersByService.FromSqlRaw("CALL ReportGetOffersByService(@p_id_service, @p_start_date, @p_end_date)",
+                new MySqlParameter("@p_id_service", p_id_service ?? (object)DBNull.Value),
+                new MySqlParameter("@p_start_date", p_start_date),
+                new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
         }
 
-        public async Task<List<ContestsByService>> ReportGetContestsByService(int p_id_service)
+        public async Task<List<ContestsByService>> ReportGetContestsByService(int p_id_service, DateTime p_start_date, DateTime p_end_date)
         {
-            return await ContestsByService.FromSqlRaw("CALL ReportGetContestsByService(@p_id_service)",
-                new MySqlParameter("@p_id_service", p_id_service)).ToListAsync();
+            return await ContestsByService.FromSqlRaw("CALL ReportGetContestsByService(@p_id_service, @p_start_date, @p_end_date)",
+                new MySqlParameter("@p_id_service", p_id_service),
+                new MySqlParameter("@p_start_date", p_start_date),
+                new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
         }
 
-        public async Task<List<ServicesNotContracted>> ReportGetServicesNotContracted(int p_year)
+        public async Task<List<ServicesNotContracted>> ReportGetServicesNotContracted(DateTime p_start_date, DateTime p_end_date, string p_origen)
         {
-            return await ServicesNotContracted.FromSqlRaw("CALL ReportGetServicesNotContracted(@p_year)",
-                new MySqlParameter("@p_year", p_year)).ToListAsync();
+            return await ServicesNotContracted.FromSqlRaw("CALL ReportGetServicesNotContracted(@p_start_date, @p_end_date, @p_origen)",
+                new MySqlParameter("@p_start_date", p_start_date),
+                new MySqlParameter("@p_end_date", p_end_date),
+                new MySqlParameter("@p_origen", p_origen)).ToListAsync();
         }
 
         public async Task<List<OffersByMountRange>> ReportGetOffersByMountRange(decimal p_min_mount, decimal p_max_mount, DateTime p_start_date, DateTime p_end_date)
@@ -150,36 +168,87 @@ namespace SistemaControlIngresos.Data.Db_Context_Reports
                 new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
         }
 
-        public async Task<List<OffersContestParticipation>> ReportGetOffersContestParticipation(int p_id_bidder)
+        public async Task<List<OffersContestParticipation>> ReportGetOffersContestParticipation(int p_id_bidder, DateTime p_start_date, DateTime p_end_date)
         {
-            return await OffersContestParticipation.FromSqlRaw("CALL ReportGetOffersContestParticipation(@p_id_bidder)",
-                new MySqlParameter("@p_id_bidder", p_id_bidder)).ToListAsync();
+            return await OffersContestParticipation.FromSqlRaw("CALL ReportGetOffersContestParticipation(@p_id_bidder, @p_start_date, @p_end_date)",
+                new MySqlParameter("@p_id_bidder", p_id_bidder),
+                new MySqlParameter("@p_start_date", p_start_date),
+                new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
         }
 
-        public async Task<List<BiddersByContest>> ReportGetBiddersByContest(decimal p_min_mount, decimal p_max_mount)
+        public async Task<List<BiddersByContest>> ReportGetBiddersByContest(decimal p_min_mount, decimal p_max_mount, DateTime p_start_date, DateTime p_end_date)
         {
-            return await BiddersByContest.FromSqlRaw("CALL ReportGetBiddersByContest(@p_min_mount, @p_max_mount)",
+            return await BiddersByContest.FromSqlRaw("CALL ReportGetBiddersByContest(@p_min_mount, @p_max_mount, @p_start_date, @p_end_date)",
                 new MySqlParameter("@p_min_mount", p_min_mount),
-                new MySqlParameter("@p_max_mount", p_max_mount)).ToListAsync();
+                new MySqlParameter("@p_max_mount", p_max_mount),
+                new MySqlParameter("@p_start_date", p_start_date),
+                new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
         }
 
-        public async Task<List<ClientHistory>> ReportGetClientHistory(int p_ID_CLIENT)
+        public async Task<List<ClientHistory>> ReportGetClientHistory(int p_ID_CLIENT, DateTime p_start_date, DateTime p_end_date)
         {
-            return await ClientHistory.FromSqlRaw("CALL ReportGetClientHistory(@p_ID_CLIENT)",
-                new MySqlParameter("@p_ID_CLIENT", p_ID_CLIENT)).ToListAsync();
+            return await ClientHistory.FromSqlRaw("CALL ReportGetClientHistory(@p_ID_CLIENT, @p_start_date, @p_end_date)",
+                new MySqlParameter("@p_ID_CLIENT", p_ID_CLIENT),
+                new MySqlParameter("@p_start_date", p_start_date),
+                new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
         }
 
-        public async Task<List<MonthlyStats>> ReportMonthlyStats(int p_year)
+        public async Task<List<MonthlyStats>> ReportMonthlyStats(DateTime p_start_date, DateTime p_end_date)
         {
-            return await MonthlyStats.FromSqlRaw("CALL ReportMonthlyStats(@p_year)",
-                new MySqlParameter("@p_year", p_year)).ToListAsync();
+            return await MonthlyStats.FromSqlRaw("CALL ReportMonthlyStats(@p_start_date, @p_end_date)",
+                new MySqlParameter("@p_start_date", p_start_date),
+                new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
         }
 
-        public async Task<List<MonthlyDetail>> ReportMonthlyDetail(int p_year, int p_month)
+        public async Task<List<MonthlyDetail>> ReportMonthlyDetail(DateTime p_start_date, DateTime p_end_date)
         {
-            return await MonthlyDetail.FromSqlRaw("CALL ReportMonthlyDetail(@p_year, @p_month)",
-                new MySqlParameter("@p_year", p_year),
-                new MySqlParameter("@p_month", p_month)).ToListAsync();
+            return await MonthlyDetail.FromSqlRaw("CALL ReportMonthlyDetail(@p_start_date, @p_end_date)",
+                new MySqlParameter("@p_start_date", p_start_date),
+                new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
+        }
+
+        public async Task<List<OffersByState>> ReportGetOffersByState(string p_estado, DateTime p_start_date, DateTime p_end_date)
+        {
+            return await OffersByState.FromSqlRaw("CALL ReportGetOffersByState(@p_estado, @p_start_date, @p_end_date)",
+                new MySqlParameter("@p_estado", p_estado),
+                new MySqlParameter("@p_start_date", p_start_date),
+                new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
+        }
+
+        public async Task<List<ContestsByState>> ReportGetContestsByState(string p_estado, DateTime p_start_date, DateTime p_end_date)
+        {
+            return await ContestsByState.FromSqlRaw("CALL ReportGetContestsByState(@p_estado, @p_start_date, @p_end_date)",
+                new MySqlParameter("@p_estado", p_estado),
+                new MySqlParameter("@p_start_date", p_start_date),
+                new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
+        }
+
+        public async Task<List<ContestMonthlyStats>> ReportContestMonthlyStats(DateTime p_start_date, DateTime p_end_date)
+        {
+            return await ContestMonthlyStats.FromSqlRaw("CALL ReportContestMonthlyStats(@p_start_date, @p_end_date)",
+                new MySqlParameter("@p_start_date", p_start_date),
+                new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
+        }
+
+        public async Task<List<ContestMonthlyDetail>> ReportContestMonthlyDetail(DateTime p_start_date, DateTime p_end_date)
+        {
+            return await ContestMonthlyDetail.FromSqlRaw("CALL ReportContestMonthlyDetail(@p_start_date, @p_end_date)",
+                new MySqlParameter("@p_start_date", p_start_date),
+                new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
+        }
+
+        public async Task<List<OfferStatsBySector>> ReportOfferStatsBySector(DateTime p_start_date, DateTime p_end_date)
+        {
+            return await OfferStatsBySector.FromSqlRaw("CALL ReportOfferStatsBySector(@p_start_date, @p_end_date)",
+                new MySqlParameter("@p_start_date", p_start_date),
+                new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
+        }
+
+        public async Task<List<ContestStatsBySector>> ReportContestStatsBySector(DateTime p_start_date, DateTime p_end_date)
+        {
+            return await ContestStatsBySector.FromSqlRaw("CALL ReportContestStatsBySector(@p_start_date, @p_end_date)",
+                new MySqlParameter("@p_start_date", p_start_date),
+                new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
         }
     }
 }
