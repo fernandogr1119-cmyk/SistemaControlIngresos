@@ -1,13 +1,13 @@
 <div class="row">
   <div class="col-sm-12" *ngIf="rol !== 'Consultor'">
     <app-card cardTitle="Registrar concurso / oferta pública" blockClass="pc-component">
-      <form [formGroup]="form" nz-form>
+      <form [formGroup]="form" nz-form class="form-campos">
         <div class="row">
           <div class="col-md-6">
             <nz-form-item>
               <nz-form-label>Institución</nz-form-label>
               <nz-form-control>
-                <nz-select formControlName="id_institution" nzPlaceHolder="Seleccione institución">
+                <nz-select formControlName="id_institution" [class.campo-error]="invalido('id_institution')" nzPlaceHolder="Seleccione institución">
                   <nz-option *ngFor="let i of institutionList" [nzValue]="i.id_client" [nzLabel]="i.name"></nz-option>
                 </nz-select>
               </nz-form-control>
@@ -17,7 +17,7 @@
             <nz-form-item>
               <nz-form-label>Año</nz-form-label>
               <nz-form-control>
-                <nz-input-number formControlName="contest_year" [nzMin]="2000" class="w-100"></nz-input-number>
+                <nz-input-number formControlName="contest_year" [class.campo-error]="invalido('contest_year')" [nzMin]="2000" class="w-100"></nz-input-number>
               </nz-form-control>
             </nz-form-item>
           </div>
@@ -25,7 +25,7 @@
             <nz-form-item>
               <nz-form-label>Número de procedimiento</nz-form-label>
               <nz-form-control>
-                <input nz-input formControlName="procedure_number" />
+                <input nz-input formControlName="procedure_number" [class.campo-error]="invalido('procedure_number')" />
               </nz-form-control>
             </nz-form-item>
           </div>
@@ -44,7 +44,7 @@
             <nz-form-item>
               <nz-form-label>Publicación</nz-form-label>
               <nz-form-control>
-                <input nz-input formControlName="publication" />
+                <input nz-input formControlName="publication" [class.campo-error]="invalido('publication')" />
               </nz-form-control>
             </nz-form-item>
           </div>
@@ -52,7 +52,7 @@
             <nz-form-item>
               <nz-form-label>Presupuesto</nz-form-label>
               <nz-form-control>
-                <nz-input-number formControlName="budget" [nzMin]="0" class="w-100"></nz-input-number>
+                <nz-input-number formControlName="budget" [class.campo-error]="invalido('budget')" [nzMin]="0" class="w-100"></nz-input-number>
               </nz-form-control>
             </nz-form-item>
           </div>
@@ -90,7 +90,7 @@
         <nz-form-item>
           <nz-form-control>
             <button type="button" class="btn btn-primary" (click)="onSubmit()">REGISTRAR</button>
-            <button type="button" class="btn btn-danger ms-2" (click)="form.reset()">BORRAR</button>
+            <button type="button" class="btn btn-danger ms-2" (click)="onClear()">BORRAR</button>
           </nz-form-control>
         </nz-form-item>
       </form>

@@ -82,6 +82,13 @@ export default class ConsultOfferPageComponent {
 
   offerForm: FormGroup;
 
+  submitted = false;
+
+  invalido(campo: string): boolean {
+    const c = this.offerForm.get(campo);
+    return this.submitted && !!c && c.invalid;
+  }
+
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
@@ -103,9 +110,9 @@ export default class ConsultOfferPageComponent {
       contact_email: ['', [Validators.required, Validators.email]],
       honorarios: [0, [Validators.required, Validators.min(0)]],
       period: ['', Validators.required],
-      observations: ['', Validators.required],
+      observations: [''],
       date_entry: [null, Validators.required],
-      services: [[]]
+      services: [[], Validators.required]
     });
 
     this.rol = this.authService.getRole();
@@ -144,6 +151,8 @@ export default class ConsultOfferPageComponent {
 
   onSubmit(): void {
     if (this.offerForm.invalid) {
+      this.submitted = true;
+      this.offerForm.markAllAsTouched();
       Swal.fire({
         position: 'center',
         icon: 'error',
@@ -218,6 +227,7 @@ export default class ConsultOfferPageComponent {
           this.listOfFilterPeriodo = [...new Set(list.map((d: any) => d.period ?? ''))];
         });
 
+        this.submitted = false;
         this.offerForm.reset({ services: [] });
         return;
       }
@@ -259,6 +269,7 @@ export default class ConsultOfferPageComponent {
   }
 
   onClear(): void {
+    this.submitted = false;
     this.offerForm.reset({ services: [] });
   }
 
@@ -275,7 +286,7 @@ export default class ConsultOfferPageComponent {
       `<option value="${s.id_offer_state}" ${Number(s.id_offer_state) === Number(item.id_offer_state) ? 'selected' : ''}>${s.name}</option>`
     ).join('');
 
-    const socioOptions = `<option value="">Sin firmar</option>` +
+    const socioOptions = `<option value="">Sin Firmar</option>` +
       this.socioList.map(s =>
         `<option value="${s.id_socio}" ${Number(s.id_socio) === Number(item.id_socio) ? 'selected' : ''}>${s.name}</option>`
       ).join('');
@@ -441,7 +452,7 @@ export default class ConsultOfferPageComponent {
             `<div class="offer-detail-item"><div class="offer-detail-label">Cliente</div><div class="offer-detail-value">${item.client_name ?? ''}</div></div>` +
             `<div class="offer-detail-item"><div class="offer-detail-label">Tipo de oferta</div><div class="offer-detail-value">${item.offer_type_name ?? ''}</div></div>` +
             `<div class="offer-detail-item"><div class="offer-detail-label">Estado</div><div class="offer-detail-value">${item.offer_state_name ?? ''}</div></div>` +
-            `<div class="offer-detail-item"><div class="offer-detail-label">Firma</div><div class="offer-detail-value">${item.socio_name ?? 'Sin firmar'}</div></div>` +
+            `<div class="offer-detail-item"><div class="offer-detail-label">Firma</div><div class="offer-detail-value">${item.socio_name || 'Sin Firmar'}</div></div>` +
             `<div class="offer-detail-item"><div class="offer-detail-label">Fecha de ingreso</div><div class="offer-detail-value">${formatDate(item.date_entry)}</div></div>` +
             `<div class="offer-detail-item"><div class="offer-detail-label">Honorarios</div><div class="offer-detail-value">${formatCurrency(item.honorarios)}</div></div>` +
             `<div class="offer-detail-item"><div class="offer-detail-label">Período</div><div class="offer-detail-value">${item.period ?? ''}</div></div>` +

@@ -180,11 +180,10 @@ export class ReportsService {
     });
   }
 
-  getMonthlyStats(dateBegin: string, dateEnd: string): Observable<any[]> {
+  getMonthlyStats(p_year: number): Observable<any[]> {
     return this.http.get<any[]>(`${this.baseUrl}/ReportMonthlyStats`, {
       params: {
-        p_start_date: dateBegin.toString(),
-        p_end_date: dateEnd.toString()
+        p_year: p_year.toString()
       }
     });
   }
@@ -218,11 +217,10 @@ export class ReportsService {
     });
   }
 
-  getContestMonthlyStats(dateBegin: string, dateEnd: string): Observable<any[]> {
+  getContestMonthlyStats(p_year: number): Observable<any[]> {
     return this.http.get<any[]>(`${this.baseUrl}/ReportContestMonthlyStats`, {
       params: {
-        p_start_date: dateBegin.toString(),
-        p_end_date: dateEnd.toString()
+        p_year: p_year.toString()
       }
     });
   }

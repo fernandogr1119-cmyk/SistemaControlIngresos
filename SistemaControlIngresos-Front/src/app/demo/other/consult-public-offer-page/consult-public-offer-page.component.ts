@@ -46,6 +46,13 @@ export default class ConsultPublicOfferPageComponent {
 
   form: FormGroup;
 
+  submitted = false;
+
+  invalido(campo: string): boolean {
+    const c = this.form.get(campo);
+    return this.submitted && !!c && c.invalid;
+  }
+
   constructor(
     private fb: FormBuilder,
     private authService: AuthService,
@@ -96,6 +103,8 @@ export default class ConsultPublicOfferPageComponent {
 
   onSubmit(): void {
     if (this.form.invalid) {
+      this.submitted = true;
+      this.form.markAllAsTouched();
       Swal.fire({ position: 'center', icon: 'error', title: 'Complete los campos requeridos.', showConfirmButton: false, timer: 1500 });
       return;
     }
@@ -133,9 +142,15 @@ export default class ConsultPublicOfferPageComponent {
           date: new Date().toISOString()
         }).subscribe(() => {});
         this.refreshData();
+        this.submitted = false;
         this.form.reset({ services: [] });
       }
     });
+  }
+
+  onClear(): void {
+    this.submitted = false;
+    this.form.reset({ services: [] });
   }
 
   refreshData(): void {

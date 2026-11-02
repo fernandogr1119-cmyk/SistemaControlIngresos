@@ -251,3 +251,24 @@ textarea {
     width: min(92vw, 30rem) !important;
   }
 }
+
+/* Resaltado en rojo de campos requeridos incompletos */
+form.form-campos .ant-input.campo-error,
+form.form-campos textarea.ant-input.campo-error {
+  border-color: #ff4d4f !important;
+  box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2) !important;
+}
+
+form.form-campos .ant-select.campo-error .ant-select-selector {
+  border-color: #ff4d4f !important;
+  box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2) !important;
+}
+
+form.form-campos .ant-input-number.campo-error {
+  border-color: #ff4d4f !important;
+  box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2) !important;
+}
+
+form.form-campos .ant-picker.campo-error {
+  border-color: #ff4d4f !important;
+}

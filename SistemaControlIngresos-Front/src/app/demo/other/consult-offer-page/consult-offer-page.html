@@ -5,13 +5,13 @@
         <p class="mb-0">Complete el formulario para registrar una nueva oferta del sector público o privada.</p>
       </blockquote>
 
-      <form [formGroup]="offerForm" nz-form>
+      <form [formGroup]="offerForm" nz-form class="form-campos">
         <div class="row">
           <div class="col-md-6">
             <nz-form-item>
               <nz-form-label>Cliente</nz-form-label>
               <nz-form-control>
-                <nz-select formControlName="id_client" nzPlaceHolder="Seleccione cliente">
+                <nz-select formControlName="id_client" [class.campo-error]="invalido('id_client')" nzPlaceHolder="Seleccione cliente">
                   <nz-option *ngFor="let c of clientList" [nzValue]="c.id_client" [nzLabel]="c.name"></nz-option>
                 </nz-select>
               </nz-form-control>
@@ -22,7 +22,7 @@
             <nz-form-item>
               <nz-form-label>Tipo de oferta</nz-form-label>
               <nz-form-control>
-                <nz-select formControlName="id_offer_type" nzPlaceHolder="Seleccione tipo">
+                <nz-select formControlName="id_offer_type" [class.campo-error]="invalido('id_offer_type')" nzPlaceHolder="Seleccione tipo">
                   <nz-option *ngFor="let t of offerTypeList" [nzValue]="t.id_offer_type" [nzLabel]="t.name"></nz-option>
                 </nz-select>
               </nz-form-control>
@@ -33,7 +33,7 @@
             <nz-form-item>
               <nz-form-label>Estado</nz-form-label>
               <nz-form-control>
-                <nz-select formControlName="id_offer_state" nzPlaceHolder="Seleccione estado">
+                <nz-select formControlName="id_offer_state" [class.campo-error]="invalido('id_offer_state')" nzPlaceHolder="Seleccione estado">
                   <nz-option *ngFor="let s of offerStateList" [nzValue]="s.id_offer_state" [nzLabel]="s.name"></nz-option>
                 </nz-select>
               </nz-form-control>
@@ -44,7 +44,7 @@
             <nz-form-item>
               <nz-form-label>Firma (socio)</nz-form-label>
               <nz-form-control>
-                <nz-select formControlName="id_socio" nzPlaceHolder="Seleccione socio (opcional)" nzAllowClear>
+                <nz-select formControlName="id_socio" nzPlaceHolder="Sin Firmar" nzAllowClear>
                   <nz-option *ngFor="let s of socioList" [nzValue]="s.id_socio" [nzLabel]="s.name"></nz-option>
                 </nz-select>
               </nz-form-control>
@@ -55,7 +55,7 @@
             <nz-form-item>
               <nz-form-label>Nombre del contacto</nz-form-label>
               <nz-form-control>
-                <input nz-input formControlName="contact_name" />
+                <input nz-input formControlName="contact_name" [class.campo-error]="invalido('contact_name')" />
               </nz-form-control>
             </nz-form-item>
           </div>
@@ -64,7 +64,7 @@
             <nz-form-item>
               <nz-form-label>Teléfono</nz-form-label>
               <nz-form-control>
-                <input nz-input formControlName="contact_phone" />
+                <input nz-input formControlName="contact_phone" [class.campo-error]="invalido('contact_phone')" />
               </nz-form-control>
             </nz-form-item>
           </div>
@@ -73,7 +73,7 @@
             <nz-form-item>
               <nz-form-label>Correo</nz-form-label>
               <nz-form-control>
-                <input nz-input formControlName="contact_email" />
+                <input nz-input formControlName="contact_email" [class.campo-error]="invalido('contact_email')" />
               </nz-form-control>
             </nz-form-item>
           </div>
@@ -82,7 +82,7 @@
             <nz-form-item>
               <nz-form-label>Honorarios</nz-form-label>
               <nz-form-control>
-                <nz-input-number formControlName="honorarios" [nzMin]="0" [nzStep]="1" class="w-100"></nz-input-number>
+                <nz-input-number formControlName="honorarios" [class.campo-error]="invalido('honorarios')" [nzMin]="0" [nzStep]="1" class="w-100"></nz-input-number>
               </nz-form-control>
             </nz-form-item>
           </div>
@@ -91,7 +91,7 @@
             <nz-form-item>
               <nz-form-label>Periodo</nz-form-label>
               <nz-form-control>
-                <input nz-input formControlName="period" />
+                <input nz-input formControlName="period" [class.campo-error]="invalido('period')" />
               </nz-form-control>
             </nz-form-item>
           </div>
@@ -100,7 +100,7 @@
             <nz-form-item>
               <nz-form-label>Fecha ingreso</nz-form-label>
               <nz-form-control>
-                <input nz-input type="date" formControlName="date_entry" />
+                <input nz-input type="date" formControlName="date_entry" [class.campo-error]="invalido('date_entry')" />
               </nz-form-control>
             </nz-form-item>
           </div>
@@ -109,7 +109,7 @@
             <nz-form-item>
               <nz-form-label>Servicios</nz-form-label>
               <nz-form-control>
-                <nz-select formControlName="services" [nzMode]="'multiple'" nzPlaceHolder="Seleccione servicios">
+                <nz-select formControlName="services" [class.campo-error]="invalido('services')" [nzMode]="'multiple'" nzPlaceHolder="Seleccione servicios">
                   <nz-option *ngFor="let service of serviceList" [nzValue]="service.id_service" [nzLabel]="service.name"></nz-option>
                 </nz-select>
               </nz-form-control>
@@ -196,7 +196,7 @@
             <td>{{ data.offer_type_name }}</td>
             <td>{{ data.offer_state_name }}</td>
             <td>{{ data.contact_name }}</td>
-            <td>{{ data.socio_name || 'Sin firmar' }}</td>
+            <td>{{ data.socio_name || 'Sin Firmar' }}</td>
             <td>{{ data.honorarios | currency:'CRC':'symbol-narrow':'1.0-2' }}</td>
             <td>{{ data.period }}</td>
             <td>{{ data.date_entry | date:'dd/MM/yyyy' }}</td>

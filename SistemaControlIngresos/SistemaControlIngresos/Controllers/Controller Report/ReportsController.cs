@@ -138,9 +138,9 @@ namespace SistemaControlIngresos.Controllers.Controller_Report
         }
 
         [HttpGet("ReportMonthlyStats")]
-        public async Task<ActionResult<List<MonthlyStats>>> ReportMonthlyStats(DateTime p_start_date, DateTime p_end_date)
+        public async Task<ActionResult<List<MonthlyStats>>> ReportMonthlyStats(int p_year)
         {
-            var reports = await _context.ReportMonthlyStats(p_start_date, p_end_date);
+            var reports = await _context.ReportMonthlyStats(p_year);
             return Ok(reports);
         }
 
@@ -166,9 +166,9 @@ namespace SistemaControlIngresos.Controllers.Controller_Report
         }
 
         [HttpGet("ReportContestMonthlyStats")]
-        public async Task<ActionResult<List<ContestMonthlyStats>>> ReportContestMonthlyStats(DateTime p_start_date, DateTime p_end_date)
+        public async Task<ActionResult<List<ContestMonthlyStats>>> ReportContestMonthlyStats(int p_year)
         {
-            var reports = await _context.ReportContestMonthlyStats(p_start_date, p_end_date);
+            var reports = await _context.ReportContestMonthlyStats(p_year);
             return Ok(reports);
         }
 

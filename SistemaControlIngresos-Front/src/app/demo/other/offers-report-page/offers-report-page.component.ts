@@ -30,7 +30,7 @@ import { AuthService } from '../../authentication/login/authService';
 interface ColDef {
   header: string;
   key: string;
-  type: 'text' | 'money' | 'date' | 'int';
+  type: 'text' | 'money' | 'date' | 'int' | 'unit';
 }
 
 @Component({
@@ -196,8 +196,7 @@ export default class OffersReportPageComponent {
     });
 
     this.reportMonthlyStats = this.fb.group({
-      start_date: [null, Validators.required],
-      end_date: [null, Validators.required]
+      year: [null, Validators.required]
     });
 
     this.reportMonthlyDetail = this.fb.group({
@@ -218,8 +217,7 @@ export default class OffersReportPageComponent {
     });
 
     this.reportContestMonthlyStats = this.fb.group({
-      start_date: [null, Validators.required],
-      end_date: [null, Validators.required]
+      year: [null, Validators.required]
     });
 
     this.reportContestMonthlyDetail = this.fb.group({
@@ -334,7 +332,7 @@ export default class OffersReportPageComponent {
     const defs: ColDef[] = [
       { header: 'Id Servicio', key: 'id_SERVICE', type: 'int' },
       { header: 'Servicio', key: 'servicio', type: 'text' },
-      { header: 'Ofertas Rechazadas', key: 'registros', type: 'int' },
+      { header: 'Ofertas Rechazadas', key: 'registros', type: 'unit' },
       { header: 'Monto', key: 'monto', type: 'money' }
     ];
     this.exportReportRows(format, defs, this.listServicesNotContracted, title, 'Servicios no Contratados (Ofertas Rechazadas)', 'servicios_no_contratados_ofertas');
@@ -361,7 +359,7 @@ export default class OffersReportPageComponent {
     const defs: ColDef[] = [
       { header: 'Id Servicio', key: 'id_SERVICE', type: 'int' },
       { header: 'Servicio', key: 'servicio', type: 'text' },
-      { header: 'Concursos sin Adjudicar', key: 'registros', type: 'int' },
+      { header: 'Concursos sin Adjudicar', key: 'registros', type: 'unit' },
       { header: 'Monto', key: 'monto', type: 'money' }
     ];
     this.exportReportRows(format, defs, this.listServicesNotContractedContests, title, 'Servicios no Contratados (Concursos sin Adjudicar)', 'servicios_no_contratados_concursos');
@@ -545,7 +543,7 @@ export default class OffersReportPageComponent {
   onSubmitMonthlyStats(): void {
     if (this.reportMonthlyStats.invalid) { return; }
     const v = this.reportMonthlyStats.value;
-    this.reportsService.getMonthlyStats(v.start_date, v.end_date).subscribe(list => {
+    this.reportsService.getMonthlyStats(v.year).subscribe(list => {
       this.listMonthlyStats = list;
     });
   }
@@ -558,10 +556,10 @@ export default class OffersReportPageComponent {
   exportMonthlyStats(format: string): void {
     if (!this.listMonthlyStats || this.listMonthlyStats.length === 0) { return; }
     const v = this.reportMonthlyStats.value;
-    const title = `Estadísticas Mensuales ${this.formatDate(v.start_date)} al ${this.formatDate(v.end_date)}`;
+    const title = `Estadísticas Mensuales ${v.year}`;
     const defs: ColDef[] = [
       { header: 'Mes', key: 'nombre_MES', type: 'text' },
-      { header: 'Unidades', key: 'unidades', type: 'int' },
+      { header: 'Unidades', key: 'unidades', type: 'unit' },
       { header: 'Total Despachado', key: 'total_DESPACHADO', type: 'money' },
       { header: 'Total Aprobado', key: 'total_APROBADO', type: 'money' },
       { header: 'Total Rechazado', key: 'total_RECHAZADO', type: 'money' },
@@ -669,7 +667,7 @@ export default class OffersReportPageComponent {
   onSubmitContestMonthlyStats(): void {
     if (this.reportContestMonthlyStats.invalid) { return; }
     const v = this.reportContestMonthlyStats.value;
-    this.reportsService.getContestMonthlyStats(v.start_date, v.end_date).subscribe(list => {
+    this.reportsService.getContestMonthlyStats(v.year).subscribe(list => {
       this.listContestMonthlyStats = list;
     });
   }
@@ -682,14 +680,14 @@ export default class OffersReportPageComponent {
   exportContestMonthlyStats(format: string): void {
     if (!this.listContestMonthlyStats || this.listContestMonthlyStats.length === 0) { return; }
     const v = this.reportContestMonthlyStats.value;
-    const title = `Estadísticas Mensuales de Concursos ${this.formatDate(v.start_date)} al ${this.formatDate(v.end_date)}`;
+    const title = `Estadísticas Mensuales de Concursos ${v.year}`;
     const defs: ColDef[] = [
       { header: 'Mes', key: 'nombre_MES', type: 'text' },
-      { header: 'Unidades', key: 'unidades', type: 'int' },
+      { header: 'Unidades', key: 'unidades', type: 'unit' },
       { header: 'Total Presupuesto', key: 'total_PRESUPUESTO', type: 'money' },
       { header: 'Adjudicado', key: 'total_ADJUDICADO', type: 'money' },
       { header: 'Sin Adjudicar', key: 'total_SIN_ADJUDICAR', type: 'money' },
-      { header: 'Ganados', key: 'ganados', type: 'int' }
+      { header: 'Ganados', key: 'ganados', type: 'unit' }
     ];
     this.exportReportRows(format, defs, this.listContestMonthlyStats, title, 'Estadísticas Mensuales de Concursos', 'estadisticas_mensuales_concursos');
   }
@@ -744,7 +742,7 @@ export default class OffersReportPageComponent {
     const title = `Estadísticas por Sector (Ofertas) ${this.formatDate(v.start_date)} al ${this.formatDate(v.end_date)}`;
     const defs: ColDef[] = [
       { header: 'Sector', key: 'sector', type: 'text' },
-      { header: 'Unidades', key: 'unidades', type: 'int' },
+      { header: 'Unidades', key: 'unidades', type: 'unit' },
       { header: 'Total Honorarios', key: 'total_HONORARIOS', type: 'money' }
     ];
     this.exportReportRows(format, defs, this.listOfferStatsBySector, title, 'Estadísticas por Sector (Ofertas)', 'estadisticas_por_sector_ofertas');
@@ -770,7 +768,7 @@ export default class OffersReportPageComponent {
     const title = `Estadísticas por Sector (Concursos) ${this.formatDate(v.start_date)} al ${this.formatDate(v.end_date)}`;
     const defs: ColDef[] = [
       { header: 'Sector', key: 'sector', type: 'text' },
-      { header: 'Unidades', key: 'unidades', type: 'int' },
+      { header: 'Unidades', key: 'unidades', type: 'unit' },
       { header: 'Total Presupuesto', key: 'total_PRESUPUESTO', type: 'money' }
     ];
     this.exportReportRows(format, defs, this.listContestStatsBySector, title, 'Estadísticas por Sector (Concursos)', 'estadisticas_por_sector_concursos');
@@ -801,8 +799,9 @@ export default class OffersReportPageComponent {
         });
         return row;
       });
-      this.appendTotalsRow(pdfRows, defs, moneyHeaders, totals, this.formatMoney);
-      this.exportPdfHojas(pdfRows, title, subtitle);
+      this.appendTotalsRow(pdfRows, defs, totals, this.formatMoney);
+      const chartImage = this.buildPieChart(defs, source, title);
+      this.exportPdfHojas(pdfRows, title, subtitle, chartImage, totals, defs, source.length);
     } else {
       const excelRows = source.map(item => {
         const row: any = {};
@@ -813,7 +812,7 @@ export default class OffersReportPageComponent {
         });
         return row;
       });
-      this.appendTotalsRow(excelRows, defs, moneyHeaders, totals, (v: any) => v);
+      this.appendTotalsRow(excelRows, defs, totals, (v: any) => v);
       this.exportExcel(excelRows, moneyHeaders, fileName, title);
     }
   }
@@ -821,7 +820,7 @@ export default class OffersReportPageComponent {
   private computeTotals(defs: ColDef[], source: any[]): any {
     const totals: any = {};
     defs.forEach((d: ColDef) => {
-      if (d.type === 'money') {
+      if (d.type === 'money' || d.type === 'unit') {
         totals[d.header] = source.reduce((acc, item) => {
           const v = Number(item[d.key]);
           return acc + (isNaN(v) ? 0 : v);
@@ -831,17 +830,119 @@ export default class OffersReportPageComponent {
     return totals;
   }
 
-  private appendTotalsRow(rows: any[], defs: ColDef[], moneyHeaders: string[], totals: any, formatFn: (v: any) => any): void {
+  private appendTotalsRow(rows: any[], defs: ColDef[], totals: any, formatMoneyFn: (v: any) => any): void {
     if (rows.length === 0) { return; }
     const totalRow: any = {};
     defs.forEach((d: ColDef) => {
       totalRow[d.header] = '';
     });
     totalRow[defs[0].header] = 'TOTAL';
-    moneyHeaders.forEach(h => {
-      totalRow[h] = formatFn(totals[h]);
+    let hasUnit = false;
+    defs.forEach((d: ColDef) => {
+      if (d.type === 'money') {
+        totalRow[d.header] = formatMoneyFn(totals[d.header]);
+      } else if (d.type === 'unit') {
+        hasUnit = true;
+        totalRow[d.header] = totals[d.header];
+      }
     });
+    if (!hasUnit && defs.length > 1 && defs[1].type !== 'money') {
+      totalRow[defs[1].header] = rows.length;
+    }
     rows.push(totalRow);
+  }
+
+  private buildPieChart(defs: ColDef[], source: any[], title: string): string | null {
+    if (typeof document === 'undefined' || source.length === 0) { return null; }
+    const valueDef = defs.find(d => d.type === 'money') || defs.find(d => d.type === 'unit');
+    if (!valueDef) { return null; }
+    const labelDef = defs.find(d => d.type === 'text') || defs[0];
+
+    const raw = source
+      .map(item => {
+        const rawLabel = item[labelDef.key];
+        let label = (rawLabel === null || rawLabel === undefined) ? '' : String(rawLabel);
+        if (label.length > 20) { label = label.slice(0, 19) + '…'; }
+        return { label, value: Number(item[valueDef.key]) || 0 };
+      })
+      .filter(s => s.value !== 0);
+    if (raw.length === 0) { return null; }
+
+    const MAX = 10;
+    let series = raw;
+    if (raw.length > MAX) {
+      const top = raw.slice(0, MAX - 1);
+      const rest = raw.slice(MAX - 1).reduce((acc, s) => acc + s.value, 0);
+      series = [...top, { label: 'Otros', value: rest }];
+    }
+    const total = series.reduce((acc, s) => acc + s.value, 0);
+    if (total <= 0) { return null; }
+
+    const colors = ['#1677ff', '#52c41a', '#faad14', '#f5222d', '#722ed1', '#13c2c2', '#eb2f96', '#fa8c16', '#2f54eb', '#a0d911', '#8c8c8c', '#595959'];
+    const fmt = (v: number) => valueDef.type === 'money' ? this.formatMoney(v) : String(Math.round(v));
+
+    const W = 1000, H = 430;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) { return null; }
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = '#262626';
+    ctx.font = 'bold 20px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(`Gráfico: ${title}`, W / 2, 30);
+
+    const cx = 300, cy = 240, r = 150;
+    let start = -Math.PI / 2;
+    series.forEach((s, i) => {
+      const angle = (s.value / total) * Math.PI * 2;
+      const end = start + angle;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.arc(cx, cy, r, start, end);
+      ctx.closePath();
+      ctx.fillStyle = colors[i % colors.length];
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const pct = (s.value / total) * 100;
+      if (angle > 0.22) {
+        const mid = start + angle / 2;
+        const tx = cx + Math.cos(mid) * r * 0.62;
+        const ty = cy + Math.sin(mid) * r * 0.62;
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 13px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${pct.toFixed(1)}%`, tx, ty);
+      }
+      start = end;
+    });
+
+    const lx = 560, ly = 90, rowH = 30;
+    ctx.textBaseline = 'middle';
+    series.forEach((s, i) => {
+      const y = ly + i * rowH;
+      ctx.fillStyle = colors[i % colors.length];
+      ctx.fillRect(lx, y - 9, 18, 18);
+      const pct = (s.value / total * 100).toFixed(1);
+      ctx.fillStyle = '#262626';
+      ctx.font = '13px Arial';
+      ctx.textAlign = 'left';
+      ctx.fillText(s.label, lx + 28, y);
+      ctx.textAlign = 'right';
+      ctx.font = 'bold 13px Arial';
+      ctx.fillStyle = '#595959';
+      ctx.fillText(`${fmt(s.value)} (${pct}%)`, W - 30, y);
+    });
+
+    return canvas.toDataURL('image/png');
   }
 
   private formatMoney(v: any): string {
@@ -884,19 +985,41 @@ export default class OffersReportPageComponent {
     });
   }
 
-  private exportPdfHojas(list: any[], title: string, subtitle: string): void {
+  private exportPdfHojas(
+    list: any[],
+    title: string,
+    subtitle: string,
+    chartImage: string | null = null,
+    totals?: any,
+    defs?: ColDef[],
+    count?: number
+  ): void {
     const keys = list.length ? Object.keys(list[0]) : [];
     const widths = this.autoWidths(list, keys);
     const leftPad = 10;
-    const docDefinition = {
-      pageSize: 'LETTER',
-      pageOrientation: 'landscape',
-      pageMargins: [30, 30, 30, 30],
-      defaultStyle: { fontSize: 8 },
-      content: [
-        { image: headerImageBase64, width: 600, alignment: 'center' },
-        { text: title, style: 'title', alignment: 'center', margin: [0, 10, 0, 5] },
-        { text: subtitle, alignment: 'center', margin: [0, 0, 0, 15] },
+    const content: any[] = [
+      { image: headerImageBase64, width: 600, alignment: 'center' },
+      { text: title, style: 'title', alignment: 'center', margin: [0, 10, 0, 5] },
+      { text: subtitle, alignment: 'center', margin: [0, 0, 0, 15] }
+    ];
+    if (chartImage) {
+      content.push({ image: chartImage, width: 620, alignment: 'center', margin: [0, 0, 0, 15] });
+    }
+    if (defs && totals && count !== undefined) {
+      const summaryLines: any[] = [];
+      summaryLines.push({ text: `Cantidad de registros: ${count}`, bold: true, margin: [10, 0, 0, 4] });
+      defs.forEach((d: ColDef) => {
+        if (d.type === 'money' && totals[d.header] !== undefined && totals[d.header] !== null) {
+          summaryLines.push({ text: `Total ${d.header}: ${this.formatMoney(totals[d.header])}`, margin: [10, 0, 0, 2] });
+        } else if (d.type === 'unit' && totals[d.header] !== undefined && totals[d.header] !== null) {
+          summaryLines.push({ text: `Total ${d.header}: ${totals[d.header]}`, margin: [10, 0, 0, 2] });
+        }
+      });
+      if (summaryLines.length > 0) {
+        content.push(...summaryLines, { text: '', margin: [0, 0, 0, 10] });
+      }
+    }
+    content.push(
         {
           table: {
             headerRows: 1,
@@ -926,7 +1049,13 @@ export default class OffersReportPageComponent {
           }
         },
         { text: `Fecha de generación: ${new Date().toLocaleString()}`, alignment: 'right', margin: [0, 20, 0, 0], fontSize: 8 }
-      ],
+    );
+    const docDefinition: any = {
+      pageSize: 'LETTER',
+      pageOrientation: 'landscape',
+      pageMargins: [30, 30, 30, 30],
+      defaultStyle: { fontSize: 8 },
+      content,
       styles: {
         title: { fontSize: 16, bold: true },
         tableHeader: { bold: true, fillColor: '#f0f0f0' }

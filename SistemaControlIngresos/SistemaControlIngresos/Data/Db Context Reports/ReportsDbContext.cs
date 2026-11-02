@@ -193,11 +193,10 @@ namespace SistemaControlIngresos.Data.Db_Context_Reports
                 new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
         }
 
-        public async Task<List<MonthlyStats>> ReportMonthlyStats(DateTime p_start_date, DateTime p_end_date)
+        public async Task<List<MonthlyStats>> ReportMonthlyStats(int p_year)
         {
-            return await MonthlyStats.FromSqlRaw("CALL ReportMonthlyStats(@p_start_date, @p_end_date)",
-                new MySqlParameter("@p_start_date", p_start_date),
-                new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
+            return await MonthlyStats.FromSqlRaw("CALL ReportMonthlyStats(@p_year)",
+                new MySqlParameter("@p_year", p_year)).ToListAsync();
         }
 
         public async Task<List<MonthlyDetail>> ReportMonthlyDetail(DateTime p_start_date, DateTime p_end_date)
@@ -223,11 +222,10 @@ namespace SistemaControlIngresos.Data.Db_Context_Reports
                 new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
         }
 
-        public async Task<List<ContestMonthlyStats>> ReportContestMonthlyStats(DateTime p_start_date, DateTime p_end_date)
+        public async Task<List<ContestMonthlyStats>> ReportContestMonthlyStats(int p_year)
         {
-            return await ContestMonthlyStats.FromSqlRaw("CALL ReportContestMonthlyStats(@p_start_date, @p_end_date)",
-                new MySqlParameter("@p_start_date", p_start_date),
-                new MySqlParameter("@p_end_date", p_end_date)).ToListAsync();
+            return await ContestMonthlyStats.FromSqlRaw("CALL ReportContestMonthlyStats(@p_year)",
+                new MySqlParameter("@p_year", p_year)).ToListAsync();
         }
 
         public async Task<List<ContestMonthlyDetail>> ReportContestMonthlyDetail(DateTime p_start_date, DateTime p_end_date)

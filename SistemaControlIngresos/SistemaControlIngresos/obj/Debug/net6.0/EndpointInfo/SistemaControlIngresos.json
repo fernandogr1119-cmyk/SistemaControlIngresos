@@ -2774,19 +2774,11 @@
         ],
         "parameters": [
           {
-            "name": "p_start_date",
+            "name": "p_year",
             "in": "query",
             "schema": {
-              "type": "string",
-              "format": "date-time"
-            }
-          },
-          {
-            "name": "p_end_date",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "format": "date-time"
+              "type": "integer",
+              "format": "int32"
             }
           }
         ],
@@ -3012,19 +3004,11 @@
         ],
         "parameters": [
           {
-            "name": "p_start_date",
+            "name": "p_year",
             "in": "query",
             "schema": {
-              "type": "string",
-              "format": "date-time"
-            }
-          },
-          {
-            "name": "p_end_date",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "format": "date-time"
+              "type": "integer",
+              "format": "int32"
             }
           }
         ],
