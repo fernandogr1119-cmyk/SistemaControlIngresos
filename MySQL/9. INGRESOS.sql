@@ -2,10 +2,13 @@
 
 USE SISTEMA_CONTROL_INGRESOS;
 
+SET NAMES utf8mb4;
+
 
 /* PROCEDIMIENTO PARA LISTAR TODOS LOS Ingresos */
 DELIMITER $$
 
+DROP PROCEDURE IF EXISTS GetEarnings$$
 CREATE PROCEDURE GetEarnings()
 BEGIN
 	SELECT 
@@ -23,6 +26,7 @@ DELIMITER ;
 /* PROCEDIMIENTO PARA LISTAR Ingresos POR ID */
 DELIMITER $$
 
+DROP PROCEDURE IF EXISTS GetEarningById$$
 CREATE PROCEDURE GetEarningById(
     IN p_id_earning INT
 )
@@ -43,6 +47,7 @@ DELIMITER ;
 /* PROCEDIMIENTO PARA INSERTAR Ingresos */
 DELIMITER $$
 
+DROP PROCEDURE IF EXISTS InsertEarning$$
 CREATE PROCEDURE InsertEarning(
     IN p_id_transaction INT,
     IN p_type_mount VARCHAR(50),
@@ -65,6 +70,7 @@ DELIMITER ;
 /* PROCEDIMIENTO PARA ACTUALIZAR Ingresos */
 DELIMITER $$
 
+DROP PROCEDURE IF EXISTS UpdateEarning$$
 CREATE PROCEDURE UpdateEarning(
     IN p_id_earning INT,
     IN p_id_transaction INT,
@@ -89,6 +95,7 @@ DELIMITER ;
 /* PROCEDIMIENTO PARA ELIMINAR Ingresos */
 DELIMITER $$
 
+DROP PROCEDURE IF EXISTS DeleteEarning$$
 CREATE PROCEDURE DeleteEarning(
     IN p_id_earning INT
 )

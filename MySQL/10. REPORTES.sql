@@ -1,9 +1,12 @@
 USE SISTEMA_CONTROL_INGRESOS;
 
+SET NAMES utf8mb4;
+
 
 -- Reporte de Proyectos Fechas
 DELIMITER $$
 
+DROP PROCEDURE IF EXISTS ReportGetProjectReportByMonth$$
 CREATE PROCEDURE ReportGetProjectReportByMonth(
     IN p_start_date DATE,
     IN p_end_date DATE
@@ -47,6 +50,7 @@ DELIMITER ;
 --  Reporte de Proyectos por Facturado o No Facturado y Fechas
 DELIMITER $$
 
+DROP PROCEDURE IF EXISTS ReportGetProjectReportByStatus$$
 CREATE PROCEDURE ReportGetProjectReportByStatus(
     IN p_is_facturado BOOLEAN,
     IN p_year INT
@@ -93,6 +97,7 @@ DELIMITER ;
 -- Reporte Control: Sumatoria de Ingresos por Mes menos Monto Cobrado: 
 DELIMITER $$
 
+DROP PROCEDURE IF EXISTS ReportGetTotalEarningsMinusAmount$$
 CREATE PROCEDURE ReportGetTotalEarningsMinusAmount(
 	IN p_year INT,
     IN p_client_id INT,
@@ -121,6 +126,7 @@ DELIMITER ;
 -- Reporte Control: Sumatoria de Ingresos por Mes menos Monto Cobrado de Todos Los Clientes: 
 DELIMITER $$
 
+DROP PROCEDURE IF EXISTS ReportGetControlClients$$
 CREATE PROCEDURE ReportGetControlClients(
 	IN p_year INT,
     IN p_start_date DATE,
@@ -152,6 +158,7 @@ DELIMITER ;
 -- REPORTE DE INGRESOS EN COLONES
 DELIMITER $$
 
+DROP PROCEDURE IF EXISTS ReportGetEarningsInColones$$
 CREATE PROCEDURE ReportGetEarningsInColones(
     IN p_start_date DATE,
     IN p_end_date DATE
@@ -171,6 +178,7 @@ DELIMITER ;
 -- REPORTE DE INGRESOS EN Dólares
 DELIMITER $$
 
+DROP PROCEDURE IF EXISTS ReportGetEarningsInDollars$$
 CREATE PROCEDURE ReportGetEarningsInDollars(
     IN p_start_date DATE,
     IN p_end_date DATE
@@ -191,6 +199,7 @@ DELIMITER ;
 -- REPORTE DE INGRESOS CONSOLIDADO A DOLARES
 DELIMITER $$
 
+DROP PROCEDURE IF EXISTS ReportGetConsolidatedEarningsInColones$$
 CREATE PROCEDURE ReportGetConsolidatedEarningsInColones(
     IN p_start_date DATE,
     IN p_end_date DATE
@@ -213,6 +222,7 @@ DELIMITER ;
 -- Reporte de Proyectos por Tipo de trabajo y Fechas
 DELIMITER $$
 
+DROP PROCEDURE IF EXISTS ReportGetProjectReportByTypeWorkAndClient$$
 CREATE PROCEDURE ReportGetProjectReportByTypeWorkAndClient(
     IN p_type_work_id INT,  -- ID del tipo de trabajo
     IN p_client_id INT,     -- ID del cliente
@@ -261,6 +271,7 @@ DELIMITER ;
 -- Reporte de Proyectos por Sector y Fechas
 DELIMITER $$
 
+DROP PROCEDURE IF EXISTS ReportGetProjectReportByTypeSector$$
 CREATE PROCEDURE ReportGetProjectReportByTypeSector(
     IN p_type_sector VARCHAR(50),  -- ID del tipo de trabajo
     IN p_start_date DATE,
