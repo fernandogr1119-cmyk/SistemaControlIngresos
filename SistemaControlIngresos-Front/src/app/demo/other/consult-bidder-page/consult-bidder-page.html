@@ -1,8 +1,8 @@
 <div class="row">
   <div class="col-sm-12" *ngIf="rol !== 'Consultor'">
-    <app-card cardTitle="Registrar Ofertante" blockClass="pc-component">
+    <app-card cardTitle="Registrar Competencia" blockClass="pc-component">
       <blockquote class="blockquote text-left">
-        <p class="mb-0">Complete el formulario para registrar un nuevo ofertante.</p>
+        <p class="mb-0">Complete el formulario para registrar una nueva competencia.</p>
       </blockquote>
 
       <form [formGroup]="form" nz-form>
@@ -36,7 +36,7 @@
 
 <div class="row">
   <div class="col-sm-12">
-    <app-card cardTitle="Buscador de Ofertantes" blockClass="pc-component">
+    <app-card cardTitle="Buscador de Competencia" blockClass="pc-component">
       <nz-table #nzTable [nzData]="listOfDisplayData" nzTableLayout="fixed" nzNoResult="Sin resultados">
         <thead>
           <tr>

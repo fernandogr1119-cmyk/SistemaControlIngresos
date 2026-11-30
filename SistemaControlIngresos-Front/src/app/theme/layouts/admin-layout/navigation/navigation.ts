@@ -140,7 +140,7 @@ export const NavigationItems: NavigationItem[] = [
       },
       {
         id: 'consultBidder',
-        title: 'Ofertantes',
+        title: 'Competencia',
         type: 'item',
         url: '/consult-bidder-page',
         classes: 'nav-item',

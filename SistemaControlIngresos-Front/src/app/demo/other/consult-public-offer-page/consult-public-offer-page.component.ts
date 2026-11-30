@@ -250,12 +250,12 @@ export default class ConsultPublicOfferPageComponent {
     }).join('');
 
     const participantTableHtml = participantRowsHtml
-      ? `<table class="table table-sm table-bordered mb-2" id="participant-table"><thead><tr><th>Empresa</th><th>Monto</th><th></th></tr></thead><tbody>${participantRowsHtml}</tbody></table>`
-      : `<div class="offer-detail-empty mb-2" id="participant-table">Sin participantes</div>`;
+      ? `<table class="table table-sm table-bordered mb-2" id="participant-table"><thead><tr><th>Competencia</th><th>Monto</th><th></th></tr></thead><tbody>${participantRowsHtml}</tbody></table>`
+      : `<div class="offer-detail-empty mb-2" id="participant-table">Sin competencia registrada</div>`;
 
     const newParticipantHtml =
       `<div class="offer-detail-grid mt-2">` +
-        `<div class="offer-detail-item"><div class="offer-detail-label">Empresa</div><select id="swal-new-participant" class="swal2-input"><option value="">Seleccione empresa...</option>${bidderSelectOptions}</select></div>` +
+        `<div class="offer-detail-item"><div class="offer-detail-label">Competencia</div><select id="swal-new-participant" class="swal2-input"><option value="">Seleccione competencia...</option>${bidderSelectOptions}</select></div>` +
         `<div class="offer-detail-item"><div class="offer-detail-label">Monto</div><input id="swal-new-participant-mount" type="number" class="swal2-input" placeholder="Monto"></div>` +
       `</div>`;
 
@@ -285,7 +285,7 @@ export default class ConsultPublicOfferPageComponent {
           `<div class="offer-service-list">${serviceCheckboxes}</div>` +
         `</div>` +
         `<div class="offer-detail-section">` +
-          `<div class="offer-detail-section-title">Participantes</div>` +
+          `<div class="offer-detail-section-title">Competencia</div>` +
           participantTableHtml +
           newParticipantHtml +
         `</div>`,
@@ -340,7 +340,7 @@ export default class ConsultPublicOfferPageComponent {
                 const newTable = document.createElement('table');
                 newTable.id = 'participant-table';
                 newTable.className = 'table table-sm table-bordered mb-2';
-                newTable.innerHTML = '<thead><tr><th>Empresa</th><th>Monto</th><th></th></tr></thead><tbody></tbody>';
+                newTable.innerHTML = '<thead><tr><th>Competencia</th><th>Monto</th><th></th></tr></thead><tbody></tbody>';
                 table?.parentNode?.insertBefore(newTable, table);
                 tbody = newTable.querySelector('tbody');
               }
@@ -439,10 +439,10 @@ export default class ConsultPublicOfferPageComponent {
 
     const participantsHtml = participants.length > 0
       ? `<table class="table table-sm table-bordered mb-0">
-           <thead><tr><th>Empresa</th><th style="text-align:right">Monto Ofertado</th></tr></thead>
+           <thead><tr><th>Competencia</th><th style="text-align:right">Monto Ofertado</th></tr></thead>
            <tbody>${participantsRowsHtml}</tbody>
          </table>`
-      : `<div class="offer-detail-empty">Sin participantes registrados</div>`;
+      : `<div class="offer-detail-empty">Sin competencia registrada</div>`;
 
     Swal.fire({
       title: 'Detalle de Concurso',
@@ -470,7 +470,7 @@ export default class ConsultPublicOfferPageComponent {
           serviceListHtml +
         `</div>` +
         `<div class="offer-detail-section">` +
-          `<div class="offer-detail-section-title">Participantes</div>` +
+          `<div class="offer-detail-section-title">Competencia</div>` +
           participantsHtml +
         `</div>`,
       confirmButtonText: 'CERRAR',

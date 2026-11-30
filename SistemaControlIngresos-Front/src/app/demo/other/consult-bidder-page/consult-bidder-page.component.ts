@@ -60,9 +60,9 @@ export default class ConsultBidderPageComponent {
 
     this.bidderService.insertBidderAsync({ name: this.form.value.name }).subscribe((message) => {
       if (message && message.result === true) {
-        Swal.fire({ position: 'center', icon: 'success', title: 'Ofertante registrado', showConfirmButton: false, timer: 1500 });
+        Swal.fire({ position: 'center', icon: 'success', title: 'Competencia registrada', showConfirmButton: false, timer: 1500 });
         this.logService.insertLogsAsync({
-          description: 'Agregar Ofertante: ' + this.form.value.name,
+          description: 'Agregar Competencia: ' + this.form.value.name,
           user: this.user,
           date: new Date().toISOString()
         }).subscribe(() => {});
@@ -77,7 +77,7 @@ export default class ConsultBidderPageComponent {
 
   async edit(item: any): Promise<void> {
     Swal.fire({
-      title: 'Modificar ofertante',
+      title: 'Modificar competencia',
       html: `<input id="swal-name" class="swal2-input" value="${item.name ?? ''}" placeholder="Nombre">`,
       focusConfirm: false,
       showCancelButton: true,
@@ -104,7 +104,7 @@ export default class ConsultBidderPageComponent {
   toggleStatus(id: number, status: string, name: string): void {
     if (status == "Active") {
       Swal.fire({
-        title: "¿Desea deshabilitar este Ofertante?",
+        title: "¿Desea deshabilitar esta competencia?",
         icon: "warning",
         showCancelButton: true,
         confirmButtonColor: "#3085d6",
@@ -116,7 +116,7 @@ export default class ConsultBidderPageComponent {
           Swal.fire({
             position: "center",
             icon: "success",
-            title: "Ofertante deshabilitado",
+            title: "Competencia deshabilitada",
             showConfirmButton: false,
             timer: 1500
           });
@@ -126,7 +126,7 @@ export default class ConsultBidderPageComponent {
     }
     if (status == "Disabled") {
       Swal.fire({
-        title: "¿Desea habilitar este Ofertante?",
+        title: "¿Desea habilitar esta competencia?",
         icon: "warning",
         showCancelButton: true,
         confirmButtonColor: "#3085d6",
@@ -138,7 +138,7 @@ export default class ConsultBidderPageComponent {
           Swal.fire({
             position: "center",
             icon: "success",
-            title: "Ofertante habilitado",
+            title: "Competencia habilitada",
             showConfirmButton: false,
             timer: 1500
           });
@@ -158,7 +158,7 @@ export default class ConsultBidderPageComponent {
         if (message.result == true) {
           const today: Date = new Date();
           this.logService.insertLogsAsync({
-            description: type + " Ofertante:" + name,
+            description: type + " Competencia:" + name,
             user: this.user,
             date: today.toISOString()
           }).subscribe(message => { });

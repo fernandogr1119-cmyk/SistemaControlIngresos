@@ -1,1 +1,24 @@
 /* Estilos del reporte de ofertas y concursos */
+
+/* Gráfico mostrado en pantalla */
+.report-chart {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.report-chart-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #262626;
+  margin-bottom: 8px;
+}
+
+.report-chart-img {
+  display: block;
+  width: 100%;
+  max-width: 1000px;
+  height: auto;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+}

@@ -94,6 +94,10 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['offersByService']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['offersByService']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
@@ -171,6 +175,10 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['servicesNotContracted']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['servicesNotContracted']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
@@ -266,6 +274,10 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['offersByState']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['offersByState']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
@@ -367,6 +379,10 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['offersByMountRange']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['offersByMountRange']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
@@ -458,6 +474,10 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['clientHistory']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['clientHistory']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
@@ -533,6 +553,10 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['monthlyStats']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['monthlyStats']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
@@ -618,6 +642,10 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['monthlyDetail']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['monthlyDetail']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
@@ -693,6 +721,10 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['offerStatsBySector']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['offerStatsBySector']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
@@ -794,6 +826,10 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['contestsByService']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['contestsByService']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
@@ -871,6 +907,10 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['servicesNotContractedContests']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['servicesNotContractedContests']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
@@ -968,6 +1008,10 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['contestsByState']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['contestsByState']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
@@ -1065,21 +1109,25 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['contestsByMountRange']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['contestsByMountRange']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
 
-        <!-- Reporte: Participaciones de una Empresa en Concursos -->
+        <!-- Reporte: Participaciones de una Competencia en Concursos -->
         <div class="row" style="margin-top: 15px;">
           <div class="col-md-12">
-            <app-card cardTitle="Participaciones de una Empresa en Concursos" blockClass="pc-component">
+            <app-card cardTitle="Participaciones de una Competencia en Concursos" blockClass="pc-component">
               <form [formGroup]="reportOffersContestParticipation" nz-form>
                 <div class="row">
                   <section class="col-md-4">
                     <nz-form-item>
-                      <nz-form-label>Empresa</nz-form-label>
+                      <nz-form-label>Competencia</nz-form-label>
                       <nz-form-control>
-                        <nz-select formControlName="id_bidder" nzPlaceHolder="Seleccione una empresa" [nzNotFoundContent]="'Sin resultados'">
+                        <nz-select formControlName="id_bidder" nzPlaceHolder="Seleccione una competencia" [nzNotFoundContent]="'Sin resultados'">
                           <nz-option *ngFor="let b of bidderList" [nzValue]="b.id_bidder" [nzLabel]="b.name"></nz-option>
                         </nz-select>
                       </nz-form-control>
@@ -1158,14 +1206,18 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['offersContestParticipation']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['offersContestParticipation']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
 
-        <!-- Reporte: Competidores en Concursos -->
+        <!-- Reporte: Competencia en Concursos -->
         <div class="row" style="margin-top: 15px;">
           <div class="col-md-12">
-            <app-card cardTitle="Competidores en Concursos" blockClass="pc-component">
+            <app-card cardTitle="Competencia en Concursos" blockClass="pc-component">
               <form [formGroup]="reportBiddersByContest" nz-form>
                 <div class="row">
                   <section class="col-md-2">
@@ -1240,7 +1292,7 @@
                     <th style="text-align: center;">Procedimiento</th>
                     <th style="text-align: center;">Institución</th>
                     <th style="text-align: center;">Presupuesto</th>
-                    <th style="text-align: center;">Competidor</th>
+                    <th style="text-align: center;">Competencia</th>
                     <th style="text-align: center;">Monto Ofertado</th>
                     <th style="text-align: center;">Resultado</th>
                   </tr>
@@ -1257,6 +1309,10 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['biddersByContest']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['biddersByContest']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
@@ -1346,6 +1402,10 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['clientHistoryContests']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['clientHistoryContests']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
@@ -1419,6 +1479,10 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['contestMonthlyStats']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['contestMonthlyStats']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
@@ -1502,6 +1566,10 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['contestMonthlyDetail']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['contestMonthlyDetail']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
@@ -1577,6 +1645,10 @@
                   </tr>
                 </tbody>
               </nz-table>
+              <div class="report-chart" *ngIf="chartImages['contestStatsBySector']">
+                <div class="report-chart-title">Gráfico del reporte</div>
+                <img class="report-chart-img" [src]="chartImages['contestStatsBySector']" alt="Gráfico del reporte" />
+              </div>
             </app-card>
           </div>
         </div>
