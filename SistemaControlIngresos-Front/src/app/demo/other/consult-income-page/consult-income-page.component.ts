@@ -1,4 +1,4 @@
-// angular import
+﻿// angular import
 import { Component } from '@angular/core';
 
 // project import
@@ -56,6 +56,7 @@ interface DataItem {
   styleUrls: ['./consult-income-page.component.scss']
 })
 export default class ConsultIncomeComponent {
+  moduleKey = 'distribucion_ingresos';
 
   //LIST FOR ATTENDANTS -- REMEMBER CALL THE SERVICE ON THE CSTR
   listOfData: any[] = [];
@@ -82,6 +83,10 @@ export default class ConsultIncomeComponent {
     const [anio, mes, dia] = fecha.split('-');
     return `${this.formatearMes(mes)} de ${anio}`;
   }
+  can(action: 'view' | 'create' | 'edit' | 'delete'): boolean {
+    return this.authService.can(this.moduleKey, action);
+  }
+
 
   constructor(private fb: FormBuilder,
     private authService: AuthService,
@@ -350,6 +355,7 @@ export default class ConsultIncomeComponent {
   }
 
   async deleteEarning(incomeid: string): Promise<void> {
+    if (!this.authService.can('distribucion_ingresos', 'delete')) return;
     const item = this.listOfData.find(item => item.incomeid === incomeid);
 
     Swal.fire({
@@ -771,3 +777,4 @@ export default class ConsultIncomeComponent {
   }
 
 }
+

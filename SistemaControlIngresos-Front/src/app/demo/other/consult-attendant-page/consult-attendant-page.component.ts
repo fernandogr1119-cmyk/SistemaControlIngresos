@@ -1,4 +1,4 @@
-// angular import
+﻿// angular import
 import { Component, ViewChild } from '@angular/core';
 
 import { AttendantService } from 'src/app/services/attendant-service/attendant.service';
@@ -42,6 +42,7 @@ interface DataItem {
   styleUrls: ['./consult-attendant-page.component.scss']
 })
 export default class ConsultAttendantComponent {
+  moduleKey = 'personal_proyecto';
 
   //LIST FOR ATTENDANTS -- REMEMBER CALL THE SERVICE ON THE CSTR
   listOfData: any[] = [];
@@ -50,6 +51,10 @@ export default class ConsultAttendantComponent {
   user = ""
 
   //CONSTRUCTOR
+  can(action: 'view' | 'create' | 'edit' | 'delete'): boolean {
+    return this.authService.can(this.moduleKey, action);
+  }
+
   constructor(private fb: FormBuilder,
     private service: AttendantService,
     private authService: AuthService,
@@ -281,3 +286,4 @@ export default class ConsultAttendantComponent {
 
 
 }
+

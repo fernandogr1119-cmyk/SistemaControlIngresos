@@ -1,4 +1,4 @@
-// angular import
+﻿// angular import
 import { Component, ViewChild } from '@angular/core';
 
 import { TypeworkService } from 'src/app/services/typework-service/typework.service';
@@ -40,6 +40,7 @@ interface DataItem {
   styleUrls: ['./consult-typework.component.scss']
 })
 export default class ConsultTypeWorkComponent {
+  moduleKey = 'tipos_trabajo';
 
   //LIST FOR ATTENDANTS -- REMEMBER CALL THE SERVICE ON THE CSTR
   listOfData: any[] = [];
@@ -49,6 +50,10 @@ export default class ConsultTypeWorkComponent {
   user = ""
 
   //CONSTRUCTOR
+  can(action: 'view' | 'create' | 'edit' | 'delete'): boolean {
+    return this.authService.can(this.moduleKey, action);
+  }
+
   constructor(private fb: FormBuilder,
     private service: TypeworkService,
     private authService: AuthService,
@@ -279,3 +284,5 @@ export default class ConsultTypeWorkComponent {
   }
 
 }
+
+

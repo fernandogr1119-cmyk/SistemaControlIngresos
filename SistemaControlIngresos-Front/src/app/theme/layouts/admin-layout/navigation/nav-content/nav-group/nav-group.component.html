@@ -1,10 +1,10 @@
-<li class="nav-item coded-menu-caption">
+﻿<li class="nav-item coded-menu-caption">
   <label>{{ item.title }}</label>
 </li>
-@for (item of item.children; track item) {
-  @if (item.type === 'collapse') {
-    <app-nav-collapse [item]="item"></app-nav-collapse>
-  } @else if (item.type === 'item') {
-    <app-nav-item [item]="item"></app-nav-item>
+@for (child of item.children; track child) {
+  @if (child.type === 'collapse' && !child.hidden) {
+    <app-nav-collapse [item]="child"></app-nav-collapse>
+  } @else if (child.type === 'item' && !child.hidden) {
+    <app-nav-item [item]="child"></app-nav-item>
   }
 }

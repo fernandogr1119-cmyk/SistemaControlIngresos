@@ -1,4 +1,4 @@
-// angular import
+﻿// angular import
 import { Component, ViewChild } from '@angular/core';
 
 import { ClientTypeServiceService } from 'src/app/services/client-type-service/client-type-service.service';
@@ -41,6 +41,7 @@ interface DataItem {
   styleUrls: ['./consult-client-type-page.component.scss']
 })
 export default class ConsultClientTypeComponent {
+  moduleKey = 'tipos_cliente';
 
   //LIST FOR ATTENDANTS -- REMEMBER CALL THE SERVICE ON THE CSTR
   listOfData: any[] = [];
@@ -50,6 +51,10 @@ export default class ConsultClientTypeComponent {
   user = ""
 
   //CONSTRUCTOR
+  can(action: 'view' | 'create' | 'edit' | 'delete'): boolean {
+    return this.authService.can(this.moduleKey, action);
+  }
+
   constructor(private fb: FormBuilder,
     private service: ClientTypeServiceService,
     private authService: AuthService,
@@ -280,3 +285,5 @@ export default class ConsultClientTypeComponent {
   }
 
 }
+
+

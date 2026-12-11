@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using SistemaControlIngresos.Security;
 using SistemaControlIngresos.Data;
 using SistemaControlIngresos.Models;
 
@@ -7,6 +8,7 @@ namespace SistemaControlIngresos.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [ModulePermission("tipos_trabajo")]
     public class TypeWorkController : ControllerBase
     {
         private readonly TypeWorkDbContext _context;

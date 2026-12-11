@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using SistemaControlIngresos.Security;
 using SistemaControlIngresos.Data;
 using SistemaControlIngresos.Models;
 
@@ -7,6 +8,7 @@ namespace SistemaControlIngresos.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [ModulePermission("clientes")]
     public class ClientController : ControllerBase
     {
         private readonly ClientDbContext _context;

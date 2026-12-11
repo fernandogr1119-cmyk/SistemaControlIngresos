@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using SistemaControlIngresos.Security;
 using Microsoft.EntityFrameworkCore;
 using MySqlConnector;
 using SistemaControlIngresos.Data;
@@ -9,6 +10,7 @@ namespace SistemaControlIngresos.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [ModulePermission("distribucion_ingresos")]
     public class IncomeDistributionController : ControllerBase
     {
         private readonly IncomeDistributionDbContext _context;

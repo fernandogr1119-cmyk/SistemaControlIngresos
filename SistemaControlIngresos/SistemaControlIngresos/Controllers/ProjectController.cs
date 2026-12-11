@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using SistemaControlIngresos.Security;
 using SistemaControlIngresos.Data;
 using SistemaControlIngresos.Models;
 using System.Net.Sockets;
@@ -8,6 +9,7 @@ namespace SistemaControlIngresos.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [ModulePermission("proyectos", "transacciones_ingresos")]
     public class ProjectController : ControllerBase
     {
         private readonly ProjectDbContext _context;

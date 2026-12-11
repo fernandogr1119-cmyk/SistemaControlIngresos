@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+﻿import { Component, ViewEncapsulation } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
 import { SharedModule } from 'src/app/theme/shared/shared.module';
@@ -43,6 +43,7 @@ export default class ConsultPublicOfferPageComponent {
   selectedServices: number[] = [];
   rol = '';
   user = '';
+  moduleKey = 'concursos_publicos';
 
   form: FormGroup;
 
@@ -52,6 +53,10 @@ export default class ConsultPublicOfferPageComponent {
     const c = this.form.get(campo);
     return this.submitted && !!c && c.invalid;
   }
+  can(action: 'view' | 'create' | 'edit' | 'delete'): boolean {
+    return this.authService.can(this.moduleKey, action);
+  }
+
 
   constructor(
     private fb: FormBuilder,
@@ -182,9 +187,11 @@ export default class ConsultPublicOfferPageComponent {
         this.contestService.insertContestService({ id_contest: idContest, id_service: id }).subscribe();
       });
 
-      toRemove.forEach(id => {
-        this.contestService.deleteContestService(idContest, id).subscribe();
-      });
+      if (this.authService.can('concursos_publicos', 'delete')) {
+        toRemove.forEach(id => {
+          this.contestService.deleteContestService(idContest, id).subscribe();
+        });
+      }
     });
   }
 
@@ -196,9 +203,11 @@ export default class ConsultPublicOfferPageComponent {
       const newIds = (participants ?? []).map((p: any) => Number(p.id_bidder));
       const toRemove = existingIds.filter(id => !newIds.includes(id));
 
-      toRemove.forEach(id => {
-        this.contestService.deleteContestBidder(idContest, id).subscribe();
-      });
+      if (this.authService.can('concursos_publicos', 'delete')) {
+        toRemove.forEach(id => {
+          this.contestService.deleteContestBidder(idContest, id).subscribe();
+        });
+      }
 
       participants.forEach((p: any) => {
         this.contestService.updateContestBidder({
@@ -243,10 +252,14 @@ export default class ConsultPublicOfferPageComponent {
       `<option value="${b.id_bidder}">${b.name}</option>`
     ).join('');
 
+    const canDeleteParticipants = this.authService.can('concursos_publicos', 'delete');
     const participantRowsHtml = existingParticipants.map(p => {
       const isWinner = item.id_winner && Number(p.id_bidder) === Number(item.id_winner);
       const badge = isWinner ? ' <span class="badge bg-success">GANADOR</span>' : '';
-      return `<tr data-bidder="${p.id_bidder}"><td>${p.bidder_name}${badge}</td><td><input type="number" class="swal2-input partic-mount" style="margin:0;width:140px" value="${p.bid_mount}"></td><td><button type="button" class="btn btn-sm btn-danger btn-remove-participant">X</button></td></tr>`;
+      const removeCell = canDeleteParticipants
+        ? '<td><button type="button" class="btn btn-sm btn-danger btn-remove-participant">X</button></td>'
+        : '<td></td>';
+      return `<tr data-bidder="${p.id_bidder}"><td>${p.bidder_name}${badge}</td><td><input type="number" class="swal2-input partic-mount" style="margin:0;width:140px" value="${p.bid_mount}"></td>${removeCell}</tr>`;
     }).join('');
 
     const participantTableHtml = participantRowsHtml
@@ -307,6 +320,7 @@ export default class ConsultPublicOfferPageComponent {
           tbody.addEventListener('click', (e: Event) => {
             const target = e.target as HTMLElement;
             if (target.classList.contains('btn-remove-participant')) {
+              if (!this.authService.can('concursos_publicos', 'delete')) return;
               const tr = target.closest('tr') as HTMLTableRowElement;
               const bidId = tr?.getAttribute('data-bidder');
               if (bidId) {
@@ -346,7 +360,10 @@ export default class ConsultPublicOfferPageComponent {
               }
               const tr = document.createElement('tr');
               tr.setAttribute('data-bidder', String(idBidder));
-              tr.innerHTML = `<td>${bidderObj?.name ?? ''}${badge}</td><td><input type="number" class="swal2-input partic-mount" style="margin:0;width:140px" value="${mount}"></td><td><button type="button" class="btn btn-sm btn-danger btn-remove-participant">X</button></td>`;
+              const removeCell = canDeleteParticipants
+                ? '<td><button type="button" class="btn btn-sm btn-danger btn-remove-participant">X</button></td>'
+                : '<td></td>';
+              tr.innerHTML = `<td>${bidderObj?.name ?? ''}${badge}</td><td><input type="number" class="swal2-input partic-mount" style="margin:0;width:140px" value="${mount}"></td>${removeCell}`;
               tbody?.appendChild(tr);
               select.value = '';
               mountInput.value = '';
@@ -485,6 +502,7 @@ export default class ConsultPublicOfferPageComponent {
   }
 
   deleteContest(id_contest: number): void {
+    if (!this.authService.can('concursos_publicos', 'delete')) return;
     Swal.fire({
       title: '¿Desea eliminar este concurso?',
       icon: 'warning',
@@ -593,3 +611,4 @@ export default class ConsultPublicOfferPageComponent {
     });
   }
 }
+

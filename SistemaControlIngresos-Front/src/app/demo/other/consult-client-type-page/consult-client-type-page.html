@@ -1,5 +1,5 @@
-<div class="row">
-  <div class="col-sm-12" *ngIf="rol !== 'Consultor'">
+﻿<div class="row">
+  <div class="col-sm-12" *ngIf="can('create')">
     <app-card cardTitle="Ingresar un Tipo de Cliente" blockClass="pc-component">
       <blockquote class="blockquote text-left">
         <p class="mb-0">Por favor, complete el siguiente formulario para agregar un nuevo tipo de cliente. Asegúrese de
@@ -37,7 +37,7 @@
   </div>
 </div>
 
-<div class="row" *ngIf="rol !== 'Consultor'">
+<div class="row" *ngIf="can('edit')">
   <div class="col-sm-12">
     <app-card cardTitle="Buscador de Tipo de Cliente" blockClass="pc-component">
       <nz-table #nzTable [nzData]="listOfDisplayData" nzTableLayout="fixed" nzNoResult="Sin resultados">
@@ -68,7 +68,7 @@
 
             <td *ngIf="data.status === 'Active'">
               <button type="button" class="btn btn-success"
-                (click)="toggleAttendantStatusButton(data.id_type, data.status, data.name)">
+                [disabled]="!can('edit')" (click)="toggleAttendantStatusButton(data.id_type, data.status, data.name)">
                 <span nz-icon nzType="check"></span>
                 Habilitado
               </button>
@@ -76,7 +76,7 @@
 
             <td *ngIf="data.status === 'Disabled'">
               <button type="button" class="btn btn-warning"
-                (click)="toggleAttendantStatusButton(data.id_type, data.status, data.name)">
+                [disabled]="!can('edit')" (click)="toggleAttendantStatusButton(data.id_type, data.status, data.name)">
                 <span nz-icon nzType="exclamation-circle"></span>
                 Deshabilitado
               </button>
@@ -101,7 +101,7 @@
 </div>
 
 
-<div class="row" *ngIf="rol === 'Consultor'">
+<div class="row" *ngIf="!can('edit')">
   <div class="col-sm-12">
     <app-card cardTitle="Buscador de Tipo de Cliente" blockClass="pc-component">
       <nz-table #nzTable [nzData]="listOfDisplayData" nzTableLayout="fixed" nzNoResult="Sin resultados">
@@ -141,3 +141,4 @@
     </app-card>
   </div>
 </div>
+

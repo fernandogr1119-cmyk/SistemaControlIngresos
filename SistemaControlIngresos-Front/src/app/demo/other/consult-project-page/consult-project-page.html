@@ -1,5 +1,5 @@
-<div class="row">
-  <div class="col-sm-12" *ngIf="rol !== 'Consultor'">
+﻿<div class="row">
+  <div class="col-sm-12" *ngIf="can('create')">
     <app-card cardTitle="Realizar una Transacción" blockClass="pc-component">
       <blockquote class="blockquote text-left">
         <p class="mb-0">Por favor, complete el siguiente formulario para realizar una transacción a un proyecto.</p>
@@ -127,10 +127,10 @@
           <tr *ngFor="let data of nzTable.data">
             <td>
               <button nz-button nzType="primary" (click)="deleteEarning(data.id_earning)" nzDanger
-                *ngIf="rol !== 'Consultor'">
+                *ngIf="can('delete')">
                 <span nz-icon nzType="delete"></span>
               </button>
-              <button nz-button nzType="primary" (click)="editClient(data.id_earning)" *ngIf="rol !== 'Consultor'">
+              <button nz-button nzType="primary" (click)="editClient(data.id_earning)" *ngIf="can('edit')">
                 <span nz-icon nzType="edit"></span>
               </button>
               {{ data.id_earning }}

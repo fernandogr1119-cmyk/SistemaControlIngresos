@@ -1,4 +1,5 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using SistemaControlIngresos.Security;
 using SistemaControlIngresos.Data;
 using SistemaControlIngresos.Models;
 
@@ -6,6 +7,7 @@ namespace SistemaControlIngresos.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [ModulePermission("concursos_publicos")]
     public class ContestController : ControllerBase
     {
         private readonly ContestDbContext _context;
@@ -34,7 +36,7 @@ namespace SistemaControlIngresos.Controllers
         public async Task<IActionResult> InsertContest([FromBody] ContestInsertDto dto)
         {
             if (dto == null)
-                return BadRequest("Payload inválido.");
+                return BadRequest("Payload invÃ¡lido.");
 
             var result = await _context.InsertContestAsync(
                 dto.id_institution,
@@ -54,7 +56,7 @@ namespace SistemaControlIngresos.Controllers
         public async Task<IActionResult> UpdateContest([FromBody] ContestUpdateDto dto)
         {
             if (dto == null)
-                return BadRequest("Payload inválido.");
+                return BadRequest("Payload invÃ¡lido.");
 
             var result = await _context.UpdateContestAsync(
                 dto.id_contest,

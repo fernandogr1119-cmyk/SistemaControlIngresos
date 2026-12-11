@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using SistemaControlIngresos.Security;
 using Microsoft.EntityFrameworkCore;
 using SistemaControlIngresos.Data;
 using SistemaControlIngresos.Models;
@@ -7,6 +8,7 @@ namespace SistemaControlIngresos.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [ModulePermission("bitacora")]
     public class LogsController : ControllerBase
     {
         private readonly LogDbContext _context;
@@ -23,6 +25,7 @@ namespace SistemaControlIngresos.Controllers
             return Ok(logs);
         }
 
+        [AllowAuthenticated]
         [HttpPost("InsertLogAsync")]
         public async Task<IActionResult> InsertLogAsync(Logs log)
         {

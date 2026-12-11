@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+﻿import { Component, ViewEncapsulation } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
 import { SharedModule } from 'src/app/theme/shared/shared.module';
@@ -79,6 +79,7 @@ export default class ConsultOfferPageComponent {
   selectedServices: number[] = [];
   rol = '';
   user = '';
+  moduleKey = 'ofertas';
 
   offerForm: FormGroup;
 
@@ -88,6 +89,10 @@ export default class ConsultOfferPageComponent {
     const c = this.offerForm.get(campo);
     return this.submitted && !!c && c.invalid;
   }
+  can(action: 'view' | 'create' | 'edit' | 'delete'): boolean {
+    return this.authService.can(this.moduleKey, action);
+  }
+
 
   constructor(
     private fb: FormBuilder,
@@ -105,8 +110,8 @@ export default class ConsultOfferPageComponent {
       id_offer_type: [null, Validators.required],
       id_offer_state: [null, Validators.required],
       id_socio: [null],
-      contact_name: ['', [Validators.required, Validators.pattern('^[a-zA-ZÀ-ÿ\s]+$')]],
-      contact_phone: ['', [Validators.required, Validators.pattern('^[0-9+\-\s]+$')]],
+      contact_name: ['', [Validators.required, Validators.pattern('^[a-zA-Z\\u00C0-\\u00FF\\s]+$')]],
+      contact_phone: ['', [Validators.required, Validators.pattern('^[0-9+\\-\\s]+$')]],
       contact_email: ['', [Validators.required, Validators.email]],
       honorarios: [0, [Validators.required, Validators.min(0)]],
       period: ['', Validators.required],
@@ -262,9 +267,11 @@ export default class ConsultOfferPageComponent {
         this.offerService.insertOfferService({ id_offer: idOffer, id_service: id }).subscribe();
       });
 
-      toRemove.forEach(id => {
-        this.offerService.deleteOfferService(idOffer, id).subscribe();
-      });
+      if (this.authService.can('ofertas', 'delete')) {
+        toRemove.forEach(id => {
+          this.offerService.deleteOfferService(idOffer, id).subscribe();
+        });
+      }
     });
   }
 
@@ -486,6 +493,7 @@ export default class ConsultOfferPageComponent {
   }
 
   deleteOffer(id_offer: number): void {
+    if (!this.authService.can('ofertas', 'delete')) return;
     Swal.fire({
       title: '¿Desea eliminar esta oferta?',
       icon: 'warning',
@@ -597,3 +605,4 @@ export default class ConsultOfferPageComponent {
     });
   }
 }
+

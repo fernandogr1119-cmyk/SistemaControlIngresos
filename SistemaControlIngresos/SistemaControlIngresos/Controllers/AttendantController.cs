@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using SistemaControlIngresos.Security;
 using Microsoft.EntityFrameworkCore;
 using SistemaControlIngresos.Data;
 using SistemaControlIngresos.Models;
@@ -7,6 +8,7 @@ namespace SistemaControlIngresos.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [ModulePermission("personal_proyecto")]
     public class AttendantController : ControllerBase
     {
         private readonly AttendantDbContext _context;

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+﻿import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
 import { SharedModule } from 'src/app/theme/shared/shared.module';
@@ -30,8 +30,13 @@ export default class ConsultServicePageComponent {
   listOfDisplayData = [...this.listOfData];
   rol = '';
   user = '';
+  moduleKey = 'servicios';
 
   form: FormGroup;
+  can(action: 'view' | 'create' | 'edit' | 'delete'): boolean {
+    return this.authService.can(this.moduleKey, action);
+  }
+
 
   constructor(
     private fb: FormBuilder,
@@ -40,7 +45,7 @@ export default class ConsultServicePageComponent {
     private service: ServiceService
   ) {
     this.form = this.fb.group({
-      name: ['', [Validators.required, Validators.pattern('^[a-zA-ZÀ-ÿ\s]+$')]]
+      name: ['', [Validators.required, Validators.pattern('^[a-zA-Z\\u00C0-\\u00FF\\s]+$')]]
     });
 
     this.rol = this.authService.getRole();
@@ -192,3 +197,4 @@ export default class ConsultServicePageComponent {
     this.listOfDisplayData = this.listOfData.filter((item: any) => (item.name ?? '').toLowerCase().includes(this.searchValue.toLowerCase()));
   }
 }
+

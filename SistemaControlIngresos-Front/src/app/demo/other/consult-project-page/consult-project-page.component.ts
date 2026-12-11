@@ -1,4 +1,4 @@
-// angular import
+﻿// angular import
 import { Component } from '@angular/core';
 
 // project import
@@ -44,6 +44,7 @@ interface DataItem {
   styleUrls: ['./consult-project-page.component.scss']
 })
 export default class ConsultProjectComponent {
+  moduleKey = 'transacciones_ingresos';
 
   type_mount = [
     { label: 'Dólares', value: 'USD' },
@@ -57,6 +58,10 @@ export default class ConsultProjectComponent {
   projectList: any[] = [];
   rol = ""
   user = ""
+  can(action: 'view' | 'create' | 'edit' | 'delete'): boolean {
+    return this.authService.can(this.moduleKey, action);
+  }
+
 
 
   constructor(private fb: FormBuilder,
@@ -270,6 +275,7 @@ export default class ConsultProjectComponent {
   }
 
   async deleteEarning(id_earning: string): Promise<void> {
+    if (!this.authService.can('transacciones_ingresos', 'delete')) return;
     const item = this.listOfData.find(item => item.id_earning === id_earning);
 
     Swal.fire({
@@ -332,3 +338,4 @@ export default class ConsultProjectComponent {
     });
   }
 }
+

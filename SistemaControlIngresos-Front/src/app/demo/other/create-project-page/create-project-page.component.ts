@@ -1,4 +1,4 @@
-// angular import
+﻿// angular import
 import { Component } from '@angular/core';
 
 import { ClientServiceService } from 'src/app/services/client-service/client-service.service';
@@ -48,6 +48,7 @@ interface DataItem {
   styleUrls: ['./create-project-page.component.scss']
 })
 export default class CreateProjectComponent {
+  moduleKey = 'proyectos';
 
   //LIST FOR ATTENDANTS -- REMEMBER CALL THE SERVICE ON THE CSTR
   listOfData: any[] = [];
@@ -66,6 +67,10 @@ export default class CreateProjectComponent {
   user = ""
 
   //CONSTRUCTOR
+  can(action: 'view' | 'create' | 'edit' | 'delete'): boolean {
+    return this.authService.can(this.moduleKey, action);
+  }
+
   constructor(private fb: FormBuilder,
     private service: ClientServiceService,
     private serviceAttendant: AttendantService,
@@ -344,3 +349,5 @@ export default class CreateProjectComponent {
   }
 
 }
+
+

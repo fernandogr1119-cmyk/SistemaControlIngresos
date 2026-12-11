@@ -1,4 +1,5 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using SistemaControlIngresos.Security;
 using SistemaControlIngresos.Data;
 using SistemaControlIngresos.Models;
 
@@ -6,6 +7,7 @@ namespace SistemaControlIngresos.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [ModulePermission("ofertas")]
     public class OfferServiceController : ControllerBase
     {
         private readonly OfferServiceDbContext _context;
@@ -19,7 +21,7 @@ namespace SistemaControlIngresos.Controllers
         public async Task<IActionResult> InsertOfferService([FromBody] OfferServiceDto payload)
         {
             if (payload == null)
-                return BadRequest("Payload inválido.");
+                return BadRequest("Payload invÃ¡lido.");
 
             int idOffer = payload.id_offer;
             int idService = payload.id_service;

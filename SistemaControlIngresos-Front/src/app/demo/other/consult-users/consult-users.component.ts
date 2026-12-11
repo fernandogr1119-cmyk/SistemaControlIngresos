@@ -1,5 +1,4 @@
-// angular import
-import { Component, ViewChild } from '@angular/core';
+﻿import { Component } from '@angular/core';
 
 import { LoginService } from 'src/app/services/login-service/login.service';
 
@@ -7,7 +6,7 @@ import { LoginService } from 'src/app/services/login-service/login.service';
 import { SharedModule } from 'src/app/theme/shared/shared.module';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
-import { NzTableModule, NzTableComponent, NzFilterTriggerComponent, NzTableSortFn } from 'ng-zorro-antd/table';
+import { NzTableModule, NzTableComponent, NzFilterTriggerComponent } from 'ng-zorro-antd/table';
 import { NzDropDownModule } from 'ng-zorro-antd/dropdown';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzButtonModule } from 'ng-zorro-antd/button';
@@ -23,12 +22,28 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
 import Swal from 'sweetalert2';
 import { AuthService } from '../../authentication/login/authService';
 import { LogService } from 'src/app/services/logs-service/log.service';
+import { RolePermissionService } from 'src/app/services/role-permission-service/role-permission.service';
 
 interface DataItem {
   id: string,
   email: string;
   status: string;
 }
+
+interface RolePermissionRow {
+  id_role: number;
+  role_name: string;
+  id_module: number;
+  module_key: string;
+  module_name: string;
+  route: string;
+  sort_order: number;
+  can_view: number | boolean;
+  can_create: number | boolean;
+  can_edit: number | boolean;
+  can_delete: number | boolean;
+}
+
 @Component({
   selector: 'app-consult-users',
   standalone: true,
@@ -50,29 +65,150 @@ export default class ConsultUsersComponent {
     { label: 'Supervisor', value: 'Supervisor' },
     { label: 'Consultor', value: 'Consultor' }
   ];
-  user = ""
+  user = ''
+
+  // Permissions matrix
+  roleOptions: any[] = [];
+  selectedRoleName = 'Administrador';
+  selectedRoleId: number | null = null;
+  permissionRows: RolePermissionRow[] = [];
+  loadingPermissions = false;
+  moduleKey = 'usuarios_roles';
 
   //CONSTRUCTOR
   constructor(private authService: AuthService, private fb: FormBuilder,
     private service: LoginService,
-    private logService: LogService) {
+    private logService: LogService,
+    private rolePermissionService: RolePermissionService) {
     this.clientTypeForm = this.fb.group({
       email: ['', [Validators.required]],
       password: ['', [Validators.required]],
       puesto: ['', [Validators.required, Validators.pattern('^[a-zA-Z\\s]+$')]],
-      rol: ['', [Validators.required, Validators.pattern('^[a-zA-Z\\s]+$')]]
+      rol: ['', [Validators.required]]
     });
     this.service.getAllUsers().subscribe(listOfData => {
       this.listOfData = listOfData;
       this.listOfDisplayData = [...this.listOfData];
     });
     this.user = this.authService.getEmail();
+    this.loadRoles();
+  }
+
+  can(action: 'view' | 'create' | 'edit' | 'delete'): boolean {
+    return this.authService.can(this.moduleKey, action);
+  }
+
+  loadRoles(): void {
+    this.rolePermissionService.getRoles().subscribe({
+      next: (roles) => {
+        this.roleOptions = (roles || []).map((r: any) => ({ label: r.name, value: r.name, id_role: r.id_role }));
+        if (this.roleOptions.length > 0) {
+          // keep hardcoded fallback in sync for user form
+          this.roles = this.roleOptions.map(r => ({ label: r.label, value: r.value }));
+          const exists = this.roleOptions.find(r => r.value === this.selectedRoleName);
+          this.selectedRoleName = exists ? exists.value : this.roleOptions[0].value;
+        }
+        this.loadPermissions();
+      },
+      error: () => {
+        this.roleOptions = this.roles.map(r => ({ ...r, id_role: null }));
+        this.loadPermissions();
+      }
+    });
+  }
+
+  loadPermissions(): void {
+    this.loadingPermissions = true;
+    this.rolePermissionService.getRolePermissions(this.selectedRoleName).subscribe({
+      next: (rows) => {
+        this.permissionRows = (rows || []).map((r: any) => ({
+          id_role: Number(r.id_role ?? r.ID_ROLE),
+          role_name: r.role_name ?? r.ROLE_NAME ?? this.selectedRoleName,
+          id_module: Number(r.id_module ?? r.ID_MODULE),
+          module_key: r.module_key ?? r.MODULE_KEY,
+          module_name: r.module_name ?? r.MODULE_NAME,
+          route: r.route ?? r.ROUTE,
+          sort_order: Number(r.sort_order ?? r.SORT_ORDER ?? 0),
+          can_view: !!Number(r.can_view ?? r.CAN_VIEW),
+          can_create: !!Number(r.can_create ?? r.CAN_CREATE),
+          can_edit: !!Number(r.can_edit ?? r.CAN_EDIT),
+          can_delete: !!Number(r.can_delete ?? r.CAN_DELETE)
+        }));
+        if (this.permissionRows.length > 0) {
+          this.selectedRoleId = this.permissionRows[0].id_role;
+        }
+        this.loadingPermissions = false;
+      },
+      error: () => {
+        this.permissionRows = [];
+        this.loadingPermissions = false;
+      }
+    });
+  }
+
+  onRoleChange(roleName: string): void {
+    this.selectedRoleName = roleName;
+    this.loadPermissions();
+  }
+
+  togglePermission(row: RolePermissionRow, field: 'can_view' | 'can_create' | 'can_edit' | 'can_delete', checked: boolean): void {
+    (row as any)[field] = checked;
+    // If view is removed, remove other actions
+    if (field === 'can_view' && !checked) {
+      row.can_create = false;
+      row.can_edit = false;
+      row.can_delete = false;
+    }
+    // If any action is granted, ensure view is granted
+    if (field !== 'can_view' && checked) {
+      row.can_view = true;
+    }
+  }
+
+  savePermissions(): void {
+    if (!this.can('edit')) return;
+    if (!this.permissionRows.length) return;
+    const payload = this.permissionRows.map(r => ({
+      id_role: r.id_role,
+      id_module: r.id_module,
+      can_view: r.can_view ? 1 : 0,
+      can_create: r.can_create ? 1 : 0,
+      can_edit: r.can_edit ? 1 : 0,
+      can_delete: r.can_delete ? 1 : 0
+    }));
+
+    this.rolePermissionService.saveRolePermissions(payload).subscribe({
+      next: (res) => {
+        if (res?.result === true) {
+          Swal.fire({ position: 'center', icon: 'success', title: 'Permisos guardados', showConfirmButton: false, timer: 1500 });
+          const today: Date = new Date();
+          this.logService.insertLogsAsync({ description: 'Actualizar permisos del rol: ' + this.selectedRoleName, user: this.user, date: today.toISOString() }).subscribe(() => {});
+
+          // If editing current user's role, refresh local permissions
+          const currentRole = this.authService.getRole();
+          if (currentRole === this.selectedRoleName) {
+            const mapped = this.permissionRows.map(r => ({
+              module_key: r.module_key,
+              can_view: r.can_view ? 1 : 0,
+              can_create: r.can_create ? 1 : 0,
+              can_edit: r.can_edit ? 1 : 0,
+              can_delete: r.can_delete ? 1 : 0
+            }));
+            this.authService.setPermissions(mapped, currentRole);
+          }
+        } else {
+          Swal.fire({ icon: 'error', title: 'No se pudieron guardar los permisos' });
+        }
+      },
+      error: () => Swal.fire({ icon: 'error', title: 'Error al guardar permisos' })
+    });
   }
 
   //FORM
   clientTypeForm: FormGroup;
 
   onSubmit(): void {
+    if (!this.can('create')) return;
     if (this.clientTypeForm.valid) {
 
       this.service.insertUserAsync({
@@ -128,10 +264,11 @@ export default class ConsultUsersComponent {
 
   //EDIT NAME
   async editClientType(id_user: string): Promise<void> {
+    if (!this.can('edit')) return;
     const item = this.listOfData.find(item => item.id_user === id_user);
 
-    const rolOptions = this.roles.map(sector =>
-      `<option value="${sector.value}" ${sector.value === item.rol ? 'selected' : ''}>${sector.label}</option>`
+    const rolOptions = this.roles.map(role =>
+      `<option value="${role.value}" ${role.value === item.rol ? 'selected' : ''}>${role.label}</option>`
     ).join('');
 
     Swal.fire({
@@ -139,7 +276,7 @@ export default class ConsultUsersComponent {
       html:
         `<input id="swal-input1" class="swal2-input" value="${item.email}" placeholder="Email">` +
         `<input id="swal-input2" type="password" class="swal2-input" value="${item.password}" placeholder="Contraseña">` +
-        `<input id="swal-input3" class="swal2-input" value="${item.job}" placeholder="Contraseña">` +
+        `<input id="swal-input3" class="swal2-input" value="${item.job}" placeholder="Puesto">` +
         `<select id="swal-input4" class="swal2-input">${rolOptions}</select>`,
       focusConfirm: false,
       showCancelButton: true,
@@ -209,6 +346,7 @@ export default class ConsultUsersComponent {
 
   //TOGGLE ATTENDANT STATUS
   toggleAttendantStatusButton(id: string, status: string, name: string): void {
+    if (!this.can('edit')) return;
 
     if (status == "Active") {
       Swal.fire({

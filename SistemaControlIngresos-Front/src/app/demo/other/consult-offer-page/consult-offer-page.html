@@ -1,5 +1,5 @@
-<div class="row">
-  <div class="col-sm-12" *ngIf="rol !== 'Consultor'">
+﻿<div class="row">
+  <div class="col-sm-12" *ngIf="can('create')">
     <app-card cardTitle="Registrar Oferta" blockClass="pc-component">
       <blockquote class="blockquote text-left">
         <p class="mb-0">Complete el formulario para registrar una nueva oferta del sector público o privada.</p>
@@ -187,7 +187,7 @@
               </nz-filter-trigger>
             </th>
             <th>Fecha</th>
-            <th *ngIf="rol !== 'Consultor'">Acciones</th>
+            <th *ngIf="can('view')">Acciones</th>
           </tr>
         </thead>
         <tbody>
@@ -200,14 +200,14 @@
             <td>{{ data.honorarios | currency:'CRC':'symbol-narrow':'1.0-2' }}</td>
             <td>{{ data.period }}</td>
             <td>{{ data.date_entry | date:'dd/MM/yyyy' }}</td>
-            <td *ngIf="rol !== 'Consultor'">
+            <td *ngIf="can('view')">
               <button nz-button nzType="primary" (click)="viewDetails(data)">
                 <span nz-icon nzType="eye"></span>
               </button>
-              <button nz-button nzType="primary" class="ms-2" (click)="editOffer(data)">
+              <button nz-button nzType="primary" class="ms-2" *ngIf="can('edit')" (click)="editOffer(data)">
                 <span nz-icon nzType="edit"></span>
               </button>
-              <button nz-button nzType="default" nzDanger class="ms-2" (click)="deleteOffer(data.id_offer)">
+              <button nz-button nzType="default" nzDanger class="ms-2" *ngIf="can('delete')" (click)="deleteOffer(data.id_offer)">
                 <span nz-icon nzType="delete"></span>
               </button>
             </td>
@@ -282,3 +282,4 @@
     </app-card>
   </div>
 </div>
+

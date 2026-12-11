@@ -1,5 +1,5 @@
-<div class="row">
-  <div class="col-sm-12" *ngIf="rol !== 'Consultor'">
+﻿<div class="row">
+  <div class="col-sm-12" *ngIf="can('create')">
     <app-card cardTitle="Realizar una Distribución de ingresos" blockClass="pc-component">
       <blockquote class="blockquote text-left">
         <p class="mb-0">Por favor, complete el siguiente formulario para realizar una distribución de ingresos a un
@@ -93,7 +93,7 @@
   </div>
 </div>
 
-<!-- <app-card cardTitle="Distribución de todos los ingresos" *ngIf="rol !== 'Consultor'">
+<!-- <app-card cardTitle="Distribución de todos los ingresos" *ngIf="can('edit')">
   <blockquote class="blockquote text-left">
     <p class="mb-0">Realizar esta acción moverá todas las distribuciones de ingresos con estado (No pagado) un mes
       adelante.
@@ -111,7 +111,7 @@
     <app-card cardTitle="Buscador de Distribución de ingresos" blockClass="pc-component">
 
 
-      <form [formGroup]="reportIncome" nz-form *ngIf="rol !== 'Consultor'">
+      <form [formGroup]="reportIncome" nz-form *ngIf="can('view')">
         <div class="row">
           <section class="col-md-6">
             <nz-form-item>
@@ -210,10 +210,10 @@
           <tr *ngFor="let data of nzTable.data">
             <td>
               <button nz-button nzType="primary" (click)="deleteEarning(data.incomeid)" nzDanger
-                *ngIf="rol !== 'Consultor'">
+                *ngIf="can('delete')">
                 <span nz-icon nzType="delete"></span>
               </button>
-              <button nz-button nzType="primary" (click)="editClient(data.incomeid)" *ngIf="rol !== 'Consultor'">
+              <button nz-button nzType="primary" (click)="editClient(data.incomeid)" *ngIf="can('edit')">
                 <span nz-icon nzType="edit"></span>
               </button>
               {{ data.incomeid }}
@@ -258,7 +258,7 @@
 <div class="row">
   <div class="col-sm-12">
     <app-card cardTitle="Reporte de Distribución de ingresos" blockClass="pc-component">
-      <form [formGroup]="report2" nz-form *ngIf="rol !== 'Consultor'">
+      <form [formGroup]="report2" nz-form *ngIf="can('view')">
         <div class="row">
           <section class="col-md-12">
             <nz-form-item>

@@ -1,43 +1,96 @@
-<div class="row">
+﻿<div class="row" *ngIf="can('view')">
   <div class="col-sm-12">
+    <app-card cardTitle="Roles y Permisos por Módulo" blockClass="pc-component">
+      <blockquote class="blockquote text-left">
+        <p class="mb-0">Seleccione un rol y marque qué puede hacer en cada módulo. "Editar" incluye habilitar/deshabilitar. "Eliminar" aplica solo donde existe borrado real.</p>
+      </blockquote>
+
+      <div class="alert alert-info" *ngIf="selectedRoleName === 'Administrador'">
+        El rol <strong>Administrador</strong> siempre tiene control total en el sistema; por eso su fila se muestra solo como referencia y no se puede modificar.
+      </div>
+
+      <div class="row" style="margin-bottom: 16px; align-items: end;">
+        <div class="col-md-4">
+          <label><strong>Rol</strong></label>
+          <nz-select [(ngModel)]="selectedRoleName" (ngModelChange)="onRoleChange($event)" nzPlaceHolder="Seleccione un rol" style="width: 100%;">
+            <nz-option *ngFor="let role of roleOptions" [nzLabel]="role.label" [nzValue]="role.value"></nz-option>
+          </nz-select>
+        </div>
+        <div class="col-md-8" style="text-align:right;">
+          <button type="button" class="btn btn-primary" (click)="savePermissions()" [disabled]="!can('edit') || selectedRoleName === 'Administrador' || loadingPermissions || permissionRows.length === 0">
+            <span nz-icon nzType="save"></span>
+            GUARDAR PERMISOS
+          </button>
+        </div>
+      </div>
+
+      <nz-table #permTable [nzData]="permissionRows" nzTableLayout="fixed" nzSize="small" [nzFrontPagination]="false" nzNoResult="No hay permisos cargados para este rol.">
+        <thead>
+          <tr>
+            <th>Módulo</th>
+            <th style="width: 90px; text-align:center;">Ver</th>
+            <th style="width: 90px; text-align:center;">Crear</th>
+            <th style="width: 90px; text-align:center;">Editar</th>
+            <th style="width: 100px; text-align:center;">Eliminar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of permTable.data">
+            <td>{{ row.module_name }}</td>
+            <td style="text-align:center;">
+              <input type="checkbox" [checked]="row.can_view" [disabled]="!can('edit') || selectedRoleName === 'Administrador'" (change)="togglePermission(row,'can_view',$any($event.target).checked)" />
+            </td>
+            <td style="text-align:center;">
+              <input type="checkbox" [checked]="row.can_create" [disabled]="!can('edit') || selectedRoleName === 'Administrador'" (change)="togglePermission(row,'can_create',$any($event.target).checked)" />
+            </td>
+            <td style="text-align:center;">
+              <input type="checkbox" [checked]="row.can_edit" [disabled]="!can('edit') || selectedRoleName === 'Administrador'" (change)="togglePermission(row,'can_edit',$any($event.target).checked)" />
+            </td>
+            <td style="text-align:center;">
+              <input type="checkbox" [checked]="row.can_delete" [disabled]="!can('edit') || selectedRoleName === 'Administrador'" (change)="togglePermission(row,'can_delete',$any($event.target).checked)" />
+            </td>
+          </tr>
+        </tbody>
+      </nz-table>
+    </app-card>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-sm-12" *ngIf="can('create')">
     <app-card cardTitle="Ingresar un Usuario" blockClass="pc-component">
       <blockquote class="blockquote text-left">
-        <p class="mb-0">Por favor, complete el siguiente formulario para agregar un nuevo usuario.</p>
+        <p class="mb-0">Complete el formulario para agregar un nuevo usuario. La contraseña se mantiene con el esquema actual (sin migración).</p>
       </blockquote>
 
       <form [formGroup]="clientTypeForm" nz-form>
         <nz-form-item>
           <nz-form-label>Email</nz-form-label>
-          <nz-form-control nzHasFeedback [nzSpan]="12" [nzErrorTip]="nameErrorTpl">
+          <nz-form-control nzHasFeedback [nzSpan]="12" [nzErrorTip]="emailErrorTpl">
             <input nz-input formControlName="email" required />
-            <ng-template #nameErrorTpl let-control>
-              <ng-container *ngIf="control.hasError('required')">El nombre debe ser obligatorio.</ng-container>
-              <ng-container *ngIf="control.hasError('pattern')">El nombre solo debe contener letras y
-                espacios.</ng-container>
+            <ng-template #emailErrorTpl let-control>
+              <ng-container *ngIf="control.hasError('required')">El email es obligatorio.</ng-container>
             </ng-template>
           </nz-form-control>
         </nz-form-item>
 
         <nz-form-item>
           <nz-form-label>Password</nz-form-label>
-          <nz-form-control nzHasFeedback [nzSpan]="12" [nzErrorTip]="nameErrorTpl">
+          <nz-form-control nzHasFeedback [nzSpan]="12" [nzErrorTip]="passErrorTpl">
             <input nz-input formControlName="password" type="password" required />
-            <ng-template #nameErrorTpl let-control>
-              <ng-container *ngIf="control.hasError('required')">El nombre debe ser obligatorio.</ng-container>
-              <ng-container *ngIf="control.hasError('pattern')">El nombre solo debe contener letras y
-                espacios.</ng-container>
+            <ng-template #passErrorTpl let-control>
+              <ng-container *ngIf="control.hasError('required')">La contraseña es obligatoria.</ng-container>
             </ng-template>
           </nz-form-control>
         </nz-form-item>
 
         <nz-form-item>
           <nz-form-label>Puesto</nz-form-label>
-          <nz-form-control nzHasFeedback [nzSpan]="12" [nzErrorTip]="nameErrorTpl">
+          <nz-form-control nzHasFeedback [nzSpan]="12" [nzErrorTip]="jobErrorTpl">
             <input nz-input formControlName="puesto" required />
-            <ng-template #nameErrorTpl let-control>
-              <ng-container *ngIf="control.hasError('required')">El nombre debe ser obligatorio.</ng-container>
-              <ng-container *ngIf="control.hasError('pattern')">El nombre solo debe contener letras y
-                espacios.</ng-container>
+            <ng-template #jobErrorTpl let-control>
+              <ng-container *ngIf="control.hasError('required')">El puesto es obligatorio.</ng-container>
+              <ng-container *ngIf="control.hasError('pattern')">El puesto solo debe contener letras y espacios.</ng-container>
             </ng-template>
           </nz-form-control>
         </nz-form-item>
@@ -71,7 +124,7 @@
   </div>
 </div>
 
-<div class="row">
+<div class="row" *ngIf="can('view')">
   <div class="col-sm-12">
     <app-card cardTitle="Buscador de Usuarios" blockClass="pc-component">
       <nz-table #nzTable [nzData]="listOfDisplayData" nzTableLayout="fixed" nzNoResult="Sin resultados">
@@ -83,67 +136,39 @@
                 <span nz-icon nzType="search"></span>
               </nz-filter-trigger>
             </th>
-            <th>
-              Contraseña
-            </th>
-            <th>
-              Puesto
-            </th>
-
-            <th>
-              Rol
-            </th>
-            <th>
-              Estado
-            </th>
-
+            <th>Contraseña</th>
+            <th>Puesto</th>
+            <th>Rol</th>
+            <th>Estado</th>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let data of nzTable.data">
             <td>
               <div>
-                <button nz-button nzType="primary" (click)="editClientType(data.id_user)">
+                <button nz-button nzType="primary" *ngIf="can('edit')" (click)="editClientType(data.id_user)">
                   <span nz-icon nzType="edit"></span>
                 </button>
                 {{ data.email }}
               </div>
             </td>
-            <td>
-              ********
-            </td>
-            <td>
-              <div>
-                {{ data.job }}
-              </div>
-            </td>
-
-            <td>
-              <div>
-                {{ data.rol }}
-              </div>
-            </td>
-
+            <td>********</td>
+            <td><div>{{ data.job }}</div></td>
+            <td><div>{{ data.rol }}</div></td>
             <td *ngIf="data.status === 'Active'">
-              <button type="button" class="btn btn-success"
-                (click)="toggleAttendantStatusButton(data.id_user, data.status, data.email)">
+              <button type="button" class="btn btn-success" [disabled]="!can('edit')" (click)="toggleAttendantStatusButton(data.id_user, data.status, data.email)">
                 <span nz-icon nzType="check"></span>
                 Habilitado
               </button>
             </td>
-
             <td *ngIf="data.status === 'Disabled'">
-              <button type="button" class="btn btn-warning"
-                (click)="toggleAttendantStatusButton(data.id_user, data.status, data.email)">
+              <button type="button" class="btn btn-warning" [disabled]="!can('edit')" (click)="toggleAttendantStatusButton(data.id_user, data.status, data.email)">
                 <span nz-icon nzType="exclamation-circle"></span>
                 Deshabilitado
               </button>
             </td>
-
           </tr>
         </tbody>
-
-
       </nz-table>
       <nz-dropdown-menu #menu="nzDropdownMenu">
         <div class="ant-table-filter-dropdown">

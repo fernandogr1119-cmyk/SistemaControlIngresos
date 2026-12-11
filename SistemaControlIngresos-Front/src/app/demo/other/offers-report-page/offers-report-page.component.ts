@@ -51,6 +51,8 @@ interface WinSummary {
 
 interface PercentRow {
   grupo: string;
+  cantidad: number;
+  cantidadTexto: string;
   valor: number;
   valorTexto: string;
   porcentaje: number;
@@ -461,11 +463,24 @@ export default class OffersReportPageComponent {
   private buildPercentRows(defs: ColDef[], source: any[], labelKey?: string): PercentRow[] {
     const series = this.buildChartSeries(defs, source, labelKey);
     const total = series.data.reduce((acc, row) => acc + row.valor, 0);
+    // Cantidad de registros por grupo (ej.: 51 aprobados, 3 rechazados).
+    const labelDef = (labelKey ? defs.find(d => d.key === labelKey) : undefined)
+      || defs.find(d => d.type === 'text')
+      || defs[0];
+    const counts = new Map<string, number>();
+    (source || []).forEach(item => {
+      const raw = item?.[labelDef.key];
+      const label = (raw === null || raw === undefined || String(raw).trim() === '') ? 'Sin dato' : String(raw).trim();
+      counts.set(label, (counts.get(label) || 0) + 1);
+    });
     return series.data.map(row => {
       const porcentaje = total > 0 ? (row.valor / total) * 100 : 0;
       const valueType = series.defs[1]?.type;
+      const cantidad = counts.get(row.etiqueta) || 0;
       return {
         grupo: row.etiqueta,
+        cantidad,
+        cantidadTexto: String(cantidad),
         valor: row.valor,
         valorTexto: valueType === 'money' ? this.formatMoney(row.valor) : String(Math.round(row.valor)),
         porcentaje,
@@ -1379,11 +1394,12 @@ export default class OffersReportPageComponent {
     if (percentRows.length > 0) {
       const pctData = percentRows.map(row => ({
         'Grupo': row.grupo,
+        'Cantidad': row.cantidad,
         'Valor': row.valor,
         'Porcentaje (%)': Number(row.porcentaje.toFixed(2))
       }));
       const pctWs = XLSX.utils.json_to_sheet(pctData);
-      pctWs['!cols'] = [{ wch: 42 }, { wch: 18 }, { wch: 16 }];
+      pctWs['!cols'] = [{ wch: 42 }, { wch: 12 }, { wch: 18 }, { wch: 16 }];
       XLSX.utils.book_append_sheet(wb, pctWs, 'Resumen %');
     }
 
@@ -1444,10 +1460,10 @@ export default class OffersReportPageComponent {
         {
           table: {
             headerRows: 1,
-            widths: ['*', 140, 90],
+            widths: ['*', 70, 140, 90],
             body: [
-              ['Grupo', 'Valor', 'Porcentaje'],
-              ...percentRows.map(row => [this.wrapLong(row.grupo), row.valorTexto, row.porcentajeTexto])
+              ['Grupo', 'Cantidad', 'Valor', 'Porcentaje'],
+              ...percentRows.map(row => [this.wrapLong(row.grupo), row.cantidadTexto, row.valorTexto, row.porcentajeTexto])
             ]
           },
           margin: [leftPad, 0, leftPad, 14],

@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using SistemaControlIngresos.Security;
 using Microsoft.EntityFrameworkCore;
 using SistemaControlIngresos.Data;
 using SistemaControlIngresos.Data.Db_Context_Reports;
@@ -9,6 +10,7 @@ namespace SistemaControlIngresos.Controllers.Controller_Report
 {
     [Route("api/[controller]")]
     [ApiController]
+    [ModulePermission("dashboard", "distribucion_ingresos", "reportes_ofertas")]
     public class ReportsController : ControllerBase
     {
         private readonly ReportsDbContext _context;

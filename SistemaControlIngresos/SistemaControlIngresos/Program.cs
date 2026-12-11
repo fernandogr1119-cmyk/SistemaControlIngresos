@@ -1,13 +1,23 @@
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc.Authorization;
 using Microsoft.EntityFrameworkCore;
 using SistemaControlIngresos.Data;
 using SistemaControlIngresos.Data.Db_Context_Reports;
-using SistemaControlIngresos.Models;
+using SistemaControlIngresos.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-
-builder.Services.AddControllers();
+// Todos los endpoints exigen token; el login es la única excepción ([AllowAnonymous]).
+builder.Services.AddControllers(options =>
+{
+    var authenticatedPolicy = new AuthorizationPolicyBuilder()
+        .RequireAuthenticatedUser()
+        .Build();
+    options.Filters.Add(new AuthorizeFilter(authenticatedPolicy));
+    options.Filters.Add<PermissionAuthorizationFilter>();
+});
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<AttendantDbContext>(
@@ -67,10 +77,19 @@ builder.Services.AddDbContext<ContestDbContext>(
 builder.Services.AddDbContext<ContestBidderDbContext>(
     o => o.UseMySql(builder.Configuration.GetConnectionString("SqlServer"),
             new MySqlServerVersion(new Version(8, 0, 21))));
+builder.Services.AddDbContext<RolePermissionDbContext>(
+    o => o.UseMySql(builder.Configuration.GetConnectionString("SqlServer"),
+            new MySqlServerVersion(new Version(8, 0, 21))));
 builder.Services.AddDbContext<SocioDbContext>(
     o => o.UseMySql(builder.Configuration.GetConnectionString("SqlServer"),
             new MySqlServerVersion(new Version(8, 0, 21))));
 
+// Autenticación propia por token firmado + filtro de permisos por módulo.
+builder.Services.AddSingleton<TokenService>();
+builder.Services.AddAuthentication(TokenAuthenticationHandler.SchemeName)
+    .AddScheme<AuthenticationSchemeOptions, TokenAuthenticationHandler>(
+        TokenAuthenticationHandler.SchemeName, null);
+builder.Services.AddScoped<PermissionAuthorizationFilter>();
 
 builder.Services.AddCors(options =>
 {
@@ -80,8 +99,6 @@ builder.Services.AddCors(options =>
             .AllowAnyHeader()
             .AllowAnyMethod());
 });
-
-builder.Services.AddControllers();
 
 var app = builder.Build();
 
@@ -99,6 +116,7 @@ app.UseRouting();
 
 app.UseCors("AllowSpecificOrigin");
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

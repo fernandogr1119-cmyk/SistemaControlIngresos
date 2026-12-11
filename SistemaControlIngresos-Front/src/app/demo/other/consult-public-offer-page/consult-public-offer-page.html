@@ -1,5 +1,5 @@
-<div class="row">
-  <div class="col-sm-12" *ngIf="rol !== 'Consultor'">
+﻿<div class="row">
+  <div class="col-sm-12" *ngIf="can('create')">
     <app-card cardTitle="Registrar concurso / oferta pública" blockClass="pc-component">
       <form [formGroup]="form" nz-form class="form-campos">
         <div class="row">
@@ -146,7 +146,7 @@
                 <span nz-icon nzType="search"></span>
               </nz-filter-trigger>
             </th>
-            <th *ngIf="rol !== 'Consultor'">Acciones</th>
+            <th *ngIf="can('view')">Acciones</th>
           </tr>
         </thead>
         <tbody>
@@ -158,10 +158,10 @@
             <td>{{ data.publication }}</td>
             <td>{{ data.budget | currency:'CRC':'symbol-narrow':'1.0-2' }}</td>
             <td>{{ data.winner_name }}</td>
-            <td *ngIf="rol !== 'Consultor'">
+            <td *ngIf="can('view')">
               <button nz-button nzType="primary" (click)="viewDetails(data)"><span nz-icon nzType="eye"></span></button>
-              <button nz-button nzType="primary" class="ms-2" (click)="edit(data)"><span nz-icon nzType="edit"></span></button>
-              <button nz-button nzType="default" nzDanger class="ms-2" (click)="deleteContest(data.id_contest)">
+              <button nz-button nzType="primary" class="ms-2" *ngIf="can('edit')" (click)="edit(data)"><span nz-icon nzType="edit"></span></button>
+              <button nz-button nzType="default" nzDanger class="ms-2" *ngIf="can('delete')" (click)="deleteContest(data.id_contest)">
                 <span nz-icon nzType="delete"></span>
               </button>
             </td>
@@ -249,3 +249,4 @@
     </app-card>
   </div>
 </div>
+

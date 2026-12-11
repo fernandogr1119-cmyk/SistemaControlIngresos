@@ -1,59 +1,11 @@
 USE SISTEMA_CONTROL_INGRESOS;
-
 SET NAMES utf8mb4;
 
+/* =========================
+   5) REPORTES (modulo Ofertas / Concursos)
+   ========================= */
+
 DELIMITER $$
-
-DROP PROCEDURE IF EXISTS InsertContestBidder$$
-CREATE PROCEDURE InsertContestBidder(
-    IN p_ID_CONTEST INT,
-    IN p_ID_BIDDER INT,
-    IN p_BID_MOUNT DECIMAL(18,3)
-)
-BEGIN
-    INSERT INTO CONTEST_BIDDERS (ID_CONTEST, ID_BIDDER, BID_MOUNT)
-    VALUES (p_ID_CONTEST, p_ID_BIDDER, p_BID_MOUNT);
-END$$
-
-DROP PROCEDURE IF EXISTS UpdateContestBidder$$
-CREATE PROCEDURE UpdateContestBidder(
-    IN p_ID_CONTEST INT,
-    IN p_ID_BIDDER INT,
-    IN p_BID_MOUNT DECIMAL(18,3)
-)
-BEGIN
-    UPDATE CONTEST_BIDDERS
-    SET BID_MOUNT = p_BID_MOUNT
-    WHERE ID_CONTEST = p_ID_CONTEST
-    AND ID_BIDDER = p_ID_BIDDER;
-END$$
-
-DROP PROCEDURE IF EXISTS DeleteContestBidder$$
-CREATE PROCEDURE DeleteContestBidder(
-    IN p_ID_CONTEST INT,
-    IN p_ID_BIDDER INT
-)
-BEGIN
-    DELETE FROM CONTEST_BIDDERS
-    WHERE ID_CONTEST = p_ID_CONTEST
-    AND ID_BIDDER = p_ID_BIDDER;
-END$$
-
-DROP PROCEDURE IF EXISTS GetContestBidders$$
-CREATE PROCEDURE GetContestBidders(
-    IN p_ID_CONTEST INT
-)
-BEGIN
-    SELECT
-        CB.ID_BIDDER,
-        B.NAME AS BIDDER_NAME,
-        CB.BID_MOUNT
-    FROM CONTEST_BIDDERS CB
-    INNER JOIN BIDDERS B ON B.ID_BIDDER = CB.ID_BIDDER
-    WHERE CB.ID_CONTEST = p_ID_CONTEST
-    ORDER BY CB.BID_MOUNT DESC;
-END$$
-
 -- Reporte Ofertas por Servicio (filtrado por id de servicio y rango de fechas)
 DROP PROCEDURE IF EXISTS ReportGetOffersByService$$
 CREATE PROCEDURE ReportGetOffersByService(
@@ -203,7 +155,7 @@ BEGIN
     ORDER BY CT.AWARD_DATE DESC;
 END$$
 
--- Reporte Estadísticas Mensuales de Concursos
+-- Reporte Estadisticas Mensuales de Concursos
 DROP PROCEDURE IF EXISTS ReportContestMonthlyStats$$
 CREATE PROCEDURE ReportContestMonthlyStats(
     IN p_year INT
@@ -256,7 +208,7 @@ BEGIN
     ORDER BY CT.AWARD_DATE DESC;
 END$$
 
--- Reporte Estadísticas de Ofertas por Sector
+-- Reporte Estadisticas de Ofertas por Sector
 DROP PROCEDURE IF EXISTS ReportOfferStatsBySector$$
 CREATE PROCEDURE ReportOfferStatsBySector(
     IN p_start_date DATE,
@@ -274,7 +226,7 @@ BEGIN
     ORDER BY C.SECTOR;
 END$$
 
--- Reporte Estadísticas de Concursos por Sector
+-- Reporte Estadisticas de Concursos por Sector
 DROP PROCEDURE IF EXISTS ReportContestStatsBySector$$
 CREATE PROCEDURE ReportContestStatsBySector(
     IN p_start_date DATE,
@@ -489,3 +441,90 @@ BEGIN
 END$$
 
 DELIMITER ;
+
+DELIMITER ;
+
+/* =========================
+   6) PERMISOS / MODULOS (opcional, seguro)
+   Registra los modulos del apartado Ofertas en el esquema de permisos
+   SOLO si ya existen las tablas MODULES/ROLE_PERMISSIONS (no falla si no).
+   Compatible con el esquema real (ROLE_PERMISSIONS usa ID_ROLE/ID_MODULE).
+   ========================= */
+SET @has_modules := (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=@db AND table_name='MODULES');
+SET @has_perms   := (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=@db AND table_name='ROLE_PERMISSIONS');
+SET @has_roles   := (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=@db AND table_name='ROLES');
+SET @rp_has_id_role := (SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=@db AND table_name='ROLE_PERMISSIONS' AND column_name='ID_ROLE');
+
+SET @sql := IF(@has_modules>0,
+    "INSERT INTO MODULES (MODULE_KEY, NAME, ROUTE, SORT_ORDER)
+     SELECT 'ofertas','Control de Ofertas','/consult-offer-page',9
+     WHERE NOT EXISTS (SELECT 1 FROM MODULES WHERE MODULE_KEY='ofertas')",
+    'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
+SET @sql := IF(@has_modules>0,
+    "INSERT INTO MODULES (MODULE_KEY, NAME, ROUTE, SORT_ORDER)
+     SELECT 'concursos_publicos','Oferta de Sector Publico','/consult-public-offer-page',10
+     WHERE NOT EXISTS (SELECT 1 FROM MODULES WHERE MODULE_KEY='concursos_publicos')",
+    'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
+SET @sql := IF(@has_modules>0,
+    "INSERT INTO MODULES (MODULE_KEY, NAME, ROUTE, SORT_ORDER)
+     SELECT 'tipos_oferta','Tipos de Oferta','/consult-offer-type-page',11
+     WHERE NOT EXISTS (SELECT 1 FROM MODULES WHERE MODULE_KEY='tipos_oferta')",
+    'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
+SET @sql := IF(@has_modules>0,
+    "INSERT INTO MODULES (MODULE_KEY, NAME, ROUTE, SORT_ORDER)
+     SELECT 'estados_oferta','Estados de Oferta','/consult-offer-state-page',12
+     WHERE NOT EXISTS (SELECT 1 FROM MODULES WHERE MODULE_KEY='estados_oferta')",
+    'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
+SET @sql := IF(@has_modules>0,
+    "INSERT INTO MODULES (MODULE_KEY, NAME, ROUTE, SORT_ORDER)
+     SELECT 'servicios','Servicios','/consult-service-page',13
+     WHERE NOT EXISTS (SELECT 1 FROM MODULES WHERE MODULE_KEY='servicios')",
+    'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
+SET @sql := IF(@has_modules>0,
+    "INSERT INTO MODULES (MODULE_KEY, NAME, ROUTE, SORT_ORDER)
+     SELECT 'competidores','Competencia (Oferentes)','/consult-bidder-page',14
+     WHERE NOT EXISTS (SELECT 1 FROM MODULES WHERE MODULE_KEY='competidores')",
+    'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
+SET @sql := IF(@has_modules>0,
+    "INSERT INTO MODULES (MODULE_KEY, NAME, ROUTE, SORT_ORDER)
+     SELECT 'socios','Socios (Firmas)','/consult-socio-page',15
+     WHERE NOT EXISTS (SELECT 1 FROM MODULES WHERE MODULE_KEY='socios')",
+    'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
+SET @sql := IF(@has_modules>0,
+    "INSERT INTO MODULES (MODULE_KEY, NAME, ROUTE, SORT_ORDER)
+     SELECT 'reportes_ofertas','Reportes de Ofertas y Concursos','/offers-report-page',16
+     WHERE NOT EXISTS (SELECT 1 FROM MODULES WHERE MODULE_KEY='reportes_ofertas')",
+    'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
+/* Otorga permisos full al rol Administrador (esquema real: ID_ROLE/ID_MODULE) */
+SET @sql := IF(@has_modules>0 AND @has_perms>0 AND @has_roles>0 AND @rp_has_id_role>0,
+    "INSERT INTO ROLE_PERMISSIONS (ID_ROLE, ID_MODULE, CAN_VIEW, CAN_CREATE, CAN_EDIT, CAN_DELETE)
+     SELECT r.ID_ROLE, m.ID_MODULE, 1, 1, 1, 1
+     FROM ROLES r
+     JOIN MODULES m ON m.MODULE_KEY IN ('ofertas','concursos_publicos','tipos_oferta','estados_oferta','servicios','competidores','socios','reportes_ofertas')
+     WHERE r.NAME = 'Administrador'
+       AND NOT EXISTS (
+         SELECT 1 FROM ROLE_PERMISSIONS rp WHERE rp.ID_ROLE = r.ID_ROLE AND rp.ID_MODULE = m.ID_MODULE
+       )",
+    'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+
+/* =========================
+   LISTO
+   ========================= */
+SELECT 'ACTUALIZACION MODULO OFERTAS APLICADA OK' AS RESULTADO;

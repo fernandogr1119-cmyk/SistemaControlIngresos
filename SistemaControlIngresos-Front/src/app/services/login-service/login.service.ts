@@ -13,6 +13,10 @@ export class LoginService {
 
   private baseUrl = environment.url + '/User';
 
+  login(credentials: { email: string; password: string }): Observable<any> {
+    return this.http.post(`${this.baseUrl}/Login`, credentials);
+  }
+
   getAllUsers(): Observable<any[]> {
     return this.http.get<any[]>(`${this.baseUrl}/GetAllUsers`);
   }

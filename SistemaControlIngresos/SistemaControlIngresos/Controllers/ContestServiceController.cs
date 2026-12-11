@@ -1,4 +1,5 @@
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using SistemaControlIngresos.Security;
 using SistemaControlIngresos.Data;
 using SistemaControlIngresos.Models;
 
@@ -6,6 +7,7 @@ namespace SistemaControlIngresos.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [ModulePermission("concursos_publicos")]
     public class ContestServiceController : ControllerBase
     {
         private readonly ContestServiceDbContext _context;
@@ -19,7 +21,7 @@ namespace SistemaControlIngresos.Controllers
         public async Task<IActionResult> InsertContestService([FromBody] ContestServiceDto payload)
         {
             if (payload == null)
-                return BadRequest("Payload inválido.");
+                return BadRequest("Payload invÃ¡lido.");
 
             int idContest = payload.id_contest;
             int idService = payload.id_service;

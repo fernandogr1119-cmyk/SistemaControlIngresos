@@ -1,13 +1,12 @@
-// Angular import
+﻿// Angular import
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { CommonModule, Location, LocationStrategy } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
-
 import { AuthService } from 'src/app/demo/authentication/login/authService';
 
 // project import
-import { NavigationItem, NavigationItems, NavigationItems2, NavigationItems3 } from '../navigation';
+import { NavigationItem, NavigationItems } from '../navigation';
 import { environment } from 'src/environments/environment';
 import { SharedModule } from 'src/app/theme/shared/shared.module';
 import { NavCollapseComponent } from './nav-collapse/nav-collapse.component';
@@ -36,21 +35,15 @@ import {
   styleUrls: ['./nav-content.component.scss']
 })
 export class NavContentComponent implements OnInit {
-  // public props
   @Output() NavCollapsedMob: EventEmitter<string> = new EventEmitter();
 
-  navigations: NavigationItem[];
-  navigations2: NavigationItem[];
-  navigations3: NavigationItem[];
+  navigations: NavigationItem[] = [];
 
-  // version
   title = 'Sistema Control de Ingresos';
   currentApplicationVersion = environment.appVersion;
-
   navigation = NavigationItems;
   windowWidth = window.innerWidth;
 
-  // Constructor
   constructor(
     private location: Location,
     private locationStrategy: LocationStrategy,
@@ -70,21 +63,22 @@ export class NavContentComponent implements OnInit {
         QuestionOutline
       ]
     );
-    if (this.authService.getRole() == "Administrador") {
-      this.navigations = NavigationItems;
-    }
-    if (this.authService.getRole() == "Consultor") {
-      this.navigations = NavigationItems2;
-    }
-    if (this.authService.getRole() == "Supervisor") {
-      this.navigations = NavigationItems3;
-    }
+    this.navigations = this.buildNavigation();
   }
 
-  // Life cycle events
+  private buildNavigation(): NavigationItem[] {
+    return (NavigationItems || [])
+      .map(group => ({
+        ...group,
+        children: (group.children || []).filter(item => !item.moduleKey || this.authService.can(item.moduleKey, 'view'))
+      }))
+      .filter(group => (group.children || []).length > 0);
+  }
+
   ngOnInit() {
     if (this.windowWidth < 1025) {
-      (document.querySelector('.coded-navbar') as HTMLDivElement).classList.add('menupos-static');
+      const navbar = document.querySelector('.coded-navbar') as HTMLDivElement | null;
+      if (navbar) navbar.classList.add('menupos-static');
     }
   }
 

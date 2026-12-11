@@ -1,4 +1,4 @@
-// angular import
+﻿// angular import
 import { Component } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { Router } from '@angular/router';
@@ -19,7 +19,7 @@ import { LogService } from 'src/app/services/logs-service/log.service';
 })
 export default class LoginComponent {
   // public method
-  user = ""
+  user = ''
   loginForm: FormGroup;
   constructor(private router: Router, private service: LoginService
     , private fb: FormBuilder, private authService: AuthService,
@@ -35,18 +35,14 @@ export default class LoginComponent {
   }
 
   // LOGICA PARA EL INICIO DE SESION
-  listOfData: any[] = [];
   logIn(): void {
-    this.service.verifyUserPassword({
-      id_user: 0,
+    if (this.loginForm.invalid) return;
+
+    this.service.login({
       email: this.loginForm.value.email,
-      password: this.loginForm.value.password,
-      encrypted_password: "",
-      job: "",
-      rol: "",
-      status: ""
-    }).subscribe(message => {
-      if (message.result == true) {
+      password: this.loginForm.value.password
+    }).subscribe({
+      next: (response) => {
         Swal.fire({
           position: "center",
           icon: "success",
@@ -54,35 +50,20 @@ export default class LoginComponent {
           showConfirmButton: false,
           timer: 1500
         });
-        this.service.getAllUsers().subscribe(listOfData => {
-          this.listOfData = listOfData;
-
-          const item = this.listOfData.find(item => item.email === this.loginForm.value.email);
-
-          this.authService.login(item.job, item.email, item.rol);
-
-          this.user = item.email;
-
-          const today: Date = new Date();
-          this.logService.insertLogsAsync({
-            description: "Ingreso Sistema:" + this.user,
-            user: this.user,
-            date: today.toISOString()
-          }).subscribe(message => {
-
-            if (message.result == true) {
-
-              this.router.navigate(['/dashboard/default'], { replaceUrl: true });
-            }
-          });
-        });
-
-      }
-      if (message.result == false) {
+        this.authService.login(
+          response.job || '',
+          response.email || this.loginForm.value.email,
+          response.role || '',
+          response.permissions || [],
+          response.token || ''
+        );
+        this.finishLogin(response.email || this.loginForm.value.email);
+      },
+      error: () => {
         Swal.fire({
           position: "center",
           icon: "error",
-          title: "¡Credenciales incorrectas!",
+          title: "Credenciales incorrectas!",
           showConfirmButton: false,
           timer: 1500
         });
@@ -90,10 +71,18 @@ export default class LoginComponent {
     });
   }
 
+  private finishLogin(email: string): void {
+    this.user = email;
+    const today: Date = new Date();
+    const navigate = () => this.router.navigate(['/dashboard/default'], { replaceUrl: true });
+    this.logService.insertLogsAsync({
+      description: "Ingreso Sistema:" + this.user,
+      user: this.user,
+      date: today.toISOString()
+    }).subscribe({ next: navigate, error: navigate });
+  }
+
   resetForm(): void {
     this.loginForm.reset();
   }
-
-
 }
-
