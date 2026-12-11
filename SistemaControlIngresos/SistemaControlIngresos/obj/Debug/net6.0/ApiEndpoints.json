@@ -1907,6 +1907,84 @@
     ]
   },
   {
+    "ContainingType": "SistemaControlIngresos.Controllers.RolePermissionController",
+    "Method": "GetAllRolePermissions",
+    "RelativePath": "api/RolePermission/GetAllRolePermissions",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.RolePermissionController",
+    "Method": "GetModules",
+    "RelativePath": "api/RolePermission/GetModules",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.RolePermissionController",
+    "Method": "GetRolePermissions",
+    "RelativePath": "api/RolePermission/GetRolePermissions",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "roleName",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.RolePermissionController",
+    "Method": "GetRoles",
+    "RelativePath": "api/RolePermission/GetRoles",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.RolePermissionController",
+    "Method": "SaveRolePermissions",
+    "RelativePath": "api/RolePermission/SaveRolePermissions",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "permissions",
+        "Type": "System.Collections.Generic.List\u00601[[SistemaControlIngresos.Models.RolePermission, SistemaControlIngresos, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.RolePermissionController",
+    "Method": "UpsertRolePermission",
+    "RelativePath": "api/RolePermission/UpsertRolePermission",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "permission",
+        "Type": "SistemaControlIngresos.Models.RolePermission",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "SistemaControlIngresos.Controllers.ServiceController",
     "Method": "GetAllServices",
     "RelativePath": "api/Service/GetAllServices",
@@ -2273,6 +2351,22 @@
       {
         "Name": "user",
         "Type": "SistemaControlIngresos.Models.User",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SistemaControlIngresos.Controllers.UserController",
+    "Method": "Login",
+    "RelativePath": "api/User/Login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "SistemaControlIngresos.Controllers.LoginRequest",
         "IsRequired": true
       }
     ],

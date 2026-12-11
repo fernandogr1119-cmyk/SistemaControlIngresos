@@ -76,9 +76,12 @@ BEGIN
     DECLARE v_STATUS VARCHAR(50);
 
     -- Obtener la contraseña encriptada de la base de datos
+    -- ORDER BY + LIMIT 1 evita el error 1172 si existe más de un registro con el mismo email.
     SELECT ENCRYPTED_PASSWORD INTO v_EncryptedPassword 
     FROM USERS 
-    WHERE EMAIL = p_Email;
+    WHERE EMAIL = p_Email
+    ORDER BY ID_USER
+    LIMIT 1;
 
     IF v_EncryptedPassword IS NOT NULL THEN
         -- Desencriptar la contraseña
@@ -90,7 +93,9 @@ BEGIN
             SELECT ID_USER, JOB, ROL, STATUS 
             INTO v_ID_USER, v_JOB, v_ROL, v_STATUS
             FROM USERS 
-            WHERE EMAIL = p_Email;
+            WHERE EMAIL = p_Email
+            ORDER BY ID_USER
+            LIMIT 1;
 
             -- Devolver los datos del usuario
             SELECT v_ID_USER AS ID_USER, p_Email AS EMAIL, "" AS PASSWORD, 
