@@ -70,7 +70,12 @@ export class NavContentComponent implements OnInit {
     return (NavigationItems || [])
       .map(group => ({
         ...group,
-        children: (group.children || []).filter(item => !item.moduleKey || this.authService.can(item.moduleKey, 'view'))
+        children: (group.children || []).filter(item => {
+          if (item.adminOnly) {
+            return this.authService.getRole() === 'Administrador';
+          }
+          return !item.moduleKey || this.authService.can(item.moduleKey, 'view');
+        })
       }))
       .filter(group => (group.children || []).length > 0);
   }

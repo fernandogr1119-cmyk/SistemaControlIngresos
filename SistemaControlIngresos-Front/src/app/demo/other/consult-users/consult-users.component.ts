@@ -75,6 +75,9 @@ export default class ConsultUsersComponent {
   loadingPermissions = false;
   moduleKey = 'usuarios_roles';
 
+  // Estos módulos son solo para Administrador y no se muestran en la matriz de permisos.
+  private readonly adminOnlyModules = ['usuarios_roles', 'bitacora'];
+
   //CONSTRUCTOR
   constructor(private authService: AuthService, private fb: FormBuilder,
     private service: LoginService,
@@ -121,19 +124,21 @@ export default class ConsultUsersComponent {
     this.loadingPermissions = true;
     this.rolePermissionService.getRolePermissions(this.selectedRoleName).subscribe({
       next: (rows) => {
-        this.permissionRows = (rows || []).map((r: any) => ({
-          id_role: Number(r.id_role ?? r.ID_ROLE),
-          role_name: r.role_name ?? r.ROLE_NAME ?? this.selectedRoleName,
-          id_module: Number(r.id_module ?? r.ID_MODULE),
-          module_key: r.module_key ?? r.MODULE_KEY,
-          module_name: r.module_name ?? r.MODULE_NAME,
-          route: r.route ?? r.ROUTE,
-          sort_order: Number(r.sort_order ?? r.SORT_ORDER ?? 0),
-          can_view: !!Number(r.can_view ?? r.CAN_VIEW),
-          can_create: !!Number(r.can_create ?? r.CAN_CREATE),
-          can_edit: !!Number(r.can_edit ?? r.CAN_EDIT),
-          can_delete: !!Number(r.can_delete ?? r.CAN_DELETE)
-        }));
+        this.permissionRows = (rows || [])
+          .filter((r: any) => !this.adminOnlyModules.includes(r.module_key ?? r.MODULE_KEY))
+          .map((r: any) => ({
+            id_role: Number(r.id_role ?? r.ID_ROLE),
+            role_name: r.role_name ?? r.ROLE_NAME ?? this.selectedRoleName,
+            id_module: Number(r.id_module ?? r.ID_MODULE),
+            module_key: r.module_key ?? r.MODULE_KEY,
+            module_name: r.module_name ?? r.MODULE_NAME,
+            route: r.route ?? r.ROUTE,
+            sort_order: Number(r.sort_order ?? r.SORT_ORDER ?? 0),
+            can_view: !!Number(r.can_view ?? r.CAN_VIEW),
+            can_create: !!Number(r.can_create ?? r.CAN_CREATE),
+            can_edit: !!Number(r.can_edit ?? r.CAN_EDIT),
+            can_delete: !!Number(r.can_delete ?? r.CAN_DELETE)
+          }));
         if (this.permissionRows.length > 0) {
           this.selectedRoleId = this.permissionRows[0].id_role;
         }

@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using SistemaControlIngresos.Data;
 using SistemaControlIngresos.Models;
 using SistemaControlIngresos.Security;
+using System.Security.Claims;
 using System.Threading.Tasks;
 
 namespace SistemaControlIngresos.Controllers
@@ -102,6 +103,35 @@ namespace SistemaControlIngresos.Controllers
             return Ok(new { result = result });
         }
 
+        /// <summary>
+        /// Permite que cualquier usuario autenticado cambie su propia contraseña.
+        /// El correo se toma del token; el cuerpo solo trae las contraseñas.
+        /// </summary>
+        [AllowAuthenticated]
+        [HttpPost("ChangePassword")]
+        public async Task<IActionResult> ChangePassword(ChangePasswordRequest request)
+        {
+            var email = User.FindFirst(ClaimTypes.Email)?.Value;
+            if (string.IsNullOrWhiteSpace(email))
+            {
+                return Unauthorized(new { result = false, message = "Sesión inválida. Inicie sesión nuevamente." });
+            }
+
+            if (request == null || string.IsNullOrWhiteSpace(request.currentPassword) ||
+                string.IsNullOrWhiteSpace(request.newPassword))
+            {
+                return BadRequest(new { result = false, message = "Debe ingresar la contraseña actual y la nueva contraseña." });
+            }
+
+            var result = await _context.ChangeUserPasswordAsync(email, request.currentPassword!, request.newPassword!);
+            if (!result)
+            {
+                return BadRequest(new { result = false, message = "La contraseña actual es incorrecta, el usuario está inactivo o la nueva contraseña es igual a la actual." });
+            }
+
+            return Ok(new { result = true, message = "Contraseña actualizada correctamente." });
+        }
+
         [HttpPut("ToggleUserStatus")]
         public async Task<IActionResult> ToggleUserStatus(User user)
         {
@@ -115,6 +145,12 @@ namespace SistemaControlIngresos.Controllers
     {
         public string? email { get; set; }
         public string? password { get; set; }
+    }
+
+    public class ChangePasswordRequest
+    {
+        public string? currentPassword { get; set; }
+        public string? newPassword { get; set; }
     }
 
 }

@@ -1,12 +1,10 @@
+/* ACTUALIZACION MODULO OFERTAS - REPORTES Y PERMISOS */
+
 USE SISTEMA_CONTROL_INGRESOS;
 SET NAMES utf8mb4;
 
-/* =========================
-   5) REPORTES (modulo Ofertas / Concursos)
-   ========================= */
-
 DELIMITER $$
--- Reporte Ofertas por Servicio (filtrado por id de servicio y rango de fechas)
+
 DROP PROCEDURE IF EXISTS ReportGetOffersByService$$
 CREATE PROCEDURE ReportGetOffersByService(
     IN p_id_service INT,
@@ -35,7 +33,6 @@ BEGIN
     ORDER BY O.DATE_ENTRY DESC;
 END$$
 
--- Reporte Concursos por Servicio (filtrado por id de servicio y rango de fechas)
 DROP PROCEDURE IF EXISTS ReportGetContestsByService$$
 CREATE PROCEDURE ReportGetContestsByService(
     IN p_id_service INT,
@@ -62,7 +59,6 @@ BEGIN
     ORDER BY CT.AWARD_DATE DESC, CT.ID_CONTEST DESC;
 END$$
 
--- Reporte Servicios no Contratados por Rango de Fechas
 DROP PROCEDURE IF EXISTS ReportGetServicesNotContracted$$
 CREATE PROCEDURE ReportGetServicesNotContracted(
     IN p_start_date DATE,
@@ -100,7 +96,6 @@ BEGIN
     END IF;
 END$$
 
--- Reporte Ofertas por Estado
 DROP PROCEDURE IF EXISTS ReportGetOffersByState$$
 CREATE PROCEDURE ReportGetOffersByState(
     IN p_estado VARCHAR(50),
@@ -127,7 +122,6 @@ BEGIN
     ORDER BY O.DATE_ENTRY DESC;
 END$$
 
--- Reporte Concursos por Estado (Adjudicado / Sin adjudicar)
 DROP PROCEDURE IF EXISTS ReportGetContestsByState$$
 CREATE PROCEDURE ReportGetContestsByState(
     IN p_estado VARCHAR(50),
@@ -155,7 +149,6 @@ BEGIN
     ORDER BY CT.AWARD_DATE DESC;
 END$$
 
--- Reporte Estadisticas Mensuales de Concursos
 DROP PROCEDURE IF EXISTS ReportContestMonthlyStats$$
 CREATE PROCEDURE ReportContestMonthlyStats(
     IN p_year INT
@@ -184,7 +177,6 @@ BEGIN
     ORDER BY T.MES;
 END$$
 
--- Reporte Detalle de Concursos por Rango de Fechas
 DROP PROCEDURE IF EXISTS ReportContestMonthlyDetail$$
 CREATE PROCEDURE ReportContestMonthlyDetail(
     IN p_start_date DATE,
@@ -208,7 +200,6 @@ BEGIN
     ORDER BY CT.AWARD_DATE DESC;
 END$$
 
--- Reporte Estadisticas de Ofertas por Sector
 DROP PROCEDURE IF EXISTS ReportOfferStatsBySector$$
 CREATE PROCEDURE ReportOfferStatsBySector(
     IN p_start_date DATE,
@@ -226,7 +217,6 @@ BEGIN
     ORDER BY C.SECTOR;
 END$$
 
--- Reporte Estadisticas de Concursos por Sector
 DROP PROCEDURE IF EXISTS ReportContestStatsBySector$$
 CREATE PROCEDURE ReportContestStatsBySector(
     IN p_start_date DATE,
@@ -244,7 +234,6 @@ BEGIN
     ORDER BY C.SECTOR;
 END$$
 
--- Reporte Ofertas y Concursos por Rango de Montos
 DROP PROCEDURE IF EXISTS ReportGetOffersByMountRange$$
 CREATE PROCEDURE ReportGetOffersByMountRange(
     IN p_min_mount DECIMAL(18,3),
@@ -292,7 +281,6 @@ BEGIN
     ORDER BY FECHA DESC;
 END$$
 
--- Reporte Participaciones de una Empresa en Concursos
 DROP PROCEDURE IF EXISTS ReportGetOffersContestParticipation$$
 CREATE PROCEDURE ReportGetOffersContestParticipation(
     IN p_id_bidder INT,
@@ -317,7 +305,6 @@ BEGIN
     ORDER BY CT.AWARD_DATE DESC;
 END$$
 
--- Reporte Competidores en Concursos por Rango de Montos
 DROP PROCEDURE IF EXISTS ReportGetBiddersByContest$$
 CREATE PROCEDURE ReportGetBiddersByContest(
     IN p_min_mount DECIMAL(18,3),
@@ -344,7 +331,6 @@ BEGIN
     ORDER BY CT.ID_CONTEST, CB.BID_MOUNT DESC;
 END$$
 
--- Reporte Historial del Cliente
 DROP PROCEDURE IF EXISTS ReportGetClientHistory$$
 CREATE PROCEDURE ReportGetClientHistory(
     IN p_ID_CLIENT INT,
@@ -444,12 +430,6 @@ DELIMITER ;
 
 DELIMITER ;
 
-/* =========================
-   6) PERMISOS / MODULOS (opcional, seguro)
-   Registra los modulos del apartado Ofertas en el esquema de permisos
-   SOLO si ya existen las tablas MODULES/ROLE_PERMISSIONS (no falla si no).
-   Compatible con el esquema real (ROLE_PERMISSIONS usa ID_ROLE/ID_MODULE).
-   ========================= */
 SET @has_modules := (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=@db AND table_name='MODULES');
 SET @has_perms   := (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=@db AND table_name='ROLE_PERMISSIONS');
 SET @has_roles   := (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=@db AND table_name='ROLES');
@@ -511,7 +491,6 @@ SET @sql := IF(@has_modules>0,
     'SELECT 1');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
-/* Otorga permisos full al rol Administrador (esquema real: ID_ROLE/ID_MODULE) */
 SET @sql := IF(@has_modules>0 AND @has_perms>0 AND @has_roles>0 AND @rp_has_id_role>0,
     "INSERT INTO ROLE_PERMISSIONS (ID_ROLE, ID_MODULE, CAN_VIEW, CAN_CREATE, CAN_EDIT, CAN_DELETE)
      SELECT r.ID_ROLE, m.ID_MODULE, 1, 1, 1, 1
@@ -524,7 +503,4 @@ SET @sql := IF(@has_modules>0 AND @has_perms>0 AND @has_roles>0 AND @rp_has_id_r
     'SELECT 1');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
-/* =========================
-   LISTO
-   ========================= */
 SELECT 'ACTUALIZACION MODULO OFERTAS APLICADA OK' AS RESULTADO;

@@ -17,6 +17,7 @@
   description?: string;
   path?: string;
   moduleKey?: string;
+  adminOnly?: boolean;
 }
 
 export const NavigationItems: NavigationItem[] = [
@@ -27,13 +28,22 @@ export const NavigationItems: NavigationItem[] = [
     icon: 'icon-navigation',
     children: [
       {
+        id: 'changePassword',
+        title: 'Cambiar Contraseña',
+        type: 'item',
+        url: '/change-password',
+        classes: 'nav-item',
+        icon: 'lock'
+      },
+      {
         id: 'consultUsers',
         title: 'Roles y Permisos',
         type: 'item',
         url: '/consult-users',
         classes: 'nav-item',
         icon: 'user-add',
-        moduleKey: 'usuarios_roles'
+        moduleKey: 'usuarios_roles',
+        adminOnly: true
       },
       {
         id: 'consultLogs',
@@ -42,7 +52,8 @@ export const NavigationItems: NavigationItem[] = [
         url: '/consult-logs',
         classes: 'nav-item',
         icon: 'audit',
-        moduleKey: 'bitacora'
+        moduleKey: 'bitacora',
+        adminOnly: true
       }
     ]
   },

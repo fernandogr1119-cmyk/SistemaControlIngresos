@@ -1,3 +1,5 @@
+/* ROLES Y PERMISOS */
+
 USE SISTEMA_CONTROL_INGRESOS;
 
 CREATE TABLE IF NOT EXISTS ROLES (
@@ -128,18 +130,15 @@ END$$
 
 DELIMITER ;
 
--- Seed default permissions (idempotent)
--- Administrador: full access
 INSERT INTO ROLE_PERMISSIONS (ID_ROLE, ID_MODULE, CAN_VIEW, CAN_CREATE, CAN_EDIT, CAN_DELETE)
 SELECT r.ID_ROLE, m.ID_MODULE, 1, 1, 1, 1
 FROM ROLES r CROSS JOIN MODULES m
 WHERE r.NAME = 'Administrador'
   AND NOT EXISTS (SELECT 1 FROM ROLE_PERMISSIONS rp WHERE rp.ID_ROLE = r.ID_ROLE AND rp.ID_MODULE = m.ID_MODULE);
 
--- Supervisor: view/create/edit all except usuarios_roles and bitacora (view only for dashboard/reports as before? keep practical)
 INSERT INTO ROLE_PERMISSIONS (ID_ROLE, ID_MODULE, CAN_VIEW, CAN_CREATE, CAN_EDIT, CAN_DELETE)
 SELECT r.ID_ROLE, m.ID_MODULE,
-  1,
+  CASE WHEN m.MODULE_KEY IN ('usuarios_roles','bitacora') THEN 0 ELSE 1 END,
   CASE WHEN m.MODULE_KEY IN ('usuarios_roles','bitacora') THEN 0 ELSE 1 END,
   CASE WHEN m.MODULE_KEY IN ('usuarios_roles','bitacora') THEN 0 ELSE 1 END,
   CASE WHEN m.MODULE_KEY IN ('usuarios_roles','bitacora','reportes_ofertas','dashboard') THEN 0 ELSE 1 END
@@ -147,7 +146,6 @@ FROM ROLES r CROSS JOIN MODULES m
 WHERE r.NAME = 'Supervisor'
   AND NOT EXISTS (SELECT 1 FROM ROLE_PERMISSIONS rp WHERE rp.ID_ROLE = r.ID_ROLE AND rp.ID_MODULE = m.ID_MODULE);
 
--- Consultor: view only (matches current read-only behavior)
 INSERT INTO ROLE_PERMISSIONS (ID_ROLE, ID_MODULE, CAN_VIEW, CAN_CREATE, CAN_EDIT, CAN_DELETE)
 SELECT r.ID_ROLE, m.ID_MODULE,
   CASE WHEN m.MODULE_KEY IN ('usuarios_roles','bitacora') THEN 0 ELSE 1 END,
@@ -155,3 +153,10 @@ SELECT r.ID_ROLE, m.ID_MODULE,
 FROM ROLES r CROSS JOIN MODULES m
 WHERE r.NAME = 'Consultor'
   AND NOT EXISTS (SELECT 1 FROM ROLE_PERMISSIONS rp WHERE rp.ID_ROLE = r.ID_ROLE AND rp.ID_MODULE = m.ID_MODULE);
+
+UPDATE ROLE_PERMISSIONS rp
+JOIN ROLES r ON r.ID_ROLE = rp.ID_ROLE
+JOIN MODULES m ON m.ID_MODULE = rp.ID_MODULE
+SET rp.CAN_VIEW = 0
+WHERE r.NAME = 'Supervisor'
+  AND m.MODULE_KEY IN ('usuarios_roles','bitacora');

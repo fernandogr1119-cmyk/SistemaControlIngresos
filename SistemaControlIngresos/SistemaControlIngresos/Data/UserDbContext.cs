@@ -63,6 +63,22 @@ namespace SistemaControlIngresos.Data
             }
         }
 
+        /// <summary>
+        /// Cambia únicamente la contraseña del usuario autenticado.
+        /// El procedure valida la contraseña actual y que el usuario esté activo.
+        /// </summary>
+        public async Task<bool> ChangeUserPasswordAsync(string email, string currentPassword, string newPassword)
+        {
+            var affectedRows = await Database.ExecuteSqlRawAsync(
+                "CALL ChangeUserPassword (@p_Email, @p_CurrentPassword, @p_NewPassword)",
+                new MySqlParameter("@p_Email", email),
+                new MySqlParameter("@p_CurrentPassword", currentPassword),
+                new MySqlParameter("@p_NewPassword", newPassword)
+            );
+
+            return affectedRows > 0;
+        }
+
         public async Task<bool> ToggleUserStatusAsync(int id)
         {
 

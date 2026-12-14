@@ -23,6 +23,7 @@ const routes: Routes = [
       { path: 'consult-attendant-page', loadComponent: () => import('./demo/other/consult-attendant-page/consult-attendant-page.component'), canActivate: [AuthGuard, PermissionGuard], data: { moduleKey: 'personal_proyecto', action: 'view' } },
       { path: 'consult-logs', loadComponent: () => import('./demo/other/consult-logs/consult-logs.component'), canActivate: [AuthGuard, PermissionGuard], data: { moduleKey: 'bitacora', action: 'view' } },
       { path: 'consult-typework', loadComponent: () => import('./demo/other/consult-typework/consult-typework.component'), canActivate: [AuthGuard, PermissionGuard], data: { moduleKey: 'tipos_trabajo', action: 'view' } },
+      { path: 'change-password', loadComponent: () => import('./demo/other/change-password/change-password.component'), canActivate: [AuthGuard] },
       { path: 'consult-users', loadComponent: () => import('./demo/other/consult-users/consult-users.component'), canActivate: [AuthGuard, PermissionGuard], data: { moduleKey: 'usuarios_roles', action: 'view' } },
       { path: 'consult-offer-page', loadComponent: () => import('./demo/other/consult-offer-page/consult-offer-page.component'), canActivate: [AuthGuard, PermissionGuard], data: { moduleKey: 'ofertas', action: 'view' } },
       { path: 'consult-offer-type-page', loadComponent: () => import('./demo/other/consult-offer-type-page/consult-offer-type-page.component'), canActivate: [AuthGuard, PermissionGuard], data: { moduleKey: 'tipos_oferta', action: 'view' } },

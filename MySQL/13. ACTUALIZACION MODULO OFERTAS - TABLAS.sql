@@ -1,12 +1,10 @@
+/* ACTUALIZACION MODULO OFERTAS - TABLAS */
+
 CREATE DATABASE IF NOT EXISTS SISTEMA_CONTROL_INGRESOS;
 USE SISTEMA_CONTROL_INGRESOS;
 SET NAMES utf8mb4;
 
 SET @db := DATABASE();
-
-/* =========================
-   1) TABLAS
-   ========================= */
 
 CREATE TABLE IF NOT EXISTS OFFER_STATES(
     ID_OFFER_STATE INT AUTO_INCREMENT PRIMARY KEY,
@@ -38,8 +36,6 @@ CREATE TABLE IF NOT EXISTS BIDDERS(
     STATUS VARCHAR(20) DEFAULT 'Active'
 );
 
-/* OFFERS: sin FK a CLIENTS en el CREATE para no fallar si CLIENTS no existe;
-   la FK se agrega mas abajo de forma condicional. */
 CREATE TABLE IF NOT EXISTS OFFERS(
     ID_OFFER INT AUTO_INCREMENT PRIMARY KEY,
     ID_CLIENT INT,
@@ -55,7 +51,6 @@ CREATE TABLE IF NOT EXISTS OFFERS(
     DATE_ENTRY DATE
 );
 
-/* CONTESTS: igual, FK a CLIENTS se agrega condicionalmente. */
 CREATE TABLE IF NOT EXISTS CONTESTS(
     ID_CONTEST INT AUTO_INCREMENT PRIMARY KEY,
     ID_INSTITUTION INT,
@@ -87,11 +82,6 @@ CREATE TABLE IF NOT EXISTS CONTEST_BIDDERS(
     PRIMARY KEY (ID_CONTEST, ID_BIDDER)
 );
 
-/* =========================
-   2) AJUSTES DE ESQUEMA (actualizacion segura)
-   ========================= */
-
-/* Columna CONTEST_YEAR (por si la tabla CONTESTS ya existia sin ella) */
 SET @col := (SELECT COUNT(*) FROM information_schema.columns
              WHERE table_schema=@db AND table_name='CONTESTS' AND column_name='CONTEST_YEAR');
 SET @sql := IF(@col=0,
@@ -99,7 +89,6 @@ SET @sql := IF(@col=0,
     'SELECT 1');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
-/* Columna ID_SOCIO en OFFERS (por si existia sin socio) */
 SET @col := (SELECT COUNT(*) FROM information_schema.columns
              WHERE table_schema=@db AND table_name='OFFERS' AND column_name='ID_SOCIO');
 SET @sql := IF(@col=0,
@@ -107,11 +96,6 @@ SET @sql := IF(@col=0,
     'SELECT 1');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
-/* =========================
-   3) LLAVES FORANEAS (condicionales / idempotentes)
-   ========================= */
-
-/* OFFERS -> OFFER_TYPES */
 SET @fk := (SELECT COUNT(*) FROM information_schema.table_constraints
             WHERE constraint_schema=@db AND table_name='OFFERS' AND constraint_name='fk_offers_offer_type');
 SET @sql := IF(@fk=0,
@@ -119,7 +103,6 @@ SET @sql := IF(@fk=0,
     'SELECT 1');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
-/* OFFERS -> OFFER_STATES */
 SET @fk := (SELECT COUNT(*) FROM information_schema.table_constraints
             WHERE constraint_schema=@db AND table_name='OFFERS' AND constraint_name='fk_offers_offer_state');
 SET @sql := IF(@fk=0,
@@ -127,7 +110,6 @@ SET @sql := IF(@fk=0,
     'SELECT 1');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
-/* OFFERS -> SOCIOS */
 SET @fk := (SELECT COUNT(*) FROM information_schema.table_constraints
             WHERE constraint_schema=@db AND table_name='OFFERS' AND constraint_name='fk_offers_socio');
 SET @sql := IF(@fk=0,
@@ -135,7 +117,6 @@ SET @sql := IF(@fk=0,
     'SELECT 1');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
-/* OFFERS -> CLIENTS (solo si existe CLIENTS) */
 SET @has_clients := (SELECT COUNT(*) FROM information_schema.tables WHERE table_schema=@db AND table_name='CLIENTS');
 SET @fk := (SELECT COUNT(*) FROM information_schema.table_constraints
             WHERE constraint_schema=@db AND table_name='OFFERS' AND constraint_name='fk_offers_client');
@@ -144,7 +125,6 @@ SET @sql := IF(@has_clients>0 AND @fk=0,
     'SELECT 1');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
-/* CONTESTS -> BIDDERS */
 SET @fk := (SELECT COUNT(*) FROM information_schema.table_constraints
             WHERE constraint_schema=@db AND table_name='CONTESTS' AND constraint_name='fk_contests_winner');
 SET @sql := IF(@fk=0,
@@ -152,7 +132,6 @@ SET @sql := IF(@fk=0,
     'SELECT 1');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
-/* CONTESTS -> CLIENTS (solo si existe CLIENTS) */
 SET @fk := (SELECT COUNT(*) FROM information_schema.table_constraints
             WHERE constraint_schema=@db AND table_name='CONTESTS' AND constraint_name='fk_contests_institution');
 SET @sql := IF(@has_clients>0 AND @fk=0,
@@ -160,7 +139,6 @@ SET @sql := IF(@has_clients>0 AND @fk=0,
     'SELECT 1');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
-/* OFFER_SERVICES */
 SET @fk := (SELECT COUNT(*) FROM information_schema.table_constraints
             WHERE constraint_schema=@db AND table_name='OFFER_SERVICES' AND constraint_name='fk_offer_services_offer');
 SET @sql := IF(@fk=0,
@@ -175,7 +153,6 @@ SET @sql := IF(@fk=0,
     'SELECT 1');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
-/* CONTEST_SERVICES */
 SET @fk := (SELECT COUNT(*) FROM information_schema.table_constraints
             WHERE constraint_schema=@db AND table_name='CONTEST_SERVICES' AND constraint_name='fk_contest_services_contest');
 SET @sql := IF(@fk=0,
@@ -190,7 +167,6 @@ SET @sql := IF(@fk=0,
     'SELECT 1');
 PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
 
-/* CONTEST_BIDDERS */
 SET @fk := (SELECT COUNT(*) FROM information_schema.table_constraints
             WHERE constraint_schema=@db AND table_name='CONTEST_BIDDERS' AND constraint_name='fk_contest_bidders_contest');
 SET @sql := IF(@fk=0,

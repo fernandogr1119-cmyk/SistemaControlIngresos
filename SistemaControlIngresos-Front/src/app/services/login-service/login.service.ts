@@ -25,6 +25,10 @@ export class LoginService {
     return this.http.post(`${this.baseUrl}/VerifyUserPassword`, User);
   }
 
+  changePassword(data: { currentPassword: string; newPassword: string }): Observable<any> {
+    return this.http.post(`${this.baseUrl}/ChangePassword`, data);
+  }
+
   insertUserAsync(User: any): Observable<any> {
     return this.http.post(`${this.baseUrl}/InsertUser`, User);
   }
